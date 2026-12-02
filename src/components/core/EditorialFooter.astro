@@ -10,6 +10,10 @@ const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
 const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
 const paths = ['services/', 'about/', 'consulta/', 'contact/'];
+const webCreditUrl =
+	lang === 'eu'
+		? 'https://jonramos.dev/eu/web-orriak-gipuzkoa'
+		: 'https://jonramos.dev/es/paginas-web-gipuzkoa';
 ---
 
 <footer class="editorial-footer">
@@ -78,7 +82,14 @@ const paths = ['services/', 'about/', 'consulta/', 'contact/'];
 			{lang === 'eu' ? 'Lege-oharra' : 'Aviso legal'}
 		</a>
 		<ThemeSwitcher />
-		<span>{c.footerCredits} · Nerea Dorronsoro & Jon Ramos</span>
+		<a
+			class="footer-credit-link"
+			href={webCreditUrl}
+			target="_blank"
+			rel="noopener"
+		>
+			{c.footerCredits} · Jon Ramos
+		</a>
 	</div>
 </footer>
 
@@ -167,6 +178,11 @@ const paths = ['services/', 'about/', 'consulta/', 'contact/'];
 		flex-wrap: wrap;
 		font-size: 10px;
 		color: #bdd0d5;
+	}
+	.footer-credit-link {
+		font-size: inherit;
+		line-height: inherit;
+		color: inherit;
 	}
 	@media (max-width: 1100px) {
 		.editorial-footer {
