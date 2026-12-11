@@ -4,3 +4,5 @@ allowBuilds:
 overrides:
   # GHSA-g7r4-m6w7-qqqr; remove when Vite resolves a patched release itself.
   esbuild: 0.28.2
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff; remove when svgo resolves >=8.1.0.
+  css-what: ^8.1.0
