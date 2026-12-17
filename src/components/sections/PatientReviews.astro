@@ -1,0 +1,253 @@
+---
+import { Icon } from 'astro-icon/components';
+import { reviewsConfig } from '@config/reviews';
+import type { Langs } from '@i18n/ui';
+
+interface Props {
+	lang: Langs;
+	sectionId?: string;
+}
+
+const { lang, sectionId = 'opiniones' } = Astro.props;
+const copy = reviewsConfig.copy[lang];
+const reviews = reviewsConfig.reviews[lang];
+const verifiedCount = reviewsConfig.verifiedCountLabel?.[lang];
+const verificationText = verifiedCount
+	? `${verifiedCount} · ${copy.verificationNote}`
+	: copy.verificationNote;
+const stars = [1, 2, 3, 4, 5] as const;
+---
+
+<section
+	class="patient-reviews"
+	id={sectionId}
+	aria-labelledby="patient-reviews-title"
+>
+	<div class="patient-reviews-shell">
+		<div class="patient-reviews-summary">
+			<p class="reviews-eyebrow">{copy.eyebrow}</p>
+			<h2 id="patient-reviews-title">
+				<span>{copy.title[0]}</span>
+				<span class="reviews-muted">{copy.title[1]}</span>
+			</h2>
+			<div class="reviews-accent-rule" aria-hidden="true"></div>
+			<p class="reviews-intro">{copy.intro}</p>
+			<p class="reviews-verification">
+				<Icon name="mdi:star" aria-hidden="true" />
+				<span>{verificationText}</span>
+			</p>
+			<div class="reviews-actions">
+				<a
+					class="reviews-link"
+					href={reviewsConfig.googleProfileUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<span>{copy.readAllLabel}</span>
+					<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+				</a>
+				<a
+					class="reviews-link"
+					href={reviewsConfig.googleWriteReviewUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<span>{copy.writeReviewLabel}</span>
+					<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+				</a>
+			</div>
+		</div>
+
+		<div class="patient-reviews-list">
+			{reviews.map(review => <article class="review-item">
+				<div class="review-stars" aria-label={copy.ratingAriaLabel}>
+					{stars.map(() => (
+						<Icon name="mdi:star" aria-hidden="true" />
+					))}
+				</div>
+				<blockquote class="review-quote">{review.quote}</blockquote>
+				<p class="review-meta">
+					{review.author} · {review.treatmentContext} · {review.location} ·{' '}
+					{review.source}
+				</p>
+			</article>)}
+		</div>
+	</div>
+</section>
+
+<style>
+	.patient-reviews {
+		width: min(100% - 128px, 1312px);
+		margin-inline: auto;
+		margin-top: 88px;
+		padding-block: 110px 20px;
+		border-top: 1px solid var(--lf-line, #263b342b);
+	}
+	.patient-reviews-shell {
+		display: grid;
+		grid-template-columns: 0.85fr 1.15fr;
+		gap: 100px;
+		align-items: start;
+	}
+	.patient-reviews-summary {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.reviews-eyebrow {
+		margin: 0 0 24px;
+		font-size: 10px;
+		line-height: 1.6;
+		letter-spacing: 0.12em;
+		font-weight: 600;
+		text-transform: uppercase;
+		color: var(--lf-muted, #56665f);
+	}
+	.patient-reviews h2 {
+		margin: 0 0 26px;
+		font-size: clamp(36px, 3.8vw, 54px);
+		line-height: 1.09;
+		letter-spacing: -0.055em;
+		font-weight: 700;
+		color: var(--lf-ink, #263432);
+		text-wrap: balance;
+	}
+	.patient-reviews h2 > span {
+		display: block;
+	}
+	.reviews-muted {
+		color: var(--lf-muted, #56665f);
+	}
+	.reviews-accent-rule {
+		width: 48px;
+		height: 2px;
+		background: var(--lf-orange, #e8944a);
+		margin-bottom: 24px;
+	}
+	.reviews-intro {
+		margin: 0 0 22px;
+		max-width: 390px;
+		font-size: 15px;
+		line-height: 1.8;
+		color: var(--lf-muted, #56665f);
+	}
+	.reviews-verification {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		margin: 0 0 28px;
+		max-width: 390px;
+		font-size: 13px;
+		line-height: 1.6;
+		color: var(--lf-muted, #56665f);
+	}
+	.reviews-verification :global(svg) {
+		width: 17px;
+		height: 17px;
+		margin-top: 2px;
+		flex-shrink: 0;
+		color: var(--lf-teal, #37697a);
+	}
+	.reviews-actions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 6px;
+	}
+	.reviews-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 16px;
+		min-height: 44px;
+		padding-block: 8px;
+		border-bottom: 1px solid currentColor;
+		color: var(--lf-teal, #37697a);
+		font-size: 13px;
+		font-weight: 500;
+		text-decoration: none;
+		transition:
+			gap 300ms var(--lf-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+			color 200ms;
+	}
+	.reviews-link:hover {
+		gap: 22px;
+		color: var(--lf-ink, #263432);
+	}
+	.reviews-link :global(svg) {
+		width: 17px;
+		height: 17px;
+		flex-shrink: 0;
+	}
+	.patient-reviews-list {
+		border-top: 1px solid var(--lf-line, #263b342b);
+	}
+	.review-item {
+		padding-block: 32px;
+		border-bottom: 1px solid var(--lf-line, #263b342b);
+	}
+	.review-stars {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		margin-bottom: 16px;
+		color: var(--lf-teal, #37697a);
+	}
+	.review-stars :global(svg) {
+		width: 17px;
+		height: 17px;
+	}
+	.review-quote {
+		margin: 0 0 16px;
+		padding: 0;
+		border: 0;
+		font-style: normal;
+		font-weight: 400;
+		font-size: 17px;
+		line-height: 1.75;
+		color: var(--lf-ink, #263432);
+		letter-spacing: -0.01em;
+	}
+	.review-meta {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.6;
+		color: var(--lf-muted, #56665f);
+	}
+	@media (max-width: 1100px) {
+		.patient-reviews {
+			width: calc(100% - 72px);
+		}
+		.patient-reviews-shell {
+			gap: 56px;
+		}
+	}
+	@media (max-width: 760px) {
+		.patient-reviews {
+			width: calc(100% - 48px);
+			margin-top: 64px;
+			padding-block: 72px 0;
+		}
+		.patient-reviews-shell {
+			grid-template-columns: 1fr;
+			gap: 40px;
+		}
+		.reviews-eyebrow {
+			margin-bottom: 18px;
+			font-size: 9px;
+		}
+		.patient-reviews h2 {
+			font-size: 38px;
+		}
+		.review-item {
+			padding-block: 26px;
+		}
+		.review-quote {
+			font-size: 16px;
+		}
+	}
+	@media (max-width: 360px) {
+		.patient-reviews {
+			width: calc(100% - 36px);
+		}
+	}
+</style>

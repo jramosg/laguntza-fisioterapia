@@ -228,6 +228,76 @@ test('the Astro runtime does not expose the retired compatibility endpoint', asy
 	}
 });
 
+test('homepages render bilingual patient reviews, footer Google Reviews link, and expanded JSON-LD sameAs without self-serving ratings', async () => {
+	for (const [
+		lang,
+		expectedHeading,
+		expectedRead,
+		expectedWrite,
+		expectedFooter
+	] of [
+		[
+			'es',
+			'Lo que dicen',
+			'Leer todas las reseñas en Google',
+			'Dejar una reseña en Google',
+			'Reseñas en Google'
+		],
+		[
+			'eu',
+			'Hona etorri direnek',
+			'Irakurri iritzi guztiak Googlen',
+			'Utzi iritzia Googlen',
+			'Googleko iritziak'
+		]
+	]) {
+		const response = await fetch(`${base}/${lang}/`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+		assert.ok(html.includes(expectedHeading));
+		assert.ok(html.includes(expectedRead));
+		assert.ok(html.includes(expectedWrite));
+		assert.ok(html.includes(expectedFooter));
+		assert.ok(html.includes('https://maps.app.goo.gl/ct7ZQvDpocAY3V5ZA'));
+
+		const ldMatches = [
+			...html.matchAll(
+				/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g
+			)
+		].map(match => JSON.parse(match[1]));
+		const business = ldMatches.find(
+			node =>
+				Array.isArray(node['@type']) && node['@type'].includes('LocalBusiness')
+		);
+		const person = ldMatches.find(node => node['@type'] === 'Person');
+		assert.ok(business, 'LocalBusiness JSON-LD should be present');
+		assert.ok(person, 'Person JSON-LD should be present');
+		assert.ok(
+			business.sameAs.includes('https://www.instagram.com/laguntzafisioterapia')
+		);
+		assert.ok(
+			business.sameAs.includes('https://maps.app.goo.gl/ct7ZQvDpocAY3V5ZA')
+		);
+		assert.equal(business.aggregateRating, undefined);
+		assert.equal(business.review, undefined);
+		assert.ok(person.sameAs.includes('https://cofpv.org/'));
+	}
+});
+
+test('about pages expose COFPV registry and Google Reviews trust links', async () => {
+	for (const [lang, cofpvLabel, reviewsLabel] of [
+		['es', 'Registro oficial COFPV', 'Reseñas en Google'],
+		['eu', 'COFPV erregistro ofiziala', 'Googleko iritziak']
+	]) {
+		const response = await fetch(`${base}/${lang}/about/`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+		assert.ok(html.includes(cofpvLabel));
+		assert.ok(html.includes(reviewsLabel));
+		assert.ok(html.includes('https://cofpv.org/'));
+	}
+});
+
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({
