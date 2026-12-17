@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { attachmentContentType } from '../src/server/attachments.ts';
 import { contactSchema } from '../src/server/contact-schema.ts';
 import { processContact, ContactRateLimit } from '../src/server/contact.ts';
 import {
@@ -77,27 +78,34 @@ test('requires an explicit privacy acknowledgement on the server', () => {
 	}
 	assert.equal(contactSchema.safeParse(fixture).success, true);
 });
-test('enforces attachment size, extension, filename and count on the server', async () => {
-	const pdf = new File(['%PDF-1.7\nproof'], 'sample.pdf', {
+test('enforces attachment size, extension, filename and count on the server without reading file bytes', async () => {
+	class NoReadFile extends File {
+		arrayBuffer() {
+			throw new Error('schema must not read attachment bytes');
+		}
+		stream() {
+			throw new Error('schema must not stream attachment bytes');
+		}
+		slice() {
+			throw new Error('schema must not slice attachment bytes');
+		}
+	}
+	const pdf = new NoReadFile(['%PDF-1.7\nproof'], 'sample.pdf', {
 		type: 'application/pdf'
 	});
 	assert.equal(
-		(await contactSchema.safeParseAsync({ ...fixture, attachments: [pdf] }))
-			.success,
+		contactSchema.safeParse({ ...fixture, attachments: [pdf] }).success,
 		true
 	);
 	for (const files of [
 		[pdf, pdf, pdf, pdf],
-		[new File(['proof'], 'script.exe')],
-		[new File(['proof'], '../sample.pdf')],
-		[new File(['MZ executable'], 'renamed.pdf', { type: 'application/pdf' })],
-		[new File(['%PDF-1.7\nproof'], 'wrong.pdf', { type: 'image/png' })],
-		[new File(['plain\u0000text'], 'sample.txt', { type: 'text/plain' })],
-		[new File(['proof'], 'sample\u202e.pdf')],
-		[new File([new Uint8Array(10 * 1024 * 1024 + 1)], 'large.pdf')],
+		[new NoReadFile(['proof'], 'script.exe')],
+		[new NoReadFile(['proof'], '../sample.pdf')],
+		[new NoReadFile(['proof'], 'sample\u202e.pdf')],
+		[new NoReadFile([new Uint8Array(10 * 1024 * 1024 + 1)], 'large.pdf')],
 		[1, 2].map(
 			n =>
-				new File(
+				new NoReadFile(
 					['%PDF-1.7\n', new Uint8Array(8 * 1024 * 1024)],
 					`large-${n}.pdf`,
 					{ type: 'application/pdf' }
@@ -105,10 +113,120 @@ test('enforces attachment size, extension, filename and count on the server', as
 		)
 	])
 		assert.equal(
-			(await contactSchema.safeParseAsync({ ...fixture, attachments: files }))
-				.success,
+			contactSchema.safeParse({ ...fixture, attachments: files }).success,
 			false
 		);
+	assert.equal(
+		contactSchema.safeParse({
+			...fixture,
+			requestId: 'not-a-uuid',
+			attachments: [pdf]
+		}).success,
+		false
+	);
+});
+test('validates attachment content types with chunked .txt and .docx inspection', async () => {
+	assert.equal(
+		await attachmentContentType(
+			new File(['%PDF-1.7\nproof'], 'sample.pdf', { type: 'application/pdf' })
+		),
+		'application/pdf'
+	);
+	assert.equal(
+		await attachmentContentType(
+			new File(['MZ executable'], 'renamed.pdf', { type: 'application/pdf' })
+		),
+		undefined
+	);
+	assert.equal(
+		await attachmentContentType(
+			new File(['%PDF-1.7\nproof'], 'wrong.pdf', { type: 'image/png' })
+		),
+		undefined
+	);
+	assert.equal(
+		await attachmentContentType(
+			new File(['plain\u0000text'], 'sample.txt', { type: 'text/plain' })
+		),
+		undefined
+	);
+	// Multi-byte UTF-8 characters split across the 64 KiB stream boundary must decode cleanly.
+	const splitUtf8 = new File(
+		['a'.repeat(64 * 1024 - 1) + 'ñ🎉\nEskerrik asko'],
+		'unicode.txt',
+		{ type: 'text/plain' }
+	);
+	assert.equal(await attachmentContentType(splitUtf8), 'text/plain');
+	// Invalid UTF-8 bytes must be rejected.
+	assert.equal(
+		await attachmentContentType(
+			new File([new Uint8Array([0x61, 0xff, 0x62])], 'bad.txt', {
+				type: 'text/plain'
+			})
+		),
+		undefined
+	);
+	// .docx markers split across the 64 KiB stream boundary must be detected.
+	const zipHeader = new Uint8Array([0x50, 0x4b, 0x03, 0x04]);
+	const docxSplit = new File(
+		[
+			zipHeader,
+			new Uint8Array(64 * 1024 - 10),
+			'[Content_Types].xml',
+			new Uint8Array(64 * 1024 - 10),
+			'word/document.xml'
+		],
+		'report.docx',
+		{
+			type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+		}
+	);
+	assert.equal(
+		await attachmentContentType(docxSplit),
+		'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+	);
+	const docxWithMacro = new File(
+		[
+			zipHeader,
+			'[Content_Types].xml',
+			'word/document.xml',
+			new Uint8Array(64 * 1024 - 8),
+			'vbaProject.bin'
+		],
+		'macro.docx',
+		{
+			type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+		}
+	);
+	assert.equal(await attachmentContentType(docxWithMacro), undefined);
+});
+test('processContact reuses pre-resolved attachment MIME types without re-inspecting streams', async () => {
+	let streamReads = 0;
+	let sliceCalls = 0;
+	class TrackedFile extends File {
+		stream() {
+			streamReads++;
+			return super.stream();
+		}
+		slice(...args) {
+			sliceCalls++;
+			return super.slice(...args);
+		}
+	}
+	const messages = [];
+	const file = new TrackedFile(['hello'], 'notes.txt', { type: 'text/plain' });
+	await processContact(
+		{ ...fixture, attachments: [file] },
+		settings,
+		async message => {
+			messages.push(message);
+			return { data: { id: 'mock' }, error: null };
+		},
+		['text/plain']
+	);
+	assert.equal(streamReads, 0);
+	assert.equal(sliceCalls, 0);
+	assert.equal(messages[0].attachments[0].contentType, 'text/plain');
 });
 test('escapes visitor data in HTML while preserving literal content in plain text', () => {
 	const input = {

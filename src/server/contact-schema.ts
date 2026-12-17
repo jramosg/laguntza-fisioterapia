@@ -4,7 +4,6 @@ import {
 	maxAttachments,
 	maxTotalAttachmentSize
 } from '../lib/contact.ts';
-import { attachmentContentType } from './attachments.ts';
 
 export const contactSchema = z.object({
 	requestId: z.uuid(),
@@ -25,15 +24,7 @@ export const contactSchema = z.object({
 		.nullish()
 		.transform(value => value || ''),
 	attachments: z
-		.array(
-			z
-				.instanceof(File)
-				.refine(isAllowedAttachment, 'Invalid attachment')
-				.refine(
-					async file => Boolean(await attachmentContentType(file)),
-					'Invalid attachment content'
-				)
-		)
+		.array(z.instanceof(File).refine(isAllowedAttachment, 'Invalid attachment'))
 		.max(maxAttachments)
 		.refine(
 			files =>

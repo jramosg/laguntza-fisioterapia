@@ -68,8 +68,11 @@ class DeploymentTests(unittest.TestCase):
         self.assertIn('proxy_set_header X-Forwarded-For $remote_addr;', config)
         self.assertIn('location ^~ /api/ { return 404; }', config)
         self.assertNotIn('/api/contact-form', config)
-        self.assertIn('limit_req zone=laguntza_test_actions burst=10 nodelay;', config)
+        self.assertIn('limit_req zone=laguntza_test_actions burst=2 nodelay;', config)
         self.assertIn('limit_req_status 429;', config)
+        self.assertIn('limit_conn_zone $binary_remote_addr zone=laguntza_test_action_conns:1m;', config)
+        self.assertIn('limit_conn laguntza_test_action_conns 2;', config)
+        self.assertIn('limit_conn_status 429;', config)
         self.assertIn('Content-Security-Policy', config)
 
     def test_production_is_indexable_and_canonicalizes_www(self):
