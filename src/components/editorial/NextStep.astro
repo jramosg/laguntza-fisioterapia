@@ -29,15 +29,21 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 		</div>
 		<div>
 			<p>{text || c.contactText}</p>
-			<a
-				class="ed-pill"
-				href={bookingUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				{c.book}
-				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
-			</a>
+			<div class="ed-cta-row">
+				<a
+					class="ed-pill"
+					href={bookingUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					{c.book}
+					<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+				</a>
+				<a class="ed-pill ed-pill--secondary" href={`/${lang}/contact/`}>
+					{c.contactFormLink}
+					<Icon name="mdi:email-outline" aria-hidden="true" />
+				</a>
+			</div>
 			<a class="next-phone" href={Phone.url}>
 				{Phone.name}
 				<Icon name="mdi:arrow-top-right" aria-hidden="true" />

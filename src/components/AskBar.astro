@@ -26,37 +26,56 @@ const fallback = formatBookingMessage(lang, treatment);
 		<div class="ask-sentinel" data-ask-sentinel aria-hidden="true" />
 		<form
 			class="ask ask-float"
-			action={WhatsApp.url}
+			action={`/${lang}/contact/`}
 			method="get"
-			target="_blank"
 			inert
 			data-ask
 			data-ask-float
+			data-whatsapp-url={WhatsApp.url}
 			data-greeting={c.askGreeting}
 			data-treatment={treatment}
 			data-fallback={fallback}
 			data-examples={JSON.stringify(c.askExamples)}
 		>
 			<label for="ask-float-input">{c.askLabel}</label>
-			<input
-				id="ask-float-input"
-				name="text"
-				type="text"
-				autocomplete="off"
-				maxlength="400"
-				placeholder={`${c.askLabel}…`}
-			/>
-			<span class="ask-example" aria-hidden="true" />
-			<a
-				class="ask-phone"
-				href={WhatsApp.urlCall}
-				aria-label={`${c.call} ${WhatsApp.name}`}
-			>
-				<Icon name="mdi:phone-outline" aria-hidden="true" />
-			</a>
-			<button type="submit" aria-label={c.askSend}>
-				<Icon name="mdi:whatsapp" aria-hidden="true" />
-			</button>
+			<div class="ask-field">
+				<input
+					id="ask-float-input"
+					name="text"
+					type="text"
+					autocomplete="off"
+					maxlength="400"
+					placeholder={`${c.askLabel}…`}
+				/>
+				<span class="ask-example" aria-hidden="true" />
+			</div>
+			<div class="ask-actions">
+				<a
+					class="ask-phone"
+					href={WhatsApp.urlCall}
+					aria-label={`${c.call} ${WhatsApp.name}`}
+				>
+					<Icon name="mdi:phone-outline" aria-hidden="true" />
+				</a>
+				<button
+					type="submit"
+					class="ask-form-btn"
+					data-ask-channel="form"
+					aria-label={c.askForm}
+				>
+					<Icon name="mdi:email-outline" aria-hidden="true" />
+					<span>{c.askFormLabel}</span>
+				</button>
+				<span class="ask-divider" aria-hidden="true" />
+				<button
+					type="submit"
+					class="ask-wa-btn"
+					data-ask-channel="whatsapp"
+					aria-label={c.askSend}
+				>
+					<Icon name="mdi:whatsapp" aria-hidden="true" />
+				</button>
+			</div>
 		</form>
 	</>
 )}
@@ -64,8 +83,8 @@ const fallback = formatBookingMessage(lang, treatment);
 <script>
 	import { buildWhatsAppUrl, formatAskBarMessage } from '@lib/whatsapp-booking';
 
-	// Without this script a `[data-ask]` form still works as a plain GET to
-	// wa.me; the floating bar simply stays hidden.
+	// Without this script a `[data-ask]` form still works as a same-origin GET
+	// to /[lang]/contact/; the floating bar simply stays hidden.
 	const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
 	let rotation: number | undefined;
 	let observer: IntersectionObserver | undefined;
@@ -80,7 +99,14 @@ const fallback = formatBookingMessage(lang, treatment);
 		for (const form of forms) {
 			const input = form.querySelector('input')!;
 			form.addEventListener('submit', event => {
+				const submitter = event.submitter as HTMLElement | null;
+				if (submitter?.dataset.askChannel === 'form') {
+					input.value = input.value.trim();
+					return;
+				}
 				event.preventDefault();
+				const whatsappUrl = form.dataset.whatsappUrl;
+				if (!whatsappUrl) return;
 				const message = formatAskBarMessage({
 					greeting: form.dataset.greeting,
 					fallback: form.dataset.fallback,
@@ -88,7 +114,7 @@ const fallback = formatBookingMessage(lang, treatment);
 					text: input.value
 				});
 				window.open(
-					buildWhatsAppUrl(form.action, message),
+					buildWhatsAppUrl(whatsappUrl, message),
 					'_blank',
 					'noopener'
 				);
@@ -207,8 +233,17 @@ const fallback = formatBookingMessage(lang, treatment);
 		clip-path: inset(50%);
 		white-space: nowrap;
 	}
+	.ask-field {
+		position: relative;
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		align-self: stretch;
+	}
 	.ask input {
 		flex: 1;
+		width: 100%;
 		min-width: 0;
 		margin: 0;
 		padding: 0;
@@ -226,7 +261,7 @@ const fallback = formatBookingMessage(lang, treatment);
 	}
 	.ask-example {
 		position: absolute;
-		inset: 0 76px 0 28px;
+		inset: 0;
 		display: flex;
 		align-items: center;
 		overflow: hidden;
@@ -244,7 +279,50 @@ const fallback = formatBookingMessage(lang, treatment);
 	.ask input:not(:placeholder-shown) ~ .ask-example {
 		opacity: 0;
 	}
-	.ask button {
+	.ask-actions {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		flex-shrink: 0;
+	}
+	.ask-form-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 7px;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0 14px;
+		border: 1px solid var(--lf-border, #263b342b);
+		border-radius: 50px;
+		background: var(--lf-surface-paper, var(--lf-paper, #fbfbf8));
+		color: var(--lf-ink, #263432);
+		font: inherit;
+		font-size: 12px;
+		font-weight: 600;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			background 200ms,
+			border-color 200ms,
+			color 200ms;
+	}
+	.ask-form-btn:hover {
+		background: var(--lf-hover-fill, #263b340a);
+		border-color: var(--lf-border-strong, #263b344d);
+	}
+	.ask-form-btn svg {
+		width: 16px;
+		height: 16px;
+		flex-shrink: 0;
+	}
+	.ask-divider {
+		width: 1px;
+		height: 24px;
+		background: var(--lf-line, #263b342b);
+		flex-shrink: 0;
+	}
+	.ask-wa-btn {
 		display: grid;
 		place-items: center;
 		flex-shrink: 0;
@@ -260,14 +338,15 @@ const fallback = formatBookingMessage(lang, treatment);
 			background 250ms,
 			transform 350ms var(--lf-ease, cubic-bezier(0.16, 1, 0.3, 1));
 	}
-	.ask button:hover {
+	.ask-wa-btn:hover {
 		background: #f2a35e;
 		transform: scale(1.06);
 	}
-	.ask button:active {
+	.ask-wa-btn:active {
 		transform: scale(0.94);
 	}
-	.ask svg {
+	.ask-wa-btn svg,
+	.ask-phone svg {
 		width: 21px;
 		height: 21px;
 	}
@@ -323,23 +402,23 @@ const fallback = formatBookingMessage(lang, treatment);
 			0 24px 64px #0f1f2447,
 			0 2px 8px #0f1f2414;
 	}
-	.ask.ask-float .ask-example {
-		right: 132px;
-	}
 	@media (max-width: 760px) {
 		.ask {
 			min-height: 58px;
 			padding: 6px 6px 6px 20px;
+			gap: 8px;
 		}
 		.ask input {
 			font-size: 16px;
 		}
-		.ask button {
+		.ask-wa-btn {
 			width: 46px;
 			height: 46px;
 		}
+		.ask-actions {
+			gap: 6px;
+		}
 		.ask-example {
-			inset: 0 62px 0 20px;
 			font-size: 16px;
 		}
 		.ask.ask-float,
@@ -347,8 +426,28 @@ const fallback = formatBookingMessage(lang, treatment);
 			bottom: calc(12px + env(safe-area-inset-bottom));
 			width: calc(100% - 24px);
 		}
-		.ask.ask-float .ask-example {
-			right: 108px;
+	}
+	@media (max-width: 560px) {
+		.ask-form-btn {
+			width: 44px;
+			height: 44px;
+			padding: 0;
+		}
+		.ask-form-btn span {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		.ask-form-btn svg {
+			width: 19px;
+			height: 19px;
+		}
+		.ask-phone {
+			width: 44px;
+			height: 44px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
