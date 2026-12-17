@@ -63,6 +63,10 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
+			customPages: [
+				'https://laguntzafisioterapia.com/es/contact/',
+				'https://laguntzafisioterapia.com/eu/contact/'
+			],
 			// lastmod is the one sitemap field Google actually uses, and only
 			// while it stays trustworthy. Stamping every page with build time
 			// would claim all 18 pages changed on every deploy and get the
