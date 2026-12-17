@@ -1,6 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { home } from '@config/home';
+import { getWhatsAppBookingUrl, home } from '@config/home';
 import { WhatsApp, Phone } from '@config/company';
 import { getLangFromUrl } from '@i18n/utils';
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
 const { contained = false, title, text } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
-const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const bookingUrl = getWhatsAppBookingUrl(lang);
 ---
 
 <section class:list={['next-step', { 'next-step--contained': contained }]}>

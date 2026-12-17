@@ -4,13 +4,12 @@ import WhiteBrandLogo from '@images/logos/logo-white-horizontal.svg';
 import { Icon } from 'astro-icon/components';
 import ThemeSwitcher from '@components/theme-switcher/ThemeSwitcher.astro';
 import { getLangFromUrl, switchLanguage } from '@i18n/utils';
-import { home } from '@config/home';
-import { WhatsApp } from '@config/company';
+import { getWhatsAppBookingUrl, home } from '@config/home';
 
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
 const paths = ['services/', 'about/', 'consulta/', 'contact/'];
-const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const bookingUrl = getWhatsAppBookingUrl(lang);
 const eu = lang === 'eu';
 ---
 

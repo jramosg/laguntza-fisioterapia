@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import { home } from '@config/home';
+import { getWhatsAppBookingUrl, home } from '@config/home';
 import { Address, Phone, WhatsApp, SERVICES } from '@config/company';
 import Jokin from '@images/jokin.webp';
 import Treatment from '@images/rehab.webp';
@@ -19,7 +19,7 @@ const c = home[lang];
 const specialized = SERVICES[lang].sections.find(
 	service => service.id === 'specialized-techniques'
 )!;
-const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const bookingUrl = getWhatsAppBookingUrl(lang);
 ---
 
 <div class="home">

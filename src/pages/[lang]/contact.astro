@@ -6,7 +6,7 @@ import LeafletMap from '@components/LeafletMap.astro';
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
-import { home } from '@config/home';
+import { getWhatsAppBookingUrl, home } from '@config/home';
 import { Address, Email, Phone, WhatsApp } from '@config/company';
 import Entrance from '@images/consulta-entrada.webp';
 export function getStaticPaths() {
@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
 const eu = lang === 'eu';
-const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const bookingUrl = getWhatsAppBookingUrl(lang);
 const seo = {
 	title: eu
 		? 'Kontaktua eta hitzorduak Urnietan | Laguntza Fisioterapia'
