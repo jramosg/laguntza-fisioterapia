@@ -1,0 +1,95 @@
+---
+import type { ImageMetadata } from 'astro';
+import Layout from './Page.astro';
+import Container from '@components/core/Container.astro';
+import SectionHero from '@components/SectionHero.astro';
+import ServiceSchema from '@components/head/ServiceSchema.astro';
+import ServiceLocation from '@components/services/ServiceLocation.astro';
+import ServiceCTA from '@components/services/ServiceCTA.astro';
+import { getLangFromUrl } from '@i18n/utils';
+import type { Langs } from '@i18n/ui';
+
+export interface ServiceHeroProps {
+	id: string;
+	title: string;
+	subtitle: string;
+	image: ImageMetadata;
+	imageAlt: string;
+	imagePosition?: string;
+	imageLayout?: 'wide' | 'portrait';
+	showImageCaption?: boolean;
+	eyebrow?: string;
+}
+
+export interface Props {
+	lang?: Langs;
+	slug: string;
+	seo: {
+		title: string;
+		description: string;
+	};
+	hero: ServiceHeroProps;
+}
+
+const {
+	lang = getLangFromUrl(Astro.url),
+	slug,
+	seo,
+	hero
+} = Astro.props as Props;
+
+const pageSeo = {
+	title: seo.title,
+	description: seo.description,
+	breadcrumb: [
+		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
+		{
+			name: lang === 'eu' ? 'Zerbitzuak' : 'Servicios',
+			url: `/${lang}/services/`
+		},
+		{
+			name: hero.title,
+			url: `/${lang}/services/${slug}/`
+		}
+	]
+};
+---
+
+<Layout seo={pageSeo}>
+	<ServiceSchema slot="head" name={hero.title} description={seo.description} />
+	<slot name="head" slot="head" />
+	<SectionHero
+		id={hero.id}
+		image={hero.image}
+		imageAlt={hero.imageAlt}
+		imagePosition={hero.imagePosition}
+		imageLayout={hero.imageLayout}
+		showImageCaption={hero.showImageCaption}
+		eyebrow={hero.eyebrow}
+	>
+		<h1 slot="title">{hero.title}</h1>
+		<Fragment slot="desc">{hero.subtitle}</Fragment>
+	</SectionHero>
+
+	<Container class="service-page">
+		<article class="service-content">
+			<slot />
+
+			<ServiceLocation />
+
+			<ServiceCTA />
+		</article>
+	</Container>
+</Layout>
+
+<style>
+	.service-page {
+		padding-top: var(--s6);
+		padding-bottom: var(--s6);
+	}
+
+	.service-content {
+		max-width: 900px;
+		margin: 0 auto;
+	}
+</style>

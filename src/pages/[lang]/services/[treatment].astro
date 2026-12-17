@@ -1,19 +1,14 @@
 ---
-import Layout from '@layouts/Page.astro';
-import Container from '@components/core/Container.astro';
-import SectionHero from '@components/SectionHero.astro';
+import ServicePage from '@layouts/ServicePage.astro';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import type { Langs } from '@i18n/ui';
 import { treatments, type Treatment } from '@config/treatments';
 import ServiceIntro from '@components/services/ServiceIntro.astro';
 import ServiceGridSection from '@components/services/ServiceGridSection.astro';
 import ServiceBenefits from '@components/services/ServiceBenefits.astro';
-import ServiceLocation from '@components/services/ServiceLocation.astro';
-import ServiceCTA from '@components/services/ServiceCTA.astro';
 import ServiceStepper from '@components/services/ServiceStepper.astro';
 import ServiceTextSection from '@components/services/ServiceTextSection.astro';
 import FAQ from '@components/sections/FAQ.astro';
-import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
 
@@ -38,15 +33,19 @@ const c = treatment.copy[lang];
 
 const seo = {
 	title: c.seoTitle,
-	description: c.seoDescription,
-	breadcrumb: [
-		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
-		{
-			name: lang === 'eu' ? 'Zerbitzuak' : 'Servicios',
-			url: `/${lang}/services/`
-		},
-		{ name: c.heroTitle, url: `/${lang}/services/${treatment.slug}/` }
-	]
+	description: c.seoDescription
+};
+
+const hero = {
+	id: `${treatment.slug}-hero`,
+	title: c.heroTitle,
+	subtitle: c.heroSubtitle,
+	image: treatment.image,
+	imageAlt: c.imageAlt,
+	imagePosition: treatment.imagePosition,
+	imageLayout: treatment.imageLayout,
+	showImageCaption: treatment.imageLayout === 'wide',
+	eyebrow: c.label
 };
 
 const faqSchema = {
@@ -60,75 +59,37 @@ const faqSchema = {
 };
 ---
 
-<Layout {seo}>
-	<ServiceSchema
-		slot="head"
-		name={c.heroTitle}
-		description={c.seoDescription}
-	/>
+<ServicePage {lang} slug={treatment.slug} {seo} {hero}>
 	<script
 		slot="head"
 		type="application/ld+json"
 		set:html={JSON.stringify(faqSchema)}
 	/>
-	<SectionHero
-		id={`${treatment.slug}-hero`}
-		image={treatment.image}
-		imageAlt={c.imageAlt}
-		imagePosition={treatment.imagePosition}
-		imageLayout={treatment.imageLayout}
-		showImageCaption={treatment.imageLayout === 'wide'}
-		eyebrow={c.label}
-	>
-		<h1 slot="title">{c.heroTitle}</h1>
-		<Fragment slot="desc">{c.heroSubtitle}</Fragment>
-	</SectionHero>
+	<ServiceIntro
+		title={c.whatIsTitle}
+		text={c.whatIsText}
+		detailText={c.detailText}
+		image={treatment.introImage}
+		imageAlt={c.introAlt}
+		imagePosition={treatment.introPosition}
+	/>
 
-	<Container class="service-page">
-		<article class="service-content">
-			<ServiceIntro
-				title={c.whatIsTitle}
-				text={c.whatIsText}
-				detailText={c.detailText}
-				image={treatment.introImage}
-				imageAlt={c.introAlt}
-				imagePosition={treatment.introPosition}
-			/>
+	<ClinicalCareNotice {lang} />
 
-			<ClinicalCareNotice {lang} />
+	<ServiceStepper title={c.sessionTitle} items={c.session} />
 
-			<ServiceStepper title={c.sessionTitle} items={c.session} />
+	<ServiceGridSection title={c.forWhomTitle} items={c.forWhom} />
 
-			<ServiceGridSection title={c.forWhomTitle} items={c.forWhom} />
+	<ServiceBenefits title={c.goalsTitle} benefits={c.goals} />
 
-			<ServiceBenefits title={c.goalsTitle} benefits={c.goals} />
+	<ServiceTextSection title={c.safetyTitle} paragraphs={c.safety} />
 
-			<ServiceTextSection title={c.safetyTitle} paragraphs={c.safety} />
+	<FAQ
+		id={`${treatment.slug}-faq-title`}
+		title={c.faqTitle}
+		items={c.faq}
+		compact
+	/>
 
-			<FAQ
-				id={`${treatment.slug}-faq-title`}
-				title={c.faqTitle}
-				items={c.faq}
-				compact
-			/>
-
-			<RelatedServices current={treatment.slug} />
-
-			<ServiceLocation />
-
-			<ServiceCTA />
-		</article>
-	</Container>
-</Layout>
-
-<style>
-	.service-page {
-		padding-top: var(--s6);
-		padding-bottom: var(--s6);
-	}
-
-	.service-content {
-		max-width: 900px;
-		margin: 0 auto;
-	}
-</style>
+	<RelatedServices current={treatment.slug} />
+</ServicePage>
