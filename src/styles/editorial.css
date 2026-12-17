@@ -59,6 +59,7 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	--lf-success-surface: #1c352d;
 	--lf-error-surface: #3e2824;
 	--lf-error-text: #ffb49f;
+	--lf-error-border: #e08267;
 	--theme-primary: #a3c6d3;
 	--theme-surface-1: #18282e;
 	--theme-primary-container: #20383f;

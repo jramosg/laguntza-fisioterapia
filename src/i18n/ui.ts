@@ -465,7 +465,49 @@ export const ui = {
 		'service.rehab.faq-title': 'Preguntas sobre rehabilitación y ejercicio',
 		'service.rehab.faq-4-q': '¿Cómo valoramos si estoy avanzando?',
 		'service.rehab.faq-4-a':
-			'Comparando con el punto de partida: cómo haces una tarea, cuánto movimiento o fuerza tienes y cómo toleras la actividad. Tus sensaciones y dificultades también cuentan al revisar los objetivos.'
+			'Comparando con el punto de partida: cómo haces una tarea, cuánto movimiento o fuerza tienes y cómo toleras la actividad. Tus sensaciones y dificultades también cuentan al revisar los objetivos.',
+
+		// Contact form validation and status copy
+		'contact.form.error.name-required': 'Escribe tu nombre.',
+		'contact.form.error.name-max':
+			'El nombre no puede superar los 120 caracteres.',
+		'contact.form.error.email-required': 'Escribe tu dirección de email.',
+		'contact.form.error.email-invalid':
+			'Escribe una dirección de email válida.',
+		'contact.form.error.email-max':
+			'El email no puede superar los 254 caracteres.',
+		'contact.form.error.phone-max':
+			'El teléfono no puede superar los 32 caracteres.',
+		'contact.form.error.message-required': 'Escribe tu mensaje.',
+		'contact.form.error.message-max':
+			'El mensaje no puede superar los 6.000 caracteres.',
+		'contact.form.error.privacy-required':
+			'Confirma que has recibido la información de privacidad.',
+		'contact.form.error.attachment-too-large':
+			'«{name}» supera los 10 MiB. Elige un archivo más pequeño.',
+		'contact.form.error.attachment-invalid-file':
+			'No se puede adjuntar «{name}». Elige un JPG, PNG, PDF, DOC, DOCX o TXT que no esté vacío y tenga un nombre válido.',
+		'contact.form.error.attachment-max-count':
+			'Puedes adjuntar hasta 3 archivos. Quita uno para añadir otro.',
+		'contact.form.error.attachment-max-total':
+			'Los archivos superan los 15 MiB en total. Quita alguno o elige archivos más pequeños.',
+		'contact.form.error.attachment-submit':
+			'Adjunta hasta 3 archivos JPG, PNG, PDF, DOC, DOCX o TXT: 10 MiB por archivo y 15 MiB en total. Comprueba también el formato de los archivos.',
+		'contact.form.error.attachment-invalid-content':
+			'El contenido de alguno de los archivos adjuntos no coincide con su formato. Usa archivos JPG, PNG, PDF, DOC, DOCX o TXT válidos.',
+		'contact.form.error.validation-generic':
+			'No se ha podido validar el formulario. Revisa los datos e inténtalo de nuevo.',
+		'contact.form.error.rate-limit':
+			'Has enviado varias solicitudes. Inténtalo de nuevo en unos minutos.',
+		'contact.form.error.delivery-prefix':
+			'No se ha podido confirmar el envío. Tu texto sigue aquí; vuelve a intentarlo o',
+		'contact.form.error.delivery-whatsapp':
+			'escríbeme por WhatsApp ({phone}) ↗',
+		'contact.form.status.sending': 'Enviando…',
+		'contact.form.status.delivered':
+			'Gracias. Tu mensaje se ha enviado; me pondré en contacto contigo lo antes posible.',
+		'contact.form.status.validated':
+			'Formulario validado. En este entorno de prueba no se envían correos.'
 	},
 	eu: {
 		'nav.home': 'Hasiera',
@@ -831,7 +873,47 @@ export const ui = {
 			'Bai. Helburuak oinez ibiltzea, altxatzea edo etxeko zereginak egitea ere izan daitezke. Ariketen aukeraketa zure gaitasunetatik eta beharretatik abiatzen da, inoiz entrenatu ez baduzu ere.',
 		'service.rehab.faq-4-q': 'Nola baloratzen dugu aurrera egiten ari naizen?',
 		'service.rehab.faq-4-a':
-			'Abiapuntuarekin alderatuz: zeregin bat nola egiten duzun, zenbateko mugimendua edo indarra duzun eta jarduera nola jasaten duzun. Zure sentsazioak eta zailtasunak ere kontuan hartzen ditugu helburuak berrikustean.'
+			'Abiapuntuarekin alderatuz: zeregin bat nola egiten duzun, zenbateko mugimendua edo indarra duzun eta jarduera nola jasaten duzun. Zure sentsazioak eta zailtasunak ere kontuan hartzen ditugu helburuak berrikustean.',
+
+		// Contact form validation and status copy
+		'contact.form.error.name-required': 'Idatzi zure izena.',
+		'contact.form.error.name-max':
+			'Izenak gehienez 120 karaktere izan ditzake.',
+		'contact.form.error.email-required': 'Idatzi zure email helbidea.',
+		'contact.form.error.email-invalid': 'Idatzi baliozko email helbide bat.',
+		'contact.form.error.email-max':
+			'Email helbideak gehienez 254 karaktere izan ditzake.',
+		'contact.form.error.phone-max':
+			'Telefonoak gehienez 32 karaktere izan ditzake.',
+		'contact.form.error.message-required': 'Idatzi zure mezua.',
+		'contact.form.error.message-max':
+			'Mezuak gehienez 6.000 karaktere izan ditzake.',
+		'contact.form.error.privacy-required':
+			'Berretsi pribatutasunari buruzko informazioa jaso duzula.',
+		'contact.form.error.attachment-too-large':
+			'«{name}» fitxategiak 10 MiB baino gehiago ditu. Aukeratu txikiago bat.',
+		'contact.form.error.attachment-invalid-file':
+			'Ezin da «{name}» erantsi. Erabili hutsik ez dagoen JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi bat, baliozko izenarekin.',
+		'contact.form.error.attachment-max-count':
+			'Gehienez 3 fitxategi erantsi ditzakezu. Kendu bat beste bat gehitzeko.',
+		'contact.form.error.attachment-max-total':
+			'Fitxategiek ezin dute 15 MiB baino gehiago izan guztira. Kendu bat edo aukeratu txikiagoak.',
+		'contact.form.error.attachment-submit':
+			'Erantsi gehienez 3 JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi: 10 MiB gehienez bakoitzeko eta 15 MiB guztira. Egiaztatu fitxategien formatua ere.',
+		'contact.form.error.attachment-invalid-content':
+			'Erantsitako fitxategiren baten edukia ez dator bat formatuarekin. Erabili baliozko JPG, PNG, PDF, DOC, DOCX edo TXT fitxategiak.',
+		'contact.form.error.validation-generic':
+			'Ezin izan da formularioa baliozkotu. Berrikusi datuak eta saiatu berriro.',
+		'contact.form.error.rate-limit':
+			'Eskaera gehiegi. Saiatu berriro minutu batzuk barru.',
+		'contact.form.error.delivery-prefix':
+			'Ezin izan da bidalketa baieztatu. Zure testua mantendu dugu; saiatu berriro edo',
+		'contact.form.error.delivery-whatsapp': 'idatzi WhatsApp bidez ({phone}) ↗',
+		'contact.form.status.sending': 'Bidaltzen…',
+		'contact.form.status.delivered':
+			'Eskerrik asko. Zure mezua bidali da; lehenbailehen jarriko naiz zurekin harremanetan.',
+		'contact.form.status.validated':
+			'Formularioa baliozkotu da. Proba-ingurune honetan ez da emailik bidaltzen.'
 	}
 };
 
