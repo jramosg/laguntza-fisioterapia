@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { readFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const base = 'http://127.0.0.1:4399';
 let server;
 let logs = '';
+let ipCounter = 1;
+function nextIp() {
+	return `198.51.100.${ipCounter++}`;
+}
 before(async () => {
 	const runtimeEnv = {
 		...process.env,
@@ -95,7 +100,7 @@ test('the action validates a form while delivery is disabled without requiring A
 	);
 	const response = await fetch(`${base}/_actions/contact/`, {
 		method: 'POST',
-		headers: { Origin: base },
+		headers: { Origin: base, 'X-Forwarded-For': nextIp() },
 		body: form
 	});
 	assert.equal(response.status, 200);
@@ -109,7 +114,7 @@ test('the action rejects malformed submissions, invalid attachments and the hone
 		for (const [key, value] of Object.entries(changes)) form.set(key, value);
 		const response = await fetch(`${base}/_actions/contact/`, {
 			method: 'POST',
-			headers: { Origin: base },
+			headers: { Origin: base, 'X-Forwarded-For': nextIp() },
 			body: form
 		});
 		assert.equal(response.status, 400);
@@ -118,7 +123,7 @@ test('the action rejects malformed submissions, invalid attachments and the hone
 	form.append('attachments', new File(['test'], 'bad.exe'));
 	const response = await fetch(`${base}/_actions/contact/`, {
 		method: 'POST',
-		headers: { Origin: base },
+		headers: { Origin: base, 'X-Forwarded-For': nextIp() },
 		body: form
 	});
 	assert.equal(response.status, 400);
@@ -130,7 +135,7 @@ test('the action rejects missing or invalid privacy acknowledgement', async () =
 		else form.set('privacyAcknowledged', value);
 		const response = await fetch(`${base}/_actions/contact/`, {
 			method: 'POST',
-			headers: { Origin: base },
+			headers: { Origin: base, 'X-Forwarded-For': nextIp() },
 			body: form
 		});
 		assert.equal(response.status, 400);
@@ -146,7 +151,7 @@ test('accepts a 6 MiB attachment above the previous file and Astro body limits',
 	);
 	const response = await fetch(`${base}/_actions/contact/`, {
 		method: 'POST',
-		headers: { Origin: base },
+		headers: { Origin: base, 'X-Forwarded-For': nextIp() },
 		body: form
 	});
 	assert.equal(response.status, 200);
@@ -159,7 +164,7 @@ test('rejects executable content disguised as an allowed attachment', async () =
 	);
 	const response = await fetch(`${base}/_actions/contact/`, {
 		method: 'POST',
-		headers: { Origin: base },
+		headers: { Origin: base, 'X-Forwarded-For': nextIp() },
 		body: form
 	});
 	assert.equal(response.status, 400);
@@ -174,7 +179,7 @@ test('rejects request bodies exceeding the configured 16 MiB limit', async () =>
 	);
 	const response = await fetch(`${base}/_actions/contact/`, {
 		method: 'POST',
-		headers: { Origin: base },
+		headers: { Origin: base, 'X-Forwarded-For': nextIp() },
 		body: form
 	});
 	assert.equal(response.status, 413);
@@ -182,7 +187,7 @@ test('rejects request bodies exceeding the configured 16 MiB limit', async () =>
 test('the action rejects cross-origin form submissions', async () => {
 	const response = await fetch(`${base}/_actions/contact/`, {
 		method: 'POST',
-		headers: { Origin: 'https://other.example' },
+		headers: { Origin: 'https://other.example', 'X-Forwarded-For': nextIp() },
 		body: makeForm()
 	});
 	assert.equal(response.status, 403);
@@ -194,12 +199,157 @@ test('accepts the validated HTTPS origin forwarded by Nginx', async () => {
 			Host: 'test.laguntzafisioterapia.com',
 			'X-Forwarded-Host': 'test.laguntzafisioterapia.com',
 			'X-Forwarded-Proto': 'https',
-			'X-Forwarded-For': '198.51.100.10',
+			'X-Forwarded-For': nextIp(),
 			Origin: 'https://test.laguntzafisioterapia.com'
 		},
 		body: makeForm()
 	});
 	assert.equal(response.status, 200);
+});
+test('rate limits contact submissions before decoding attachments even when delivery is disabled', async () => {
+	const ip = nextIp();
+	const warmup = [];
+	for (let i = 0; i < 3; i++) {
+		const res = await fetch(`${base}/_actions/contact/`, {
+			method: 'POST',
+			headers: { Origin: base, 'X-Forwarded-For': ip },
+			body: makeForm()
+		});
+		warmup.push(res.status);
+	}
+	assert.deepEqual(warmup, [200, 200, 429]);
+
+	const form = makeForm();
+	form.set('requestId', 'not-a-uuid');
+	form.set('website', 'honeypot-filled');
+	const invalidTxt = new Uint8Array(128 * 1024);
+	invalidTxt.fill(0x61);
+	invalidTxt[invalidTxt.length - 1] = 0x00;
+	form.append(
+		'attachments',
+		new File([invalidTxt], 'invalid-1.txt', { type: 'text/plain' })
+	);
+	const blocked = await fetch(`${base}/_actions/contact/`, {
+		method: 'POST',
+		headers: { Origin: base, 'X-Forwarded-For': ip },
+		body: form
+	});
+	assert.equal(blocked.status, 429);
+	const body = await blocked.text();
+	assert.match(body, /TOO_MANY_REQUESTS/);
+	assert.doesNotMatch(body, /Invalid attachment content/);
+});
+test('keeps peak RSS well below 256 MiB under a 10-request burst from a rate-limited IP', async () => {
+	const burstPort = '4398';
+	const burstBase = `http://127.0.0.1:${burstPort}`;
+	const burstEnv = {
+		...process.env,
+		NODE_ENV: 'production',
+		NODE_OPTIONS: '--max-old-space-size=96',
+		HOST: '127.0.0.1',
+		PORT: burstPort,
+		EMAIL_ENABLED: 'true',
+		RESEND_API_KEY: '',
+		FROM_EMAIL: '',
+		COMPANY_EMAIL: ''
+	};
+	delete burstEnv.NODE_TEST_CONTEXT;
+	const burstServer = spawn(process.execPath, ['dist/server/entry.mjs'], {
+		env: burstEnv,
+		stdio: ['ignore', 'pipe', 'pipe']
+	});
+	try {
+		for (let attempt = 0; attempt < 100; attempt++) {
+			if (burstServer.exitCode !== null)
+				throw new Error('Burst test runtime exited early');
+			try {
+				const res = await fetch(`${burstBase}/health/`, {
+					signal: AbortSignal.timeout(1000),
+					headers: { Connection: 'close' }
+				});
+				if (res.status === 200) break;
+			} catch {
+				await delay(100);
+			}
+		}
+		const ip = '203.0.113.42';
+		const warmup = [];
+		for (let i = 0; i < 3; i++) {
+			const res = await fetch(`${burstBase}/_actions/contact/`, {
+				method: 'POST',
+				headers: { Origin: burstBase, 'X-Forwarded-For': ip },
+				body: makeForm()
+			});
+			warmup.push(res.status);
+		}
+		assert.deepEqual(warmup, [503, 503, 429]);
+
+		const payload = new Uint8Array(Math.floor(7.5 * 1024 * 1024));
+		payload.fill(0x61);
+		payload[payload.length - 1] = 0x00;
+
+		const checkForm = makeForm();
+		checkForm.set('requestId', 'not-a-uuid');
+		checkForm.set('website', 'honeypot-filled');
+		checkForm.append(
+			'attachments',
+			new File([payload], 'a.txt', { type: 'text/plain' })
+		);
+		checkForm.append(
+			'attachments',
+			new File([payload], 'b.txt', { type: 'text/plain' })
+		);
+		const gated = await fetch(`${burstBase}/_actions/contact/`, {
+			method: 'POST',
+			headers: { Origin: burstBase, 'X-Forwarded-For': ip },
+			body: checkForm
+		});
+		assert.equal(gated.status, 429);
+		assert.doesNotMatch(await gated.text(), /Invalid attachment content/);
+
+		const results = await Promise.all(
+			Array.from({ length: 10 }, async (_, index) => {
+				const form = makeForm();
+				form.set('requestId', 'not-a-uuid');
+				form.set('website', 'honeypot-filled');
+				form.append(
+					'attachments',
+					new File([payload], `burst-${index}-a.txt`, { type: 'text/plain' })
+				);
+				form.append(
+					'attachments',
+					new File([payload], `burst-${index}-b.txt`, { type: 'text/plain' })
+				);
+				const res = await fetch(`${burstBase}/_actions/contact/`, {
+					method: 'POST',
+					headers: { Origin: burstBase, 'X-Forwarded-For': ip },
+					body: form
+				});
+				await res.text();
+				return res.status;
+			})
+		);
+		assert.deepEqual(
+			results,
+			Array.from({ length: 10 }, () => 429)
+		);
+
+		if (process.platform === 'linux') {
+			const status = await readFile(`/proc/${burstServer.pid}/status`, 'utf8');
+			const match = status.match(/^VmHWM:\s+(\d+)\s+kB$/m);
+			assert.ok(match, 'Expected VmHWM in /proc/<pid>/status');
+			const peakMiB = Number(match[1]) / 1024;
+			assert.ok(
+				peakMiB < 256,
+				`Expected peak RSS < 256 MiB, got ${peakMiB.toFixed(1)} MiB`
+			);
+		}
+	} finally {
+		if (burstServer.exitCode === null) {
+			burstServer.kill('SIGTERM');
+			await once(burstServer, 'exit');
+		}
+	}
 });
 test('missing pages return the bilingual custom 404', async () => {
 	const response = await fetch(`${base}/not-a-real-page/`);
