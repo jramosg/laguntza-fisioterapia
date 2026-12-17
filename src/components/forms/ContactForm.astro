@@ -1,8 +1,39 @@
 ---
+import { actions, isInputError } from 'astro:actions';
 import { Icon } from 'astro-icon/components';
+import { Phone, WhatsApp } from '@config/company';
 import { getLangFromUrl } from '@i18n/utils';
+import {
+	getContactErrorMessages,
+	getContactSuccessMessage
+} from '@lib/contact';
 const lang = getLangFromUrl(Astro.url);
 const eu = lang === 'eu';
+const actionResult = Astro.getActionResult(actions.contact);
+const actionError = actionResult?.error;
+const inputError = actionError ? isInputError(actionError) : false;
+const isAttachmentInputError = Boolean(
+	actionError &&
+	isInputError(actionError) &&
+	(actionError.fields.attachments?.length ||
+		actionError.issues.some(issue => issue.path[0] === 'attachments'))
+);
+const initialError = actionError
+	? getContactErrorMessages(lang, {
+			code: actionError.code,
+			isInputError: inputError,
+			isAttachmentInputError
+		})
+	: undefined;
+const initialStatus = actionResult?.data
+	? {
+			message: getContactSuccessMessage(lang, actionResult.data.delivered),
+			error: false
+		}
+	: initialError
+		? { message: initialError.status, error: true }
+		: undefined;
+const initialAttachmentError = initialError?.attachment ?? '';
 ---
 
 <laguntza-contact data-lang={lang}>
@@ -19,7 +50,12 @@ const eu = lang === 'eu';
 				: 'Déjame tus datos y me pondré en contacto contigo.'}
 		</p>
 	</div>
-	<form id="contactForm">
+	<form
+		id="contactForm"
+		method="post"
+		action={actions.contact}
+		enctype="multipart/form-data"
+	>
 		<input type="hidden" name="lang" value={lang} />
 		<div class="contact-trap" aria-hidden="true">
 			<label for="contact-website">Website</label>
@@ -125,8 +161,8 @@ const eu = lang === 'eu';
 				<span>JPG, PNG, PDF, DOC, DOCX, TXT</span>
 				<span>
 					{eu
-						? '3 fitxategi gehienez · 10 MiB bakoitzeko · 15 MiB guztira'
-						: 'Hasta 3 archivos · 10 MiB por archivo · 15 MiB en total'}
+						? '3 fitxategi gehienez · 10 MB bakoitzeko · 15 MB guztira'
+						: 'Hasta 3 archivos · 10 MB por archivo · 15 MB en total'}
 				</span>
 			</div>
 			<ul
@@ -136,7 +172,14 @@ const eu = lang === 'eu';
 				hidden
 			></ul>
 			<p class="attachment-count" data-attachment-count role="status"></p>
-			<p id="attachment-error" class="attachment-error" role="alert" hidden></p>
+			<p
+				id="attachment-error"
+				class="attachment-error"
+				role="alert"
+				hidden={!initialAttachmentError}
+			>
+				{initialAttachmentError}
+			</p>
 			<template data-attachment-template>
 				<li class="attachment-file">
 					<span class="attachment-file-icon">
@@ -200,14 +243,59 @@ const eu = lang === 'eu';
 		role="status"
 		aria-live="polite"
 		tabindex="-1"
-		hidden
-	></div>
-	<noscript>
-		<p>
-			{eu
-				? 'Formularioak JavaScript behar du. Telefonoz edo WhatsApp bidez harremanetan jar zaitezke.'
-				: 'El formulario necesita JavaScript. Puedes contactar por teléfono o WhatsApp.'}
+		data-error={initialStatus?.error ? '' : undefined}
+		hidden={!initialStatus}
+	>
+		<p class="form-status-message" data-status-message>
+			{initialStatus?.message ?? ''}
 		</p>
+		<div
+			class="form-status-fallbacks"
+			data-status-fallbacks
+			hidden={!initialStatus?.error}
+		>
+			<a href={WhatsApp.url} target="_blank" rel="noopener noreferrer">
+				WhatsApp ({WhatsApp.name})
+			</a>
+			<a
+				href={Phone.url}
+				aria-label={`${eu ? 'Deitu telefono finkora' : 'Llamar al fijo'} ${Phone.name}`}
+			>
+				{eu ? 'Finkoa' : 'Fijo'}: {Phone.name}
+			</a>
+			<a
+				href={WhatsApp.urlCall}
+				aria-label={`${eu ? 'Deitu mugikorrera' : 'Llamar al móvil'} ${WhatsApp.name}`}
+			>
+				{eu ? 'Mugikorra' : 'Móvil'}: {WhatsApp.name}
+			</a>
+		</div>
+	</div>
+	<noscript>
+		<div class="form-noscript">
+			<p>
+				{eu
+					? 'JavaScript gabe ere bidal dezakezu formularioa, edo nahiago baduzu zuzenean jarri harremanetan:'
+					: 'Puedes enviar el formulario sin JavaScript o, si lo prefieres, contactar directamente:'}
+			</p>
+			<div class="form-status-fallbacks">
+				<a href={WhatsApp.url} target="_blank" rel="noopener noreferrer">
+					WhatsApp ({WhatsApp.name})
+				</a>
+				<a
+					href={Phone.url}
+					aria-label={`${eu ? 'Deitu telefono finkora' : 'Llamar al fijo'} ${Phone.name}`}
+				>
+					{eu ? 'Finkoa' : 'Fijo'}: {Phone.name}
+				</a>
+				<a
+					href={WhatsApp.urlCall}
+					aria-label={`${eu ? 'Deitu mugikorrera' : 'Llamar al móvil'} ${WhatsApp.name}`}
+				>
+					{eu ? 'Mugikorra' : 'Móvil'}: {WhatsApp.name}
+				</a>
+			</div>
+		</div>
 	</noscript>
 </laguntza-contact>
 <style>
@@ -524,6 +612,42 @@ const eu = lang === 'eu';
 	}
 	.form-status[hidden] {
 		display: none;
+	}
+	.form-status-message {
+		margin: 0;
+	}
+	.form-status-fallbacks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 18px;
+		margin-top: 12px;
+		font-size: 14px;
+	}
+	.form-status-fallbacks[hidden] {
+		display: none;
+	}
+	.form-status-fallbacks a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		font-weight: 500;
+		text-underline-offset: 0.2em;
+	}
+	.form-noscript {
+		font-size: 14px;
+		line-height: 1.7;
+		color: var(--lf-muted);
+		background: var(--lf-surface-soft, #eef1eb);
+		border-radius: 12px;
+		padding: 18px 20px;
+		margin-top: 20px;
+	}
+	.form-noscript p {
+		margin: 0;
+	}
+	.form-noscript .form-status-fallbacks a {
+		color: var(--lf-ink);
 	}
 	button[aria-busy='true'] svg {
 		animation: busy 1.2s linear infinite;

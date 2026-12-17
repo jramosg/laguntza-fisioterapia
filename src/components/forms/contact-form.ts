@@ -1,5 +1,7 @@
-import { actions } from 'astro:actions';
+import { actions, isInputError } from 'astro:actions';
 import {
+	getContactErrorMessages,
+	getContactSuccessMessage,
 	isAllowedAttachment,
 	maxAttachments,
 	maxAttachmentSize,
@@ -17,8 +19,15 @@ class LaguntzaContact extends HTMLElement {
 		const button = this.querySelector<HTMLButtonElement>('button[type=submit]');
 		const label = this.querySelector<HTMLElement>('[data-submit-label]');
 		const status = this.querySelector<HTMLElement>('.form-status');
+		const statusMessage = this.querySelector<HTMLElement>(
+			'[data-status-message]'
+		);
+		const statusFallbacks = this.querySelector<HTMLElement>(
+			'[data-status-fallbacks]'
+		);
 		if (!form || !button || !label || !status) return;
-		const eu = this.dataset.lang === 'eu';
+		const lang = this.dataset.lang === 'eu' ? 'eu' : 'es';
+		const eu = lang === 'eu';
 		const originalLabel = label.textContent;
 		const signal = this.lifecycle.signal;
 		const attachments = this.querySelector<HTMLElement>('.attachment-options');
@@ -33,11 +42,11 @@ class LaguntzaContact extends HTMLElement {
 		const count = this.querySelector<HTMLElement>('[data-attachment-count]');
 		const fileError = this.querySelector<HTMLElement>('.attachment-error');
 		const formatSize = (size: number) => {
-			const mib = size >= 1024 ** 2;
-			const value = mib ? size / 1024 ** 2 : Math.max(1, size / 1024);
+			const mb = size >= 1024 ** 2;
+			const value = mb ? size / 1024 ** 2 : Math.max(1, size / 1024);
 			return `${new Intl.NumberFormat(eu ? 'eu' : 'es', {
-				maximumFractionDigits: mib ? 1 : 0
-			}).format(value)} ${mib ? 'MiB' : 'KiB'}`;
+				maximumFractionDigits: mb ? 1 : 0
+			}).format(value)} ${mb ? 'MB' : 'KB'}`;
 		};
 		const showFileError = (message = '') => {
 			if (!fileError || !picker) return;
@@ -88,8 +97,8 @@ class LaguntzaContact extends HTMLElement {
 				if (file.size > maxAttachmentSize) {
 					showFileError(
 						eu
-							? `«${file.name}» fitxategiak 10 MiB baino gehiago ditu. Aukeratu txikiago bat.`
-							: `«${file.name}» supera los 10 MiB. Elige un archivo más pequeño.`
+							? `«${file.name}» fitxategiak 10 MB baino gehiago ditu. Aukeratu txikiago bat.`
+							: `«${file.name}» supera los 10 MB. Elige un archivo más pequeño.`
 					);
 					return;
 				}
@@ -125,8 +134,8 @@ class LaguntzaContact extends HTMLElement {
 			) {
 				showFileError(
 					eu
-						? 'Fitxategiek ezin dute 15 MiB baino gehiago izan guztira. Kendu bat edo aukeratu txikiagoak.'
-						: 'Los archivos superan los 15 MiB en total. Quita alguno o elige archivos más pequeños.'
+						? 'Fitxategiek ezin dute 15 MB baino gehiago izan guztira. Kendu bat edo aukeratu txikiagoak.'
+						: 'Los archivos superan los 15 MB en total. Quita alguno o elige archivos más pequeños.'
 				);
 				return;
 			}
@@ -194,7 +203,9 @@ class LaguntzaContact extends HTMLElement {
 		);
 		renderFiles();
 		const showStatus = (message: string, error = false) => {
-			status.textContent = message;
+			if (statusMessage) statusMessage.textContent = message;
+			else status.textContent = message;
+			if (statusFallbacks) statusFallbacks.hidden = !error;
 			status.hidden = false;
 			status.toggleAttribute('data-error', error);
 			status.focus();
@@ -214,8 +225,8 @@ class LaguntzaContact extends HTMLElement {
 				) {
 					showStatus(
 						eu
-							? 'Erantsi gehienez 3 JPG, PNG, PDF, DOC edo TXT fitxategi: 10 MiB gehienez bakoitzeko eta 15 MiB guztira. Egiaztatu fitxategien formatua ere.'
-							: 'Adjunta hasta 3 archivos JPG, PNG, PDF, DOC o TXT: 10 MiB por archivo y 15 MiB en total. Comprueba también el formato de los archivos.',
+							? 'Erantsi gehienez 3 JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi: 10 MB gehienez bakoitzeko eta 15 MB guztira. Egiaztatu fitxategien formatua ere.'
+							: 'Adjunta hasta 3 archivos JPG, PNG, PDF, DOC, DOCX o TXT: 10 MB por archivo y 15 MB en total. Comprueba también el formato de los archivos.',
 						true
 					);
 					return;
@@ -234,6 +245,7 @@ class LaguntzaContact extends HTMLElement {
 					this.submission = { fingerprint, id: crypto.randomUUID() };
 				}
 				data.set('requestId', this.submission.id);
+				showFileError();
 				status.hidden = true;
 				button.disabled = true;
 				button.setAttribute('aria-busy', 'true');
@@ -247,39 +259,35 @@ class LaguntzaContact extends HTMLElement {
 						})
 					]);
 					if (!this.isConnected) return;
-					if (result.error)
-						throw new Error(
-							result.error.code === 'TOO_MANY_REQUESTS'
-								? 'rate-limit'
-								: 'server'
+					if (result.error) {
+						const inputError = isInputError(result.error);
+						const isAttachmentInputError = Boolean(
+							isInputError(result.error) &&
+							(result.error.fields.attachments?.length ||
+								result.error.issues.some(
+									issue => issue.path[0] === 'attachments'
+								))
 						);
+						const messages = getContactErrorMessages(lang, {
+							code: result.error.code,
+							isInputError: inputError,
+							isAttachmentInputError
+						});
+						if (messages.attachment) showFileError(messages.attachment);
+						showStatus(messages.status, true);
+						return;
+					}
 					if (result.data.delivered) {
 						form.reset();
 						this.submission = undefined;
-						showStatus(
-							eu
-								? 'Eskerrik asko. Zure mezua bidali da; lehenbailehen jarriko naiz zurekin harremanetan.'
-								: 'Gracias. Tu mensaje se ha enviado; me pondré en contacto contigo lo antes posible.'
-						);
-					} else {
-						showStatus(
-							eu
-								? 'Formularioa baliozkotu da. Proba-ingurune honetan ez da emailik bidaltzen.'
-								: 'Formulario validado. En este entorno de prueba no se envían correos.'
-						);
 					}
+					showStatus(getContactSuccessMessage(lang, result.data.delivered));
 				} catch (error) {
 					if (!this.isConnected) return;
-					showStatus(
-						error instanceof Error && error.message === 'rate-limit'
-							? eu
-								? 'Eskaera gehiegi. Saiatu berriro minutu batzuk barru.'
-								: 'Has enviado varias solicitudes. Inténtalo de nuevo en unos minutos.'
-							: eu
-								? 'Ezin izan da bidalketa baieztatu. Zure testua mantendu dugu; saiatu berriro edo idatzi WhatsApp bidez.'
-								: 'No se ha podido confirmar el envío. Tu texto sigue aquí; vuelve a intentarlo o escríbeme por WhatsApp.',
-						true
-					);
+					const isTimeout =
+						error instanceof Error && error.message === 'timeout';
+					const messages = getContactErrorMessages(lang, { isTimeout });
+					showStatus(messages.status, true);
 				} finally {
 					clearTimeout(timeout);
 					button.disabled = false;

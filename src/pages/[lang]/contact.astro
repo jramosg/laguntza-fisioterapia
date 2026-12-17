@@ -5,14 +5,15 @@ import ContactForm from '@components/forms/ContactForm.astro';
 import LeafletMap from '@components/LeafletMap.astro';
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import { home } from '@config/home';
 import { Address, Email, Phone, WhatsApp } from '@config/company';
 import Entrance from '@images/consulta-entrada.webp';
-export function getStaticPaths() {
-	return getStaticLangPaths();
-}
-const lang = getLangFromUrl(Astro.url);
+export const prerender = false;
+const language = Astro.params.lang;
+if (language !== 'es' && language !== 'eu')
+	return new Response(null, { status: 404 });
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+const lang = language;
 const c = home[lang];
 const eu = lang === 'eu';
 const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
