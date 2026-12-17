@@ -1,5 +1,4 @@
 ---
-import 'leaflet/dist/leaflet.css';
 import { Address } from '@config/company';
 import type { Langs } from '@i18n/ui';
 
@@ -81,108 +80,210 @@ const eu = lang === 'eu';
 
 <script>
 	import { Address } from '@config/company';
-	import L, { type LatLngTuple } from 'leaflet';
+	import type {
+		LatLngTuple,
+		Map as LeafletMapInstance,
+		TileLayer
+	} from 'leaflet';
+	import leafletCssUrl from 'leaflet/dist/leaflet.css?url';
+	import leafletOverridesCssUrl from '@styles/leaflet-overrides.css?url';
+
+	function loadStylesheet(href: string): Promise<void> {
+		const existing = document.head.querySelector<HTMLLinkElement>(
+			`link[rel="stylesheet"][href="${href}"]`
+		);
+		if (existing) {
+			if (existing.sheet) return Promise.resolve();
+			return new Promise((resolve, reject) => {
+				existing.addEventListener('load', () => resolve(), { once: true });
+				existing.addEventListener(
+					'error',
+					() => reject(new Error(`Failed to load ${href}`)),
+					{ once: true }
+				);
+			});
+		}
+
+		return new Promise((resolve, reject) => {
+			const link = document.createElement('link');
+			link.rel = 'stylesheet';
+			link.href = href;
+			link.addEventListener('load', () => resolve(), { once: true });
+			link.addEventListener(
+				'error',
+				() => {
+					link.remove();
+					reject(new Error(`Failed to load ${href}`));
+				},
+				{ once: true }
+			);
+			document.head.append(link);
+		});
+	}
 
 	const DEFAULT_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 	class LeafletMap extends HTMLElement {
-		private map?: L.Map;
-		private tiles?: L.TileLayer;
+		private map?: LeafletMapInstance;
+		private tiles?: TileLayer;
+		private observer?: IntersectionObserver;
 		private lifecycle?: AbortController;
 		private cleanupListeners?: () => void;
+		private loading = false;
 
 		connectedCallback() {
 			if (this.map) return;
-			this.lifecycle = new AbortController();
 
-			const { latitude, longitude, zoom, tiles: tileUrl } = this.dataset;
-			const latlng: LatLngTuple = [Number(latitude), Number(longitude)];
-			const canvas =
-				this.querySelector<HTMLElement>('[data-map-canvas]') ?? this;
+			this.lifecycle?.abort();
+			this.lifecycle = new AbortController();
+			const { signal } = this.lifecycle;
+
+			const triggerInit = () => {
+				void this.initMap();
+			};
+
+			this.addEventListener('click', triggerInit, { signal });
+			this.addEventListener('focusin', triggerInit, { signal });
+
+			if ('IntersectionObserver' in window) {
+				const observer = new IntersectionObserver(
+					entries => {
+						if (entries.some(entry => entry.isIntersecting)) {
+							observer.disconnect();
+							this.observer = undefined;
+							void this.initMap();
+						}
+					},
+					{ rootMargin: '300px 0px' }
+				);
+				this.observer = observer;
+				observer.observe(this);
+			} else {
+				void this.initMap();
+			}
+		}
+
+		private async initMap() {
+			if (this.map || this.loading || !this.isConnected) return;
+			this.loading = true;
+			this.observer?.disconnect();
+			this.observer = undefined;
+
 			const loadingEl = this.querySelector<HTMLElement>('[data-map-loading]');
 			const hintEl = this.querySelector<HTMLButtonElement>('[data-map-hint]');
 			const errorEl = this.querySelector<HTMLElement>('[data-map-error]');
 
-			const map = L.map(canvas, {
-				scrollWheelZoom: false,
-				dragging: false,
-				attributionControl: false
-			}).setView(latlng, Number(zoom));
+			if (errorEl) errorEl.hidden = true;
+			if (loadingEl) loadingEl.hidden = false;
 
-			this.map = map;
+			try {
+				const [leafletModule] = await Promise.all([
+					import('leaflet'),
+					loadStylesheet(leafletCssUrl),
+					loadStylesheet(leafletOverridesCssUrl)
+				]);
 
-			let interacted = false;
-			let hasLoadedTile = false;
+				if (!this.isConnected || this.map) return;
 
-			const enableInteraction = () => {
-				if (interacted) return;
-				interacted = true;
-				map.scrollWheelZoom.enable();
-				map.dragging.enable();
-				if (hintEl) hintEl.hidden = true;
-				map.off('click', enableInteraction);
-			};
+				const L = leafletModule.default ?? leafletModule;
+				const { latitude, longitude, zoom, tiles: tileUrl } = this.dataset;
+				const latlng: LatLngTuple = [Number(latitude), Number(longitude)];
+				const canvas =
+					this.querySelector<HTMLElement>('[data-map-canvas]') ?? this;
 
-			// Habilitar interactividad al hacer clic o tocar el mapa
-			map.once('click', enableInteraction);
-			hintEl?.addEventListener('click', enableInteraction, {
-				once: true,
-				signal: this.lifecycle.signal
-			});
+				const map = L.map(canvas, {
+					scrollWheelZoom: false,
+					dragging: false,
+					attributionControl: false
+				}).setView(latlng, Number(zoom));
 
-			const resolvedTiles = tileUrl?.trim() || DEFAULT_TILES;
-			const tileLayer = L.tileLayer(resolvedTiles, {
-				maxZoom: 19,
-				attribution:
-					'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-			}).addTo(map);
-			this.tiles = tileLayer;
+				this.map = map;
+				this.lifecycle?.abort();
+				this.lifecycle = undefined;
 
-			const onTileLoad = () => {
-				hasLoadedTile = true;
-				if (loadingEl) loadingEl.hidden = true;
-				if (errorEl) errorEl.hidden = true;
-				if (hintEl && !interacted) hintEl.hidden = false;
-			};
+				let interacted = false;
+				let hasLoadedTile = false;
 
-			const onTileError = () => {
-				if (hasLoadedTile) return;
+				const enableInteraction = () => {
+					if (interacted) return;
+					interacted = true;
+					map.scrollWheelZoom.enable();
+					map.dragging.enable();
+					if (hintEl) hintEl.hidden = true;
+					map.off('click', enableInteraction);
+				};
+
+				// Habilitar interactividad al hacer clic o tocar el mapa
+				map.once('click', enableInteraction);
+				hintEl?.addEventListener('click', enableInteraction, { once: true });
+
+				const resolvedTiles = tileUrl?.trim() || DEFAULT_TILES;
+				const tileLayer = L.tileLayer(resolvedTiles, {
+					maxZoom: 19,
+					attribution:
+						'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+				}).addTo(map);
+				this.tiles = tileLayer;
+
+				const onTileLoad = () => {
+					hasLoadedTile = true;
+					if (loadingEl) loadingEl.hidden = true;
+					if (errorEl) errorEl.hidden = true;
+					if (hintEl && !interacted) hintEl.hidden = false;
+				};
+
+				const onTileError = () => {
+					if (hasLoadedTile) return;
+					if (loadingEl) loadingEl.hidden = true;
+					if (hintEl) hintEl.hidden = true;
+					if (errorEl) errorEl.hidden = false;
+				};
+
+				tileLayer.on('tileload', onTileLoad);
+				tileLayer.on('tileerror', onTileError);
+
+				this.cleanupListeners = () => {
+					hintEl?.removeEventListener('click', enableInteraction);
+					map.off('click', enableInteraction);
+					tileLayer.off('tileload', onTileLoad);
+					tileLayer.off('tileerror', onTileError);
+				};
+
+				// Definir icono personalizado
+				const myIcon = L.icon({
+					iconUrl: '/assets/icons/marker.svg',
+					iconSize: [52, 52],
+					iconAnchor: [26, 52],
+					popupAnchor: [1, -34],
+					shadowSize: [41, 41]
+				});
+
+				L.marker(latlng, { icon: myIcon })
+					.addTo(map)
+					.bindPopup(
+						`<a href=${Address.url} target="_blank" rel="noopener noreferrer">Laguntza Fisioterapia</a>`
+					);
+			} catch {
 				if (loadingEl) loadingEl.hidden = true;
 				if (hintEl) hintEl.hidden = true;
 				if (errorEl) errorEl.hidden = false;
-			};
-
-			tileLayer.on('tileload', onTileLoad);
-			tileLayer.on('tileerror', onTileError);
-
-			this.cleanupListeners = () => {
-				map.off('click', enableInteraction);
-				tileLayer.off('tileload', onTileLoad);
-				tileLayer.off('tileerror', onTileError);
-			};
-
-			// Definir icono personalizado
-			const myIcon = L.icon({
-				iconUrl: '/assets/icons/marker.svg',
-				iconSize: [52, 52],
-				iconAnchor: [26, 52],
-				popupAnchor: [1, -34],
-				shadowSize: [41, 41]
-			});
-
-			L.marker(latlng, { icon: myIcon })
-				.addTo(map)
-				.bindPopup(
-					`<a href=${Address.url} target="_blank" rel="noopener noreferrer">Laguntza Fisioterapia</a>`
-				);
+				// Leave loading cleared in finally so a later click or focus can retry.
+			} finally {
+				this.loading = false;
+			}
 		}
+
 		disconnectedCallback() {
+			this.observer?.disconnect();
+			this.observer = undefined;
 			this.lifecycle?.abort();
+			this.lifecycle = undefined;
 			this.cleanupListeners?.();
 			this.cleanupListeners = undefined;
 			this.tiles = undefined;
 			this.map?.remove();
 			this.map = undefined;
+			this.loading = false;
 		}
 	}
 
@@ -296,36 +397,5 @@ const eu = lang === 'eu';
 		color: var(--theme-text-secondary);
 		background-color: var(--theme-bg, #fff);
 		border-radius: var(--theme-shape-radius, 6px);
-	}
-</style>
-<style is:global>
-	.leaflet-pane {
-		z-index: 0;
-	}
-
-	.leaflet-top {
-		z-index: 1;
-	}
-
-	.leaflet-control-zoom.leaflet-bar.leaflet-control {
-		border-radius: 24px;
-		overflow: hidden;
-		margin: 14px;
-		border-color: var(--theme-primary-200);
-		background-color: var(--theme-primary-200);
-	}
-
-	a.leaflet-control-zoom-in,
-	a.leaflet-control-zoom-out {
-		background-color: var(--theme-primary-100);
-		color: var(--theme-primary-800, #234652);
-		border-color: var(--theme-primary-800, #234652);
-	}
-
-	a.leaflet-control-zoom-in:hover,
-	a.leaflet-control-zoom-out:hover {
-		background-color: var(--theme-primary-800, #234652);
-		color: #fff;
-		border-color: var(--theme-primary-100);
 	}
 </style>
