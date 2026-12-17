@@ -15,6 +15,9 @@ import ServiceGridSection from '@components/services/ServiceGridSection.astro';
 import ServiceBenefits from '@components/services/ServiceBenefits.astro';
 import ServiceLocation from '@components/services/ServiceLocation.astro';
 import ServiceCTA from '@components/services/ServiceCTA.astro';
+import ServiceStepper from '@components/services/ServiceStepper.astro';
+import ServiceTextSection from '@components/services/ServiceTextSection.astro';
+import FAQ from '@components/sections/FAQ.astro';
 import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
@@ -67,6 +70,38 @@ const osteopathyConditions = [
 		text: t('service.osteopathy.condition-4-text')
 	}
 ];
+
+const osteopathySession = [1, 2, 3, 4].map(step => ({
+	title: t(`service.osteopathy.session-${step}-title`),
+	text: t(`service.osteopathy.session-${step}-text`)
+}));
+
+const osteopathyFaq = [
+	{
+		q: t('service.osteopathy.faq-1-q'),
+		a: t('service.osteopathy.faq-1-a')
+	},
+	{
+		q: t('service.osteopathy.faq-2-q'),
+		a: t('service.osteopathy.faq-2-a')
+	},
+	{
+		q: t('service.osteopathy.faq-3-q'),
+		a: t('service.osteopathy.faq-3-a')
+	},
+	{
+		q: t('service.common.insurance-q'),
+		a: t('service.common.insurance-a')
+	},
+	{
+		q: t('service.common.first-visit-q'),
+		a: t('service.common.first-visit-a')
+	},
+	{
+		q: t('service.common.pain-q'),
+		a: t('service.common.pain-a')
+	}
+];
 ---
 
 <Layout {seo}>
@@ -96,11 +131,17 @@ const osteopathyConditions = [
 			<ServiceIntro
 				title={t('service.osteopathy.what-is-title')}
 				text={t('service.osteopathy.what-is-text')}
+				detailText={t('service.osteopathy.deep-text')}
 				image={Interview}
 				imageAlt={t('service.osteopathy.hero-title')}
 			/>
 
 			<ClinicalCareNotice {lang} />
+
+			<ServiceStepper
+				title={t('service.osteopathy.session-title')}
+				items={osteopathySession}
+			/>
 
 			<ServiceBenefits
 				title={t('service.osteopathy.benefits-title')}
@@ -112,9 +153,29 @@ const osteopathyConditions = [
 				items={osteopathyConditions}
 			/>
 
+			<ServiceTextSection
+				title={t('service.common.sessions-title')}
+				paragraphs={[t('service.osteopathy.sessions-text')]}
+			/>
+
+			<ServiceTextSection
+				title={t('service.common.safety-title')}
+				paragraphs={[t('service.osteopathy.safety-text')]}
+			/>
+
+			<FAQ
+				id="osteopathy-faq-title"
+				title={t('service.common.faq-title')}
+				items={osteopathyFaq}
+				compact
+			/>
+
 			<RelatedServices current="osteopatia-gipuzkoa" />
 
-			<ServiceLocation />
+			<ServiceLocation
+				title={t('service.common.local-title')}
+				text={t('service.common.local-text')}
+			/>
 
 			<ServiceCTA />
 		</article>

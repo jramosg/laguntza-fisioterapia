@@ -62,6 +62,26 @@ const faq: FaqSource[] = [
 	},
 	{
 		q: {
+			eu: 'Zenbat irauten du saio bakoitzak?',
+			es: '¿Cuánto dura cada sesión?'
+		},
+		a: {
+			eu: 'Lehen saioak 60 minutu inguru irauten du, balorazioak denbora behar baitu. Hurrengo saioek 45 eta 50 minutu artean irauten dute, egun horretan tokatzen denaren arabera.',
+			es: 'La primera sesión dura unos 60 minutos, porque la valoración necesita tiempo. Las siguientes duran entre 45 y 50 minutos, según lo que toque ese día.'
+		}
+	},
+	{
+		q: {
+			eu: 'Mutuekin lan egiten duzue?',
+			es: '¿Trabajáis con mutuas?'
+		},
+		a: {
+			eu: 'Modu pribatuan artatzen dut, fakturarekin. Itzulketa-poliza askok zenbatekoaren zati bat estaltzen dute faktura aurkezten baduzu; beraz, merezi du hasi aurretik zure aseguruan galdetzea.',
+			es: 'Atiendo de forma privada, con factura. Muchas pólizas de reembolso cubren parte del importe si presentas la factura, así que merece la pena preguntar en tu seguro antes de empezar.'
+		}
+	},
+	{
+		q: {
 			eu: 'Zer da puntzio lehorra?',
 			es: '¿Qué es la punción seca?'
 		},

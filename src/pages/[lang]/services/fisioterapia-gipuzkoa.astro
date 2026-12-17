@@ -15,8 +15,12 @@ import ServiceGridSection from '@components/services/ServiceGridSection.astro';
 import ServiceBenefits from '@components/services/ServiceBenefits.astro';
 import ServiceLocation from '@components/services/ServiceLocation.astro';
 import ServiceCTA from '@components/services/ServiceCTA.astro';
+import ServiceStepper from '@components/services/ServiceStepper.astro';
+import ServiceTextSection from '@components/services/ServiceTextSection.astro';
+import FAQ from '@components/sections/FAQ.astro';
 import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
+import RelatedServices from '@components/services/RelatedServices.astro';
 
 export function getStaticPaths() {
 	return getStaticLangPaths();
@@ -71,6 +75,38 @@ const physioBenefits = [
 	t('service.physio.benefit-4'),
 	t('service.physio.benefit-5')
 ];
+
+const physioSession = [1, 2, 3, 4].map(step => ({
+	title: t(`service.physio.session-${step}-title`),
+	text: t(`service.physio.session-${step}-text`)
+}));
+
+const physioFaq = [
+	{
+		q: t('service.physio.faq-2-q'),
+		a: t('service.physio.faq-2-a')
+	},
+	{
+		q: t('service.common.insurance-q'),
+		a: t('service.common.insurance-a')
+	},
+	{
+		q: t('service.physio.faq-1-q'),
+		a: t('service.physio.faq-1-a')
+	},
+	{
+		q: t('service.common.first-visit-q'),
+		a: t('service.common.first-visit-a')
+	},
+	{
+		q: t('service.physio.faq-3-q'),
+		a: t('service.physio.faq-3-a')
+	},
+	{
+		q: t('service.common.pain-q'),
+		a: t('service.common.pain-a')
+	}
+];
 ---
 
 <Layout {seo}>
@@ -97,11 +133,17 @@ const physioBenefits = [
 			<ServiceIntro
 				title={t('service.physio.what-is-title')}
 				text={t('service.physio.what-is-text')}
+				detailText={t('service.physio.deep-text')}
 				image={Rehab}
 				imageAlt={t('service.physio.hero-title')}
 			/>
 
 			<ClinicalCareNotice {lang} />
+
+			<ServiceStepper
+				title={t('service.physio.session-title')}
+				items={physioSession}
+			/>
 
 			<ServiceGridSection
 				title={t('service.physio.services-title')}
@@ -113,7 +155,29 @@ const physioBenefits = [
 				benefits={physioBenefits}
 			/>
 
-			<ServiceLocation />
+			<ServiceTextSection
+				title={t('service.common.sessions-title')}
+				paragraphs={[t('service.physio.sessions-text')]}
+			/>
+
+			<ServiceTextSection
+				title={t('service.common.safety-title')}
+				paragraphs={[t('service.physio.safety-text')]}
+			/>
+
+			<FAQ
+				id="physio-faq-title"
+				title={t('service.common.faq-title')}
+				items={physioFaq}
+				compact
+			/>
+
+			<RelatedServices current="fisioterapia-gipuzkoa" />
+
+			<ServiceLocation
+				title={t('service.common.local-title')}
+				text={t('service.common.local-text')}
+			/>
 
 			<ServiceCTA />
 		</article>
