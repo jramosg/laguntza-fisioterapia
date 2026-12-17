@@ -11,8 +11,11 @@ import sys
 import tarfile
 import tempfile
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from html.parser import HTMLParser
+
+MAX_CLIENT = 128 * 1024 * 1024
+MAX_CLIENT_FILES = 10000
 
 TARGETS = {
     "test": ("test.laguntzafisioterapia.com", "/var/www/laguntza-fisioterapia", "/etc/nginx/sites-enabled/laguntza-fisioterapia"),
@@ -177,17 +180,39 @@ server {{
 
 
 def extract_client(archive, destination):
-    destination.mkdir(parents=True)
-    with tarfile.open(archive) as bundle:
-        for member in bundle.getmembers():
-            if not (member.isfile() or member.isdir()) or not (destination / member.name).resolve().is_relative_to(destination.resolve()):
-                raise ValueError("Invalid static archive member")
-        bundle.extractall(destination)
-    for page in ("es/index.html", "eu/index.html", "404.html"):
-        if not (destination / page).is_file():
-            raise ValueError(f"Missing required page: {page}")
-    for path in [destination, *destination.rglob("*")]:
-        path.chmod(0o755 if path.is_dir() else 0o644)
+    destination = Path(destination)
+    resolved_destination = destination.resolve()
+    created = False
+    try:
+        with tarfile.open(archive, 'r:gz') as bundle:
+            members = []
+            total = 0
+            for member in bundle:
+                path = PurePosixPath(member.name)
+                if (
+                    not (member.isfile() or member.isdir())
+                    or member.size < 0
+                    or path.is_absolute()
+                    or '..' in path.parts
+                    or not (destination / path).resolve().is_relative_to(resolved_destination)
+                ):
+                    raise ValueError("Invalid static archive member")
+                total += member.size
+                if len(members) >= MAX_CLIENT_FILES or total > MAX_CLIENT:
+                    raise ValueError("Static archive exceeds allowed size or file count")
+                members.append(member)
+            destination.mkdir(parents=True)
+            created = True
+            bundle.extractall(destination, members=members, filter='data')
+        for page in ("es/index.html", "eu/index.html", "404.html"):
+            if not (destination / page).is_file():
+                raise ValueError(f"Missing required page: {page}")
+        for path in [destination, *destination.rglob("*")]:
+            path.chmod(0o755 if path.is_dir() else 0o644)
+    except Exception:
+        if created:
+            shutil.rmtree(destination, ignore_errors=True)
+        raise
 
 
 def prepare_environment(environment):
@@ -266,7 +291,11 @@ def deploy(environment, sha, bundle):
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S%f")
     release = RELEASES / environment / f"{sha[:12]}-{stamp}"
     client = release / "client"
-    extract_client(bundle / "client.tar.gz", client)
+    try:
+        extract_client(bundle / "client.tar.gz", client)
+    except Exception:
+        shutil.rmtree(release, ignore_errors=True)
+        raise
     if (root / "_astro").is_dir():
         for old in (root / "_astro").rglob('*'):
             destination = client / '_astro' / old.relative_to(root / '_astro')
