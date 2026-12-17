@@ -3,6 +3,7 @@ import DryNeedling from '@images/dry-needling.jpg';
 import Taping from '@images/sports-taping.webp';
 import AnkleBand from '@images/ankle-resistance-band.webp';
 import Electro from '@images/puncture.webp';
+import Interview from '@images/interview.webp';
 import type { Langs } from '@i18n/ui';
 
 // Service landing pages rendered by src/pages/[lang]/services/[treatment].astro.
@@ -437,6 +438,203 @@ export const treatments: Treatment[] = [
 					}
 				],
 				card: 'Kirol-lesioak eta erreadaptazioa, konfiantzaz entrenatzera eta lehiatzera itzultzeko.'
+			}
+		}
+	},
+	{
+		slug: 'neuromodulacion-gipuzkoa',
+		image: Electro,
+		imageLayout: 'portrait',
+		imagePosition: 'center 45%',
+		introImage: Interview,
+		introPosition: '60% center',
+		copy: {
+			es: {
+				seoTitle:
+					'Neuromodulación en Urnieta, Gipuzkoa | Laguntza Fisioterapia',
+				seoDescription:
+					'Neuromodulación percutánea en Urnieta con fisioterapeuta colegiado y máster en fisioterapia invasiva. Para dolor neuropático, ciática y disfunción neuromuscular. Cerca de Hernani, Andoain y Donostia.',
+				label: 'Neuromodulación',
+				heroTitle: 'Neuromodulación en Gipuzkoa',
+				heroSubtitle:
+					'Fisioterapia invasiva con electroestimulación para el dolor y la función neuromuscular, en Urnieta y siempre tras una valoración',
+				imageAlt:
+					'Tratamiento de neuromodulación percutánea con electroestimulación en Laguntza Fisioterapia, Urnieta',
+				introAlt:
+					'Valoración clínica individualizada antes de aplicar neuromodulación en Urnieta',
+				whatIsTitle: '¿Qué es la neuromodulación percutánea?',
+				whatIsText:
+					'La neuromodulación percutánea es una técnica de fisioterapia invasiva en la que se aplica una corriente eléctrica de baja intensidad a través de agujas finas situadas cerca de un nervio periférico o de un punto motor. Se utiliza para estimular el sistema nervioso y trabajar la sensibilidad al dolor y el control del movimiento.',
+				detailText:
+					'No es un tratamiento aislado ni una solución única. La planteo dentro de un plan individualizado que suele combinar terapia manual y ejercicio terapéutico, y solo cuando la exploración clínica indica que puede encajar en tu caso. Si prefieres no utilizar agujas o corriente, buscamos otra opción.',
+				sessionTitle: 'Cómo es una sesión de neuromodulación',
+				session: [
+					{
+						title: 'Valoración previa',
+						text: 'Hablamos de tus síntomas, tu historial y tu medicación. Exploro la movilidad, la fuerza y la sensibilidad para identificar qué estructura conviene trabajar.'
+					},
+					{
+						title: 'Explicación y consentimiento',
+						text: 'Te explico en qué consiste la técnica, qué sensación produce la corriente y qué alternativas tenemos. Solo la aplico si estás conforme.'
+					},
+					{
+						title: 'Aplicación controlada',
+						text: 'Coloco agujas estériles de un solo uso y ajusto la intensidad de la corriente de forma progresiva. Notarás un cosquilleo o una contracción suave, siempre dentro de lo que toleras.'
+					},
+					{
+						title: 'Integración con movimiento',
+						text: 'Tras la técnica revisamos cómo responde la zona y la acompañamos con ejercicio activo o pautas para casa que ayuden a consolidar el trabajo.'
+					}
+				],
+				forWhomTitle: '¿Cuándo puede tener sentido?',
+				forWhom: [
+					{
+						title: 'Dolor irradiado y ciática',
+						text: 'Cuando la valoración indica irritación nerviosa o molestias que se extienden desde la espalda hacia la pierna o el brazo.'
+					},
+					{
+						title: 'Dolor persistente',
+						text: 'En molestias musculoesqueléticas que llevan tiempo presentes y necesitan modular la sensibilidad para volver a moverse.'
+					},
+					{
+						title: 'Debilidad o inhibición muscular',
+						text: 'Tras una lesión o una intervención, cuando cuesta activar correctamente un músculo durante la rehabilitación.'
+					},
+					{
+						title: 'Tendinopatías y sobrecargas',
+						text: 'Como apoyo puntual dentro de un programa de carga progresiva en hombro, codo, rodilla o tobillo.'
+					}
+				],
+				goalsTitle: 'Qué buscamos',
+				goals: [
+					'Modular la sensibilidad al dolor en la zona afectada',
+					'Facilitar la activación y el control muscular',
+					'Mejorar la tolerancia al movimiento y al ejercicio',
+					'Complementar el trabajo activo, nunca sustituirlo',
+					'Evaluar tu respuesta antes de decidir si se repite'
+				],
+				safetyTitle: 'Seguridad y contraindicaciones',
+				safety: [
+					'La neuromodulación percutánea es un acto sanitario. Soy fisioterapeuta colegiado (COFPV 3618) con máster en fisioterapia invasiva.',
+					'No está indicada en todas las personas. Avísame si llevas marcapasos u otro dispositivo eléctrico implantado, si estás embarazada, si tomas anticoagulantes, si tienes epilepsia, alergia a metales, una infección activa o miedo a las agujas. En esos casos valoramos si conviene o elegimos otra técnica.'
+				],
+				faqTitle: 'Preguntas frecuentes sobre neuromodulación',
+				faq: [
+					{
+						q: '¿Duele la neuromodulación percutánea?',
+						a: 'Se suele notar el pinchazo inicial muy breve y después un cosquilleo o una contracción rítmica del músculo. La intensidad se ajusta en todo momento a tu tolerancia y puedes pedir parar cuando quieras.'
+					},
+					{
+						q: '¿En qué se diferencia de la punción seca?',
+						a: 'En la punción seca la aguja actúa de forma mecánica sobre un punto gatillo del músculo sin corriente. En la neuromodulación se aplica una corriente eléctrica controlada a través de la aguja para estimular el sistema nervioso y la activación muscular.'
+					},
+					{
+						q: '¿Cuántas sesiones suelen hacerse?',
+						a: 'Depende de cómo respondas y del origen de tus síntomas. Tras la primera aplicación valoramos la evolución antes de decidir si tiene sentido repetirla.'
+					},
+					{
+						q: '¿Puedo hacer vida normal después de la sesión?',
+						a: 'Por lo general sí. Puede quedar una ligera sensación de fatiga o sensibilidad en la zona durante 24 horas, y te indicaré qué actividad o ejercicio conviene hacer después.'
+					},
+					{
+						q: '¿Dónde se realiza la neuromodulación?',
+						a: 'En la consulta de Laguntza Fisioterapia, en Zubitxo Plaza 3, Urnieta. Acuden pacientes de Hernani, Andoain, Lasarte-Oria y Donostia. Se atiende con cita previa.'
+					}
+				],
+				card: 'Fisioterapia invasiva con electroestimulación para el dolor y la función neuromuscular, tras una valoración individual.'
+			},
+			eu: {
+				seoTitle: 'Neuromodulazioa Urnietan, Gipuzkoa | Laguntza Fisioterapia',
+				seoDescription:
+					'Neuromodulazio perkutaneoa Urnietan, fisioterapeuta elkargokide eta fisioterapia inbaditzaileko masterdunarekin. Min neuropatikorako, ziatikarako eta funtzio neuromuskularrerako. Hernani, Andoain eta Donostiatik gertu.',
+				label: 'Neuromodulazioa',
+				heroTitle: 'Neuromodulazioa Gipuzkoan',
+				heroSubtitle:
+					'Elektroestimulazio bidezko fisioterapia inbaditzailea minerako eta funtzio neuromuskularrerako, Urnietan eta beti balorazio baten ondoren',
+				imageAlt:
+					'Neuromodulazio perkutaneoko tratamendua elektroestimulazioarekin Laguntza Fisioterapian, Urnietan',
+				introAlt:
+					'Banakako balorazio klinikoa neuromodulazioa aplikatu aurretik Urnietan',
+				whatIsTitle: 'Zer da neuromodulazio perkutaneoa?',
+				whatIsText:
+					'Neuromodulazio perkutaneoa fisioterapia inbaditzaileko teknika bat da: nerbio periferiko baten edo puntu motor baten ondoan kokatutako orratz finen bidez intentsitate baxuko korronte elektriko bat aplikatzen da. Nerbio-sistema estimulatzeko eta minarekiko sentikortasuna zein mugimenduaren kontrola lantzeko erabiltzen da.',
+				detailText:
+					'Ez da tratamendu isolatu bat, ezta konponbide bakarra ere. Banakako plan baten barruan planteatzen dut, normalean terapia manualarekin eta ariketa terapeutikoarekin uztartuta, eta azterketa klinikoak zure kasuan egokia izan daitekeela adierazten duenean bakarrik. Orratzik edo korronterik nahi ez baduzu, beste aukera bat bilatuko dugu.',
+				sessionTitle: 'Nolakoa da neuromodulazioko saio bat',
+				session: [
+					{
+						title: 'Aurretiko balorazioa',
+						text: 'Zure sintomez, historialaz eta botikez hitz egingo dugu. Mugikortasuna, indarra eta sentikortasuna aztertuko ditut zer egitura lantzea komeni den identifikatzeko.'
+					},
+					{
+						title: 'Azalpena eta baimena',
+						text: 'Teknika zertan datzan, korronteak zer sentsazio eragiten duen eta zer aukera dauden azalduko dizut. Zure adostasunarekin bakarrik aplikatuko dut.'
+					},
+					{
+						title: 'Aplikazio kontrolatua',
+						text: 'Erabilera bakarreko orratz esterilak jartzen ditut, eta korrontearen intentsitatea pixkanaka doitzen dut. Inurridura edo muskuluaren uzkurdura leun bat nabarituko duzu, beti zuk jasaten duzun mugaren barruan.'
+					},
+					{
+						title: 'Mugimenduarekin uztartzea',
+						text: 'Teknikaren ondoren guneak nola erantzuten duen berrikusiko dugu, eta lana sendotzen laguntzeko ariketa aktiboarekin edo etxerako jarraibideekin osatuko dugu.'
+					}
+				],
+				forWhomTitle: 'Noiz izan dezake zentzua?',
+				forWhom: [
+					{
+						title: 'Min irradia eta ziatika',
+						text: 'Balorazioak nerbio-narritadura edo bizkarretik hankara zein besora zabaltzen diren ondoezak erakusten dituenean.'
+					},
+					{
+						title: 'Min iraunkorra',
+						text: 'Denbora daramaten ondoeza muskuloeskeletikoetan, mugitzen hasteko sentikortasuna modulatzea komeni denean.'
+					},
+					{
+						title: 'Muskulu-ahultasuna edo inhibizioa',
+						text: 'Lesio edo ebakuntza baten ondoren, errehabilitazioan muskulu bat behar bezala aktibatzea kostatzen denean.'
+					},
+					{
+						title: 'Tendinopatiak eta gainkargak',
+						text: 'Sorbalda, ukondo, belaun edo orkatilako karga progresiboko programa baten laguntza puntual gisa.'
+					}
+				],
+				goalsTitle: 'Zer bilatzen dugu',
+				goals: [
+					'Eragindako gunean minarekiko sentikortasuna modulatzea',
+					'Muskuluaren aktibazioa eta kontrola erraztea',
+					'Mugimenduarekiko eta ariketarekiko tolerantzia hobetzea',
+					'Lan aktiboa osatzea, inoiz ez ordezkatzea',
+					'Errepikatu aurretik zure erantzuna berrikustea'
+				],
+				safetyTitle: 'Segurtasuna eta kontraindikazioak',
+				safety: [
+					'Neuromodulazio perkutaneoa osasun-ekintza bat da. Fisioterapeuta elkargokidea naiz (COFPV 3618), fisioterapia inbaditzaileko masterrarekin.',
+					'Ez da pertsona guztientzat gomendagarria. Esan iezadazu taupada-markagailurik edo beste gailu elektrikorik badaramazu, haurdun bazaude, antikoagulanteak hartzen badituzu, epilepsia, metalei alergia, infekzio aktiboren bat edo orratzei beldurra badiezu. Kasu horietan komeni den baloratuko dugu, edo beste teknika bat aukeratuko dugu.'
+				],
+				faqTitle: 'Neuromodulazioari buruzko ohiko galderak',
+				faq: [
+					{
+						q: 'Min ematen du neuromodulazio perkutaneoak?',
+						a: 'Hasierako ziztada oso laburra nabaritzen da, eta ondoren inurridura edo muskuluaren uzkurdura erritmiko bat. Intentsitatea une oro zure tolerantziara doitzen da, eta nahi duzunean gelditzeko eska dezakezu.'
+					},
+					{
+						q: 'Zertan bereizten da puntzio lehorretik?',
+						a: 'Puntzio lehorrean orratzak modu mekanikoan lan egiten du muskuluaren gatillo-puntu batean, korronterik gabe. Neuromodulazioan, berriz, orratzaren bidez korronte elektriko kontrolatu bat aplikatzen da nerbio-sistema eta muskulu-aktibazioa estimulatzeko.'
+					},
+					{
+						q: 'Zenbat saio egiten dira normalean?',
+						a: 'Zure erantzunaren eta sintomen jatorriaren araberakoa da. Lehen aplikazioaren ondoren bilakaera baloratuko dugu errepikatzeak zentzurik duen erabakitzeko.'
+					},
+					{
+						q: 'Bizitza normala egin dezaket saioaren ondoren?',
+						a: 'Oro har, bai. Gunean neke edo sentikortasun arin bat gera daiteke 24 orduz, eta ondoren zer jarduera edo ariketa egitea komeni den azalduko dizut.'
+					},
+					{
+						q: 'Non egiten da neuromodulazioa?',
+						a: 'Laguntza Fisioterapiako kontsultan, Urnietako Zubitxo Plaza 3an. Hernani, Andoain, Lasarte-Oria eta Donostiatik etortzen dira pazienteak. Aldez aurreko hitzorduarekin artatzen da.'
+					}
+				],
+				card: 'Elektroestimulazio bidezko fisioterapia inbaditzailea minerako eta funtzio neuromuskularrerako, banakako balorazio baten ondoren.'
 			}
 		}
 	}

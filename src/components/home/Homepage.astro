@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { home } from '@config/home';
 import { Address, Phone, WhatsApp, SERVICES } from '@config/company';
+import SymptomBar from '@components/services/SymptomBar.astro';
 import Jokin from '@images/jokin.webp';
 import Treatment from '@images/rehab.webp';
 import Interview from '@images/interview.webp';
@@ -182,14 +183,7 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 				</a>
 			</div>
 		</div>
-		<div class="reasons">
-			<h3 class="eyebrow">{c.reasonsLabel}</h3>
-			<ul role="list">
-				{c.reasons.map(reason => <li>
-					<a href={`/${lang}/services/${reason.slug}/`}>{reason.title}</a>
-				</li>)}
-			</ul>
-		</div>
+		<SymptomBar {lang} headingTag="h3" variant="home" />
 	</section>
 
 	<section class="about section-space" aria-labelledby="about-title">
@@ -496,47 +490,6 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 	}
 	.muted {
 		color: var(--muted);
-	}
-	.reasons {
-		margin-top: 72px;
-		padding-top: 32px;
-		border-top: 1px solid var(--line);
-		display: grid;
-		grid-template-columns: 220px 1fr;
-		gap: 40px;
-		align-items: start;
-	}
-	.reasons h3 {
-		padding-top: 12px;
-		color: var(--lf-text-muted, #5c6b64);
-	}
-	.reasons ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-	.reasons a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		padding: 0 20px;
-		border: 1px solid var(--lf-border-strong, #263b3440);
-		border-radius: 60px;
-		font-size: 13px;
-		font-weight: 500;
-		color: var(--ink);
-		transition:
-			background 200ms,
-			border-color 200ms,
-			color 200ms;
-	}
-	.reasons a:hover {
-		background: var(--lf-hover-fill, #263b3408);
-		border-color: var(--teal);
-		color: var(--teal);
 	}
 	.visit {
 		padding-block: 110px 20px;
@@ -1400,17 +1353,6 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 		.space-location {
 			margin-top: 24px;
 			font-size: 11px;
-		}
-		.reasons {
-			grid-template-columns: 1fr;
-			gap: 16px;
-			margin-top: 48px;
-		}
-		.reasons h3 {
-			padding-top: 0;
-		}
-		.reasons a {
-			padding: 0 16px;
 		}
 		.visit {
 			padding-block: 72px 0;

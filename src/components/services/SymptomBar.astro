@@ -1,0 +1,128 @@
+---
+import { Icon } from 'astro-icon/components';
+import { home } from '@config/home';
+import type { Langs } from '@i18n/ui';
+
+interface Props {
+	lang: Langs;
+	headingTag?: 'h2' | 'h3';
+	variant?: 'home' | 'services';
+}
+
+const { lang, headingTag = 'h2', variant = 'services' } = Astro.props;
+const c = home[lang];
+const Heading = headingTag;
+const headingId = `symptom-bar-${variant}`;
+---
+
+<section
+	class:list={[
+		'symptom-bar',
+		`symptom-bar--${variant}`,
+		{ 'ed-shell': variant === 'services' }
+	]}
+	aria-labelledby={headingId}
+>
+	<Heading id={headingId} class="symptom-bar__label">{c.reasonsLabel}</Heading>
+	<ul class="symptom-bar__list" role="list">
+		{c.reasons.map(reason => <li>
+			<a href={`/${lang}/services/${reason.slug}/`}>
+				<span>{reason.title}</span>
+				<Icon
+					name="mdi:arrow-top-right"
+					class="symptom-bar__icon"
+					aria-hidden="true"
+				/>
+			</a>
+		</li>)}
+	</ul>
+</section>
+
+<style>
+	.symptom-bar {
+		display: grid;
+		grid-template-columns: 220px 1fr;
+		gap: 40px;
+		align-items: start;
+	}
+	.symptom-bar--home {
+		margin-top: 72px;
+		padding-top: 32px;
+		border-top: 1px solid var(--lf-line, #263b342b);
+	}
+	.symptom-bar--services {
+		padding-block: 32px;
+		border-bottom: 1px solid var(--lf-line, #263b342b);
+	}
+	.symptom-bar__label {
+		margin: 0;
+		padding-top: 12px;
+		font-size: 10px;
+		line-height: 1.6;
+		letter-spacing: 0.12em;
+		font-weight: 600;
+		text-transform: uppercase;
+		color: var(--lf-text-muted, var(--lf-muted, #5c6b64));
+	}
+	.symptom-bar__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.symptom-bar__list a {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 18px;
+		border: 1px solid var(--lf-border-strong, #263b3440);
+		border-radius: 60px;
+		font-size: 13px;
+		font-weight: 500;
+		text-decoration: none;
+		color: var(--lf-ink, #263432);
+		transition:
+			background 200ms,
+			border-color 200ms,
+			color 200ms;
+	}
+	.symptom-bar__list a:hover {
+		background: var(--lf-hover-fill, #263b3408);
+		border-color: var(--lf-teal, #37697a);
+		color: var(--lf-teal, #37697a);
+	}
+	.symptom-bar__list a :global(svg.symptom-bar__icon) {
+		width: 14px;
+		height: 14px;
+		flex-shrink: 0;
+		color: var(--lf-text-muted, var(--lf-muted, #5c6b64));
+		transition:
+			color 200ms,
+			transform 200ms;
+	}
+	.symptom-bar__list a:hover :global(svg.symptom-bar__icon) {
+		color: var(--lf-teal, #37697a);
+		transform: translate(2px, -2px);
+	}
+	@media (max-width: 760px) {
+		.symptom-bar {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+		.symptom-bar--home {
+			margin-top: 48px;
+		}
+		.symptom-bar--services {
+			padding-block: 24px;
+		}
+		.symptom-bar__label {
+			padding-top: 0;
+		}
+		.symptom-bar__list a {
+			padding: 0 16px;
+		}
+	}
+</style>

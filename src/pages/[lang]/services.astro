@@ -5,6 +5,7 @@ import FAQ from '@components/sections/FAQ.astro';
 import FAQSchema from '@components/head/FAQSchema.astro';
 import NextStep from '@components/editorial/NextStep.astro';
 import SpecializedTechniques from '@components/services/SpecializedTechniques.astro';
+import SymptomBar from '@components/services/SymptomBar.astro';
 import { SERVICES } from '@config/company';
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
@@ -61,6 +62,7 @@ const seo = {
 			<Icon name="mdi:arrow-down" aria-hidden="true" />
 		</a>
 	</nav>
+	<SymptomBar {lang} headingTag="h2" variant="services" />
 	<div class="ed-shell treatments">
 		{c.services.map((service, i) => <section
 			class:list={[
