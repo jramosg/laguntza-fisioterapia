@@ -222,3 +222,115 @@ class DeploymentTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'Release check failed'):
                 deployment.verify_site('laguntzafisioterapia.com', 'production')
         self.assertEqual(command.call_count, 10)
+
+    def test_extract_client_rejects_oversized_and_excess_file_count_without_writing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            oversized = base / 'oversized.tar.gz'
+            with tarfile.open(oversized, 'w:gz') as archive:
+                payload = b'x' * 2048
+                item = tarfile.TarInfo('pad.txt')
+                item.size = len(payload)
+                archive.addfile(item, io.BytesIO(payload))
+            dest_size = base / 'dest-size'
+            with patch.object(deployment, 'MAX_CLIENT', 1024):
+                with self.assertRaisesRegex(ValueError, 'size or file count'):
+                    deployment.extract_client(oversized, dest_size)
+            self.assertFalse(dest_size.exists())
+
+            many_files = base / 'many.tar.gz'
+            with tarfile.open(many_files, 'w:gz') as archive:
+                for index in range(4):
+                    item = tarfile.TarInfo(f'file-{index}.txt')
+                    item.size = 1
+                    archive.addfile(item, io.BytesIO(b'a'))
+            dest_count = base / 'dest-count'
+            with patch.object(deployment, 'MAX_CLIENT_FILES', 3):
+                with self.assertRaisesRegex(ValueError, 'size or file count'):
+                    deployment.extract_client(many_files, dest_count)
+            self.assertFalse(dest_count.exists())
+
+    def test_extract_client_rejects_unsafe_members_and_cleans_up_on_missing_pages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            unsafe_cases = [
+                ('symlink', tarfile.SYMTYPE, 'es/link', '/etc/passwd'),
+                ('hardlink', tarfile.LNKTYPE, 'es/hard', 'es/index.html'),
+                ('device', tarfile.CHRTYPE, 'devnull', ''),
+                ('absolute', tarfile.REGTYPE, '/etc/evil', ''),
+                ('traversal', tarfile.REGTYPE, '../escape.txt', ''),
+            ]
+            for label, member_type, name, linkname in unsafe_cases:
+                source = base / f'{label}.tar.gz'
+                with tarfile.open(source, 'w:gz') as archive:
+                    item = tarfile.TarInfo(name)
+                    item.type = member_type
+                    item.linkname = linkname
+                    if member_type == tarfile.REGTYPE:
+                        item.size = 4
+                        archive.addfile(item, io.BytesIO(b'evil'))
+                    else:
+                        archive.addfile(item)
+                dest = base / f'dest-{label}'
+                with self.assertRaisesRegex(ValueError, 'Invalid static archive member'):
+                    deployment.extract_client(source, dest)
+                self.assertFalse(dest.exists())
+
+            world_writable = base / 'world-writable.tar.gz'
+            with tarfile.open(world_writable, 'w:gz') as archive:
+                item = tarfile.TarInfo('world_writable.txt')
+                item.mode = 0o666
+                item.size = 4
+                archive.addfile(item, io.BytesIO(b'data'))
+            dest_mode = base / 'dest-mode'
+            with self.assertRaisesRegex(ValueError, 'Missing required page'):
+                deployment.extract_client(world_writable, dest_mode)
+            self.assertFalse(dest_mode.exists())
+            self.assertFalse((dest_mode / 'world_writable.txt').exists())
+
+    def test_extract_client_normalizes_permissions_for_valid_dot_prefixed_archive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            source = base / 'valid.tar.gz'
+            with tarfile.open(source, 'w:gz') as archive:
+                for directory_name in ('.', './es', './eu'):
+                    dir_item = tarfile.TarInfo(directory_name)
+                    dir_item.type = tarfile.DIRTYPE
+                    dir_item.mode = 0o777
+                    archive.addfile(dir_item)
+                for file_name in ('./es/index.html', './eu/index.html', './404.html'):
+                    file_item = tarfile.TarInfo(file_name)
+                    file_item.mode = 0o666
+                    file_item.size = 2
+                    archive.addfile(file_item, io.BytesIO(b'ok'))
+            dest = base / 'client'
+            deployment.extract_client(source, dest)
+            self.assertEqual(dest.stat().st_mode & 0o777, 0o755)
+            self.assertEqual((dest / 'es').stat().st_mode & 0o777, 0o755)
+            self.assertEqual((dest / 'es/index.html').stat().st_mode & 0o777, 0o644)
+
+    def test_deploy_cleans_up_parent_release_directory_when_extract_client_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            root = base / 'site'
+            root.mkdir()
+            config = base / 'nginx.conf'
+            config.write_text('server { server_name test.laguntzafisioterapia.com; }')
+            certificates = base / 'certificates/test.laguntzafisioterapia.com'
+            certificates.mkdir(parents=True)
+            (certificates / 'fullchain.pem').write_text('public certificate')
+            bundle = base / 'bundle'
+            bundle.mkdir()
+            with tarfile.open(bundle / 'client.tar.gz', 'w:gz') as archive:
+                item = tarfile.TarInfo('only.txt')
+                item.size = 4
+                archive.addfile(item, io.BytesIO(b'oops'))
+            releases = base / 'releases'
+            with (patch.object(deployment, 'TARGETS', {'test': ('test.laguntzafisioterapia.com', str(root), str(config))}),
+                  patch.object(deployment, 'CERTIFICATES', base / 'certificates'),
+                  patch.object(deployment, 'RELEASES', releases),
+                  patch.object(deployment, 'prepare_environment', return_value=base / 'test.env')):
+                with self.assertRaisesRegex(ValueError, 'Missing required page'):
+                    deployment.deploy('test', 'c' * 40, bundle)
+            test_releases = releases / 'test'
+            self.assertEqual(list(test_releases.iterdir()) if test_releases.exists() else [], [])
