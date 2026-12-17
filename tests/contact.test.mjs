@@ -236,3 +236,30 @@ test('rate limits per IP, with separate minute and hour budgets', () => {
 	assert.equal(limit.allow('one', 180004), false);
 	assert.equal(limit.allow('one', 3600002), true);
 });
+test('sanitizes optional attribution fields and renders a source line only in the clinic email', () => {
+	const parsed = contactSchema.parse({
+		...fixture,
+		landingPath: '/es/services/osteopatia-gipuzkoa/?email=hidden@example.com',
+		referrerHost: 'https://www.google.es/search?q=fisio',
+		utmSource: 'google',
+		utmMedium: 'cpc',
+		utmCampaign: 'urnieta-2026'
+	});
+	assert.equal(parsed.landingPath, '/es/services/osteopatia-gipuzkoa/');
+	assert.equal(parsed.referrerHost, 'www.google.es');
+	assert.equal(parsed.utmSource, 'google');
+	assert.equal(parsed.utmMedium, 'cpc');
+	assert.equal(parsed.utmCampaign, 'urnieta-2026');
+
+	const clinic = renderContact(parsed);
+	assert.ok(clinic.html.includes('ORIGEN'));
+	assert.ok(clinic.html.includes('/es/services/osteopatia-gipuzkoa/'));
+	assert.ok(clinic.html.includes('www.google.es'));
+	assert.ok(clinic.html.includes('google / cpc / urnieta-2026'));
+	assert.ok(!clinic.html.includes('hidden@example.com'));
+	assert.ok(clinic.text.includes('ORIGEN'));
+
+	const confirmation = renderConfirmation('es');
+	assert.ok(!confirmation.html.includes('www.google.es'));
+	assert.ok(!confirmation.text.includes('urnieta-2026'));
+});
