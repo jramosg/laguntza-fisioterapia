@@ -1,0 +1,29 @@
+.trukun-leaflet-map .leaflet-pane {
+	z-index: 0;
+}
+
+.trukun-leaflet-map .leaflet-top {
+	z-index: 1;
+}
+
+.trukun-leaflet-map .leaflet-control-zoom.leaflet-bar.leaflet-control {
+	border-radius: 24px;
+	overflow: hidden;
+	margin: 14px;
+	border-color: var(--lf-map-control-border);
+	background-color: var(--lf-map-control-border);
+}
+
+.trukun-leaflet-map a.leaflet-control-zoom-in,
+.trukun-leaflet-map a.leaflet-control-zoom-out {
+	background-color: var(--lf-map-control-bg);
+	color: var(--lf-map-control-fg);
+	border-color: var(--lf-map-control-fg);
+}
+
+.trukun-leaflet-map a.leaflet-control-zoom-in:hover,
+.trukun-leaflet-map a.leaflet-control-zoom-out:hover {
+	background-color: var(--lf-map-control-hover-bg);
+	color: var(--lf-map-control-hover-fg);
+	border-color: var(--lf-map-control-bg);
+}

@@ -49,6 +49,8 @@ body.laguntza-interior {
 	--theme-outline: #cfd7d0;
 	--theme-link-on-surface: #2d5a66;
 	--theme-link-on-surface-hover: #18313a;
+	--lf-focus-ring: var(--theme-primary-700, #2d5a66);
+	--lf-focus-ring-on-dark: var(--theme-primary-300, #a3c6d3);
 	--container-max-width: 1312px;
 	--container-max-width-narrow: 1000px;
 	--container-padding: 0;
@@ -100,6 +102,7 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	--theme-outline: #6d8b90;
 	--theme-link-on-surface: #a3c6d3;
 	--theme-link-on-surface-hover: #cbe0e8;
+	--lf-focus-ring: var(--lf-focus-ring-on-dark);
 	color-scheme: dark;
 }
 .laguntza-interior .main-content {
@@ -221,6 +224,7 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 .ed-dark {
 	background: #0a0e10;
 	color: #f5f6f0;
+	--lf-focus-ring: var(--lf-focus-ring-on-dark);
 }
 .ed-sage {
 	background: var(--lf-surface-soft, #eef1eb);
