@@ -167,6 +167,21 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	opacity: 0.65;
 	transform: none;
 }
+.ed-cta-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+.ed-pill--secondary {
+	background: transparent;
+	border: 1px solid var(--lf-border-strong, #263b3440);
+	color: var(--lf-ink, #263432);
+}
+.ed-pill--secondary:hover {
+	background: var(--lf-hover-fill, #263b3408);
+	border-color: var(--lf-teal, #37697a);
+}
 .ed-heading-row {
 	display: flex;
 	align-items: end;

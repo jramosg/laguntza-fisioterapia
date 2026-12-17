@@ -552,4 +552,15 @@ const eu = lang === 'eu';
 </style>
 <script>
 	import './contact-form';
+
+	document.addEventListener('astro:page-load', () => {
+		const textarea = document.querySelector<HTMLTextAreaElement>(
+			'laguntza-contact #message'
+		);
+		if (!textarea || textarea.value) return;
+		const text = new URLSearchParams(window.location.search)
+			.get('text')
+			?.trim();
+		if (text) textarea.value = text.slice(0, 400);
+	});
 </script>

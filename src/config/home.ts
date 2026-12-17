@@ -11,6 +11,8 @@ export const home = {
 			'Minik gabe korrika egin nahi dut berriro'
 		],
 		askSend: 'Bidali WhatsApp bidez',
+		askFormLabel: 'Formularioa',
+		askForm: 'Ireki kontaktu formularioa',
 		askGreeting: 'Kaixo Jokin.',
 		askCall: 'Edo deitu:',
 		heroMeta: [
@@ -179,6 +181,7 @@ export const home = {
 		contactTitle: ['Zer moduz', 'zaude?'],
 		contactText: 'Kontaidazu. Lehen urratsa elkarrekin emango dugu.',
 		contactWhatsapp: 'Idatzi WhatsApp bidez',
+		contactFormLink: 'Formularioa erabili',
 		contactCall: 'Telefonoz ere dei diezadakezu',
 		contactNote: 'Aldez aurreko hitzorduarekin · Urnieta, Gipuzkoa',
 		maps: 'Nola iritsi',
@@ -203,6 +206,8 @@ export const home = {
 			'Quiero volver a correr sin dolor'
 		],
 		askSend: 'Enviar por WhatsApp',
+		askFormLabel: 'Formulario',
+		askForm: 'Abrir formulario de contacto',
 		askGreeting: 'Hola Jokin.',
 		askCall: 'O llama:',
 		heroMeta: [
@@ -370,6 +375,7 @@ export const home = {
 		contactTitle: ['¿Cómo', 'estás?'],
 		contactText: 'Cuéntame. El primer paso lo damos juntos.',
 		contactWhatsapp: 'Escríbeme por WhatsApp',
+		contactFormLink: 'Usar formulario',
 		contactCall: 'También puedes llamarme',
 		contactNote: 'Atención con cita previa · Urnieta, Gipuzkoa',
 		maps: 'Cómo llegar',

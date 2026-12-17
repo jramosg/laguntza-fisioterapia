@@ -41,27 +41,46 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 					<form
 						class="ask"
 						data-ask-hero
-						action={WhatsApp.url}
+						action={`/${lang}/contact/`}
 						method="get"
-						target="_blank"
 						data-ask
+						data-whatsapp-url={WhatsApp.url}
 						data-greeting={c.askGreeting}
 						data-fallback={c.whatsappMessage}
 						data-examples={JSON.stringify(c.askExamples)}
 					>
 						<label for="ask-input">{c.askLabel}</label>
-						<input
-							id="ask-input"
-							name="text"
-							type="text"
-							autocomplete="off"
-							maxlength="400"
-							placeholder={`${c.askLabel}…`}
-						/>
-						<span class="ask-example" aria-hidden="true"></span>
-						<button type="submit" aria-label={c.askSend}>
-							<Icon name="mdi:whatsapp" aria-hidden="true" />
-						</button>
+						<div class="ask-field">
+							<input
+								id="ask-input"
+								name="text"
+								type="text"
+								autocomplete="off"
+								maxlength="400"
+								placeholder={`${c.askLabel}…`}
+							/>
+							<span class="ask-example" aria-hidden="true"></span>
+						</div>
+						<div class="ask-actions">
+							<button
+								type="submit"
+								class="ask-form-btn"
+								data-ask-channel="form"
+								aria-label={c.askForm}
+							>
+								<Icon name="mdi:email-outline" aria-hidden="true" />
+								<span>{c.askFormLabel}</span>
+							</button>
+							<span class="ask-divider" aria-hidden="true"></span>
+							<button
+								type="submit"
+								class="ask-wa-btn"
+								data-ask-channel="whatsapp"
+								aria-label={c.askSend}
+							>
+								<Icon name="mdi:whatsapp" aria-hidden="true" />
+							</button>
+						</div>
 					</form>
 					<Image
 						src={Jokin}
@@ -406,15 +425,21 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 			</div>
 			<div class="contact-aside">
 				<p>{c.contactText}</p>
-				<a
-					class="pill pill-orange"
-					href={bookingUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					{c.contactWhatsapp}
-					<Icon name="mdi:whatsapp" aria-hidden="true" />
-				</a>
+				<div class="contact-actions">
+					<a
+						class="pill pill-orange"
+						href={bookingUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{c.contactWhatsapp}
+						<Icon name="mdi:whatsapp" aria-hidden="true" />
+					</a>
+					<a class="pill pill-outline" href={`/${lang}/contact/`}>
+						{c.contactFormLink}
+						<Icon name="mdi:email-outline" aria-hidden="true" />
+					</a>
+				</div>
 				<div class="contact-calls">
 					<p class="contact-call-label">{c.contactCall}</p>
 					<a class="contact-phone" href={Phone.url}>
@@ -1168,7 +1193,7 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 	}
 	.contact-aside {
 		padding-top: 40px;
-		max-width: 360px;
+		max-width: 540px;
 	}
 	.contact-aside > p {
 		font-size: 23px;
@@ -1176,6 +1201,12 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 		line-height: 1.5;
 		max-width: 280px;
 		margin-bottom: 28px;
+	}
+	.contact-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
 	}
 	.contact-aside .pill {
 		min-width: 210px;

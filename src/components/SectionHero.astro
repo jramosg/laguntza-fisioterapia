@@ -81,15 +81,21 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 				<p>
 					<slot name="desc" />
 				</p>
-				{book && <a
-					class="ed-pill"
-					href={bookingUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					{c.book}
-					<Icon name="mdi:arrow-top-right" aria-hidden="true" />
-				</a>}
+				{book && <div class="ed-cta-row">
+					<a
+						class="ed-pill"
+						href={bookingUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{c.book}
+						<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+					</a>
+					<a class="ed-pill ed-pill--secondary" href={`/${lang}/contact/`}>
+						{c.contactFormLink}
+						<Icon name="mdi:email-outline" aria-hidden="true" />
+					</a>
+				</div>}
 				<slot name="chips" />
 			</div>
 		</div>
