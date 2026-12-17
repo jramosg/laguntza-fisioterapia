@@ -66,11 +66,11 @@ const props = Astro.props;
 			<a
 				class="footer-link_icon"
 				href={Address.url}
-				title={`${t('footer.go-to')} ${Address.name}`}
-				aria-label={`${t('footer.go-to')} ${Address.name}`}
+				title={`${t('footer.go-to')} ${Address.localized[lang]}`}
+				aria-label={`${t('footer.go-to')} ${Address.localized[lang]}`}
 			>
 				<MarkerIcon fill="currentColor" />
-				{Address.name}
+				{Address.localized[lang]}
 			</a>
 		</address>
 		<nav aria-label={t('quick-links')}>

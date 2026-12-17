@@ -1,4 +1,6 @@
 ---
+import { getLangFromUrl } from '@i18n/utils';
+
 export interface Props {
 	latitude: number;
 	longitude: number;
@@ -8,6 +10,8 @@ export interface Props {
 }
 
 const { latitude, longitude, zoom, tileLayer } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const contributorsLabel = lang === 'eu' ? 'laguntzaileak' : 'colaboradores';
 ---
 
 <leaflet-map
@@ -26,7 +30,8 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 	>
 		OpenStreetMap
 	</a
-	>{' '} contributors
+	>{' '}
+	{contributorsLabel}
 </div>
 
 <script>

@@ -5,6 +5,10 @@ import Interview from '@images/interview.webp';
 
 export const Address = {
 	name: 'Zubitxo Plaza, 3, Bajo 2, 20130 Urnieta, Gipuzkoa',
+	localized: {
+		es: 'Zubitxo Plaza, 3, Bajo 2, 20130 Urnieta, Gipuzkoa',
+		eu: 'Zubitxo Plaza, 3, 2. etxabea, 20130 Urnieta, Gipuzkoa'
+	},
 	url: 'https://maps.app.goo.gl/ct7ZQvDpocAY3V5ZA'
 };
 
@@ -61,7 +65,7 @@ export const SERVICES = {
 			{
 				id: 'rehab-readaptation',
 				title: 'Errehabilitazioa eta Erreadaptazio Funtzionala',
-				desc: `Errehabilitazio zerbitzua Gipuzkoan: lesio, ebakuntza edo gaixotasun baten ondoren gaitasun funtzionala eta autonomia berreskuratzeko tratamendu pertsonalizatuak. Ariketa terapeutikoak, terapia manuala eta teknika aurreratuak konbinatzen ditugu pertsona bere jarduera fisiko edo kirol mailara itzultzeko. Indarra, koordinazioa eta segurtasuna lantzen dira, lesioak berriro agertzea saihesteko. Errehabilitazio osoa gure Urnietako zentroan, Guipuzcoan.`,
+				desc: `Errehabilitazio zerbitzua Gipuzkoan: lesio, ebakuntza edo gaixotasun baten ondoren gaitasun funtzionala eta autonomia berreskuratzeko tratamendu pertsonalizatuak. Ariketa terapeutikoak, terapia manuala eta teknika aurreratuak konbinatzen ditugu pertsona bere jarduera fisiko edo kirol mailara itzultzeko. Indarra, koordinazioa eta segurtasuna lantzen dira, lesioak berriro agertzea saihesteko. Errehabilitazio osoa gure Urnietako zentroan, Gipuzkoan.`,
 				href: 'rehabilitacion-ejercicio-terapeutico-gipuzkoa'
 			},
 			{
@@ -71,12 +75,12 @@ export const SERVICES = {
 				bullets: [
 					{
 						title: 'Terapia manuala',
-						desc: 'Terapia manuala Gipuzkoan. Eskuzko teknika espezializatuak, artikulazio, muskulu eta nerbio sistemaren funtzionamendua hobetzeko, mina arintzeko eta mugimendua berreskuratzeko. Terapia manual zerbitzua gure Urnietako zentroan, Guipuzcoan.',
+						desc: 'Terapia manuala Gipuzkoan. Eskuzko teknika espezializatuak, artikulazio, muskulu eta nerbio sistemaren funtzionamendua hobetzeko, mina arintzeko eta mugimendua berreskuratzeko. Terapia manual zerbitzua gure Urnietako zentroan, Gipuzkoan.',
 						href: 'terapia-manual-gipuzkoa'
 					},
 					{
 						title: 'Osteopatia',
-						desc: 'Osteopatia zerbitzua Gipuzkoan. Gorputzaren oreka eta funtzio egokia berreskuratzeko esku bidezko tratamendu integrala, ikuspegi holistikoarekin eta pertsonalizazio osoz. Osteopata profesionala Urnietan, Donostia eta Hernanitik gertu, Guipuzcoan.',
+						desc: 'Osteopatia zerbitzua Gipuzkoan. Gorputzaren oreka eta funtzio egokia berreskuratzeko esku bidezko tratamendu integrala, ikuspegi holistikoarekin eta pertsonalizazio osoz. Osteopata profesionala Urnietan, Donostia eta Hernanitik gertu, Gipuzkoan.',
 						href: 'osteopatia-gipuzkoa'
 					},
 					{

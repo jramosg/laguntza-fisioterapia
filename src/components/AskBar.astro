@@ -125,12 +125,19 @@ const fallback = formatBookingMessage(lang, treatment);
 		// Example prompts swap inside the empty boxes.
 		const examples: string[] = JSON.parse(forms[0].dataset.examples || '[]');
 		if (!examples.length || calm) return;
+		const syncOverflow = (example: HTMLElement) => {
+			example.classList.toggle(
+				'is-overflowing',
+				example.scrollWidth > example.clientWidth + 1
+			);
+		};
 		const boxes = forms.map(form => {
 			const input = form.querySelector('input')!;
 			const example = form.querySelector<HTMLElement>('.ask-example')!;
 			const label = input.placeholder;
 			input.placeholder = ' ';
 			example.textContent = label;
+			syncOverflow(example);
 			// A running swap would paint over what the visitor is typing.
 			input.addEventListener('focus', () => {
 				input.placeholder = label;
@@ -146,6 +153,7 @@ const fallback = formatBookingMessage(lang, treatment);
 			for (const { input, example } of boxes) {
 				if (document.activeElement === input || input.value) {
 					example.textContent = text;
+					syncOverflow(example);
 					continue;
 				}
 				const leave = example.animate(
@@ -157,6 +165,7 @@ const fallback = formatBookingMessage(lang, treatment);
 				);
 				leave.onfinish = () => {
 					example.textContent = text;
+					syncOverflow(example);
 					leave.cancel();
 					example.animate(
 						[
@@ -235,9 +244,11 @@ const fallback = formatBookingMessage(lang, treatment);
 		white-space: nowrap;
 		text-align: left;
 		pointer-events: none;
-		/* Long examples fade out at the edge instead of being cut mid-letter. */
-		mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
 		transition: opacity 200ms;
+	}
+	/* Only fade when an example actually overflows the available width. */
+	.ask-example.is-overflowing {
+		mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
 	}
 	.ask-example:empty,
 	.ask input:focus ~ .ask-example,
@@ -328,19 +339,23 @@ const fallback = formatBookingMessage(lang, treatment);
 	}
 	@media (max-width: 760px) {
 		.ask {
-			min-height: 58px;
-			padding: 6px 6px 6px 20px;
+			gap: 8px;
+			min-height: 56px;
+			padding: 6px 6px 6px 16px;
 		}
 		.ask input {
 			font-size: 16px;
 		}
+		.ask input::placeholder {
+			font-size: clamp(13.5px, 3.65vw, 15.5px);
+		}
 		.ask button {
-			width: 46px;
-			height: 46px;
+			width: 44px;
+			height: 44px;
 		}
 		.ask-example {
-			inset: 0 62px 0 20px;
-			font-size: 16px;
+			inset: 0 56px 0 16px;
+			font-size: clamp(13.5px, 3.65vw, 15.5px);
 		}
 		.ask.ask-float,
 		.ask.ask-float:focus-within {
@@ -348,7 +363,7 @@ const fallback = formatBookingMessage(lang, treatment);
 			width: calc(100% - 24px);
 		}
 		.ask.ask-float .ask-example {
-			right: 108px;
+			right: 104px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
