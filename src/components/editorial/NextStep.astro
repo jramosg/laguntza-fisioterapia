@@ -1,17 +1,19 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { getWhatsAppBookingUrl, home } from '@config/home';
+import { home } from '@config/home';
 import { WhatsApp, Phone } from '@config/company';
 import { getLangFromUrl } from '@i18n/utils';
+import { getServiceBookingUrl } from '@lib/service-booking';
 interface Props {
 	contained?: boolean;
 	title?: string;
 	text?: string;
+	service?: string;
 }
-const { contained = false, title, text } = Astro.props;
+const { contained = false, title, text, service } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
-const bookingUrl = getWhatsAppBookingUrl(lang);
+const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 ---
 
 <section class:list={['next-step', { 'next-step--contained': contained }]}>

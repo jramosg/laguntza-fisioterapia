@@ -1,6 +1,3 @@
-import { WhatsApp } from '@config/company';
-import type { Langs } from '@i18n/ui';
-
 // Homepage copy is kept together so both languages share the same structure.
 export const home = {
 	eu: {
@@ -387,7 +384,3 @@ export const home = {
 		homeLabel: 'Laguntza · Inicio'
 	}
 };
-
-export function getWhatsAppBookingUrl(lang: Langs): string {
-	return `${WhatsApp.url}?text=${encodeURIComponent(home[lang].whatsappMessage)}`;
-}

@@ -4,7 +4,8 @@ import WhiteBrandLogo from '@images/logos/logo-white-horizontal.svg';
 import { Icon } from 'astro-icon/components';
 import ThemeSwitcher from '@components/theme-switcher/ThemeSwitcher.astro';
 import { getLangFromUrl, switchLanguage } from '@i18n/utils';
-import { getWhatsAppBookingUrl, home } from '@config/home';
+import { home } from '@config/home';
+import { getWhatsAppBookingUrl } from '@lib/service-booking';
 
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];

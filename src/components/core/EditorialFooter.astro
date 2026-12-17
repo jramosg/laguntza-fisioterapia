@@ -2,7 +2,8 @@
 import BrandLogo from '@images/logos/logo-white-horizontal.svg';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl } from '@i18n/utils';
-import { getWhatsAppBookingUrl, home } from '@config/home';
+import { home } from '@config/home';
+import { getWhatsAppBookingUrl } from '@lib/service-booking';
 import { Address, Phone, WhatsApp, Email } from '@config/company';
 import ThemeSwitcher from '@components/theme-switcher/ThemeSwitcher.astro';
 

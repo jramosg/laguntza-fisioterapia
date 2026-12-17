@@ -6,7 +6,8 @@ import LeafletMap from '@components/LeafletMap.astro';
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
-import { getWhatsAppBookingUrl, home } from '@config/home';
+import { home } from '@config/home';
+import { getWhatsAppBookingUrl } from '@lib/service-booking';
 import { Address, Email, Phone, WhatsApp } from '@config/company';
 import Entrance from '@images/consulta-entrada.webp';
 export function getStaticPaths() {
