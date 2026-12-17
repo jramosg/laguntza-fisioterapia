@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { contactSchema } from '../src/server/contact-schema.ts';
 import { processContact, ContactRateLimit } from '../src/server/contact.ts';
@@ -6,6 +7,15 @@ import {
 	renderContact,
 	renderConfirmation
 } from '../src/server/contact-emails.ts';
+import {
+	formatMessage,
+	getContactFormMessages,
+	mapServerInputErrors,
+	mergeDescribedBy,
+	removeDescribedBy,
+	validateContactField,
+	validateContactForm
+} from '../src/lib/contact-validation.ts';
 const fixture = {
 	requestId: '9b324342-d56c-48d9-a01e-f96f0a089c69',
 	lang: 'es',
@@ -235,4 +245,204 @@ test('rate limits per IP, with separate minute and hour budgets', () => {
 	assert.equal(limit.allow('one', 120003), true);
 	assert.equal(limit.allow('one', 180004), false);
 	assert.equal(limit.allow('one', 3600002), true);
+});
+
+const euMessages = {
+	nameRequired: 'Idatzi zure izena.',
+	nameMax: 'Izenak gehienez 120 karaktere izan ditzake.',
+	emailRequired: 'Idatzi zure email helbidea.',
+	emailInvalid: 'Idatzi baliozko email helbide bat.',
+	emailMax: 'Email helbideak gehienez 254 karaktere izan ditzake.',
+	phoneMax: 'Telefonoak gehienez 32 karaktere izan ditzake.',
+	messageRequired: 'Idatzi zure mezua.',
+	messageMax: 'Mezuak gehienez 6.000 karaktere izan ditzake.',
+	privacyRequired: 'Berretsi pribatutasunari buruzko informazioa jaso duzula.',
+	attachmentTooLarge:
+		'«{name}» fitxategiak 10 MiB baino gehiago ditu. Aukeratu txikiago bat.',
+	attachmentInvalidFile:
+		'Ezin da «{name}» erantsi. Erabili hutsik ez dagoen JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi bat, baliozko izenarekin.',
+	attachmentMaxCount:
+		'Gehienez 3 fitxategi erantsi ditzakezu. Kendu bat beste bat gehitzeko.',
+	attachmentMaxTotal:
+		'Fitxategiek ezin dute 15 MiB baino gehiago izan guztira. Kendu bat edo aukeratu txikiagoak.',
+	attachmentSubmit:
+		'Erantsi gehienez 3 JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi: 10 MiB gehienez bakoitzeko eta 15 MiB guztira. Egiaztatu fitxategien formatua ere.',
+	attachmentInvalidContent:
+		'Erantsitako fitxategiren baten edukia ez dator bat formatuarekin. Erabili baliozko JPG, PNG, PDF, DOC, DOCX edo TXT fitxategiak.',
+	validationGeneric:
+		'Ezin izan da formularioa baliozkotu. Berrikusi datuak eta saiatu berriro.',
+	rateLimit: 'Eskaera gehiegi. Saiatu berriro minutu batzuk barru.',
+	deliveryPrefix:
+		'Ezin izan da bidalketa baieztatu. Zure testua mantendu dugu; saiatu berriro edo',
+	deliveryWhatsapp: 'idatzi WhatsApp bidez ({phone}) ↗',
+	sending: 'Bidaltzen…',
+	delivered:
+		'Eskerrik asko. Zure mezua bidali da; lehenbailehen jarriko naiz zurekin harremanetan.',
+	validated:
+		'Formularioa baliozkotu da. Proba-ingurune honetan ez da emailik bidaltzen.'
+};
+
+test('validates all contact form fields client-side including trimmed whitespace and max lengths', () => {
+	const emptyErrors = validateContactForm(
+		{
+			name: '   ',
+			email: 'jokin@',
+			phone: 'x'.repeat(33),
+			message: '\n\t ',
+			privacyAcknowledged: false
+		},
+		euMessages
+	);
+	assert.deepEqual(emptyErrors, {
+		name: euMessages.nameRequired,
+		email: euMessages.emailInvalid,
+		phone: euMessages.phoneMax,
+		message: euMessages.messageRequired,
+		privacyAcknowledged: euMessages.privacyRequired
+	});
+
+	assert.equal(
+		validateContactField('name', 'a'.repeat(121), euMessages),
+		euMessages.nameMax
+	);
+	assert.equal(
+		validateContactField('email', '', euMessages),
+		euMessages.emailRequired
+	);
+	assert.equal(
+		validateContactField('message', 'a'.repeat(6001), euMessages),
+		euMessages.messageMax
+	);
+	assert.deepEqual(
+		validateContactForm(
+			{
+				name: 'Jokin',
+				email: 'jokin@example.com',
+				phone: '688 734 113',
+				message: 'Lehen hitzordua hartu nahiko nuke.',
+				privacyAcknowledged: true
+			},
+			euMessages
+		),
+		{}
+	);
+});
+
+test('maps server 400 input errors to localized field and attachment errors', () => {
+	const values = {
+		name: '   ',
+		email: 'bad-email',
+		phone: '1'.repeat(40),
+		message: 'x'.repeat(6001),
+		privacyAcknowledged: false
+	};
+	const mapped = mapServerInputErrors(
+		{
+			fields: {
+				name: ['Too small'],
+				email: ['Invalid email'],
+				phone: ['Too big'],
+				message: ['Too big'],
+				privacyAcknowledged: ['Invalid literal'],
+				attachments: ['Invalid attachment content']
+			},
+			issues: [
+				{ code: 'too_small', path: ['name'], message: 'Too small' },
+				{ code: 'invalid_format', path: ['email'], message: 'Invalid email' },
+				{ code: 'too_big', path: ['phone'], message: 'Too big' },
+				{ code: 'too_big', path: ['message'], message: 'Too big' },
+				{
+					code: 'invalid_value',
+					path: ['privacyAcknowledged'],
+					message: 'Invalid literal'
+				},
+				{
+					code: 'custom',
+					path: ['attachments', 0],
+					message: 'Invalid attachment content'
+				}
+			]
+		},
+		values,
+		euMessages
+	);
+	assert.deepEqual(mapped, {
+		name: euMessages.nameRequired,
+		email: euMessages.emailInvalid,
+		phone: euMessages.phoneMax,
+		message: euMessages.messageMax,
+		privacyAcknowledged: euMessages.privacyRequired,
+		attachments: euMessages.attachmentInvalidContent
+	});
+
+	const totalSizeMapped = mapServerInputErrors(
+		{
+			fields: { attachments: ['Attachments exceed total size limit'] },
+			issues: [
+				{
+					code: 'custom',
+					path: ['attachments'],
+					message: 'Attachments exceed total size limit'
+				}
+			]
+		},
+		values,
+		euMessages
+	);
+	assert.equal(totalSizeMapped.attachments, euMessages.attachmentMaxTotal);
+});
+
+test('preserves existing aria-describedby tokens when toggling field errors', () => {
+	assert.equal(
+		mergeDescribedBy('privacy-summary', 'privacy-acknowledged-error'),
+		'privacy-summary privacy-acknowledged-error'
+	);
+	assert.equal(
+		mergeDescribedBy(
+			'privacy-summary privacy-acknowledged-error',
+			'privacy-acknowledged-error'
+		),
+		'privacy-summary privacy-acknowledged-error'
+	);
+	assert.equal(
+		removeDescribedBy(
+			'privacy-summary privacy-acknowledged-error',
+			'privacy-acknowledged-error'
+		),
+		'privacy-summary'
+	);
+	assert.equal(removeDescribedBy('name-error', 'name-error'), '');
+	assert.equal(
+		formatMessage(euMessages.deliveryWhatsapp, { phone: '688 734 113' }),
+		'idatzi WhatsApp bidez (688 734 113) ↗'
+	);
+});
+
+test('defines all contact form validation keys in src/i18n/ui.ts for both locales including DOCX', () => {
+	const uiSource = readFileSync(
+		new URL('../src/i18n/ui.ts', import.meta.url),
+		'utf8'
+	);
+	const requestedKeys = [];
+	getContactFormMessages(key => {
+		requestedKeys.push(key);
+		return key;
+	});
+	const esIndex = uiSource.indexOf('\tes: {');
+	const euIndex = uiSource.indexOf('\teu: {');
+	assert.ok(esIndex !== -1 && euIndex > esIndex);
+	const esBlock = uiSource.slice(esIndex, euIndex);
+	const euBlock = uiSource.slice(euIndex);
+	for (const key of requestedKeys) {
+		assert.ok(esBlock.includes(`'${key}':`), `Missing es key: ${key}`);
+		assert.ok(euBlock.includes(`'${key}':`), `Missing eu key: ${key}`);
+	}
+	assert.match(
+		esBlock,
+		/'contact\.form\.error\.attachment-submit':[\s\S]*?JPG, PNG, PDF, DOC, DOCX o TXT/
+	);
+	assert.match(
+		euBlock,
+		/'contact\.form\.error\.attachment-submit':[\s\S]*?JPG, PNG, PDF, DOC, DOCX edo TXT/
+	);
 });

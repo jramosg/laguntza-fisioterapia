@@ -1,11 +1,20 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { getLangFromUrl } from '@i18n/utils';
+import { WhatsApp } from '@config/company';
+import { getLangFromUrl, useTranslations } from '@i18n/utils';
+import { getContactFormMessages } from '@lib/contact-validation';
 const lang = getLangFromUrl(Astro.url);
 const eu = lang === 'eu';
+const t = useTranslations(lang);
+const formMessages = getContactFormMessages(t);
 ---
 
-<laguntza-contact data-lang={lang}>
+<laguntza-contact
+	data-lang={lang}
+	data-whatsapp-url={WhatsApp.url}
+	data-whatsapp-name={WhatsApp.name}
+	data-messages={JSON.stringify(formMessages)}
+>
 	<div class="form-heading">
 		<p class="ed-kicker">
 			{eu ? 'NAHIAGO BADUZU, IDATZI' : 'SI PREFIERES, ESCRÍBEME'}
@@ -19,7 +28,7 @@ const eu = lang === 'eu';
 				: 'Déjame tus datos y me pondré en contacto contigo.'}
 		</p>
 	</div>
-	<form id="contactForm">
+	<form id="contactForm" novalidate>
 		<input type="hidden" name="lang" value={lang} />
 		<div class="contact-trap" aria-hidden="true">
 			<label for="contact-website">Website</label>
@@ -42,6 +51,7 @@ const eu = lang === 'eu';
 					maxlength="120"
 					placeholder={eu ? 'Zure izena' : 'Tu nombre'}
 				/>
+				<p id="name-error" class="field-error" role="alert" hidden></p>
 			</div>
 			<div class="field">
 				<label for="email"> Email <span>*</span> </label>
@@ -55,6 +65,7 @@ const eu = lang === 'eu';
 					maxlength="254"
 					placeholder={eu ? 'Zure emaila' : 'Tu email'}
 				/>
+				<p id="email-error" class="field-error" role="alert" hidden></p>
 			</div>
 		</div>
 		<div class="field">
@@ -71,6 +82,7 @@ const eu = lang === 'eu';
 				maxlength="32"
 				placeholder="688 734 113"
 			/>
+			<p id="phone-error" class="field-error" role="alert" hidden></p>
 		</div>
 		<div class="field">
 			<label for="message">
@@ -89,6 +101,7 @@ const eu = lang === 'eu';
 						: 'Me gustaría pedir una primera cita…'
 				}
 			></textarea>
+			<p id="message-error" class="field-error" role="alert" hidden></p>
 		</div>
 		<div class="attachment-options">
 			<div class="attachment-heading">
@@ -186,6 +199,12 @@ const eu = lang === 'eu';
 					{eu && ' jaso dudala berresten dut'}
 				</span>
 			</label>
+			<p
+				id="privacy-acknowledged-error"
+				class="field-error"
+				role="alert"
+				hidden
+			></p>
 		</div>
 		<div class="form-bottom">
 			<small>{eu ? '* Derrigorrezko eremuak' : '* Campos obligatorios'}</small>
@@ -324,6 +343,32 @@ const eu = lang === 'eu';
 		border-color: var(--lf-text-accent, #37697a);
 		outline: 2px solid var(--lf-text-accent, #37697a);
 		outline-offset: 2px;
+	}
+	input:not([type='file']):not([type='checkbox'])[aria-invalid='true'],
+	textarea[aria-invalid='true'] {
+		border-bottom-width: 2px;
+		border-bottom-color: var(--lf-error-border, #c25e3e);
+	}
+	input:not([type='file']):not([type='checkbox'])[aria-invalid='true']:focus,
+	textarea[aria-invalid='true']:focus {
+		border-bottom-color: var(--lf-error-border, #c25e3e);
+	}
+	input[type='checkbox'][aria-invalid='true'] {
+		outline: 2px solid var(--lf-error-border, #c25e3e);
+		outline-offset: 2px;
+	}
+	.field-error {
+		margin: 8px 0 0;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.5;
+		color: var(--lf-error-text, #733a24);
+	}
+	.field-error[hidden] {
+		display: none;
+	}
+	.attachment-picker[data-error] {
+		border-color: var(--lf-error-border, #c25e3e);
 	}
 	.attachment-options {
 		margin-block: 4px 30px;
@@ -521,6 +566,19 @@ const eu = lang === 'eu';
 	.form-status[data-error] {
 		background: var(--lf-error-surface, #f8e9df);
 		color: var(--lf-error-text, #733a24);
+		border: 1px solid
+			color-mix(in srgb, var(--lf-error-border, #c25e3e) 35%, transparent);
+	}
+	.form-status[data-error] :global(a) {
+		color: inherit;
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.form-status[data-error] :global(a:focus-visible) {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+		border-radius: 2px;
 	}
 	.form-status[hidden] {
 		display: none;
