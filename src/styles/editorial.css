@@ -242,6 +242,61 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	z-index: 1101;
 	pointer-events: none;
 }
+@keyframes ed-page-progress {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+@keyframes ed-parallax {
+	from {
+		transform: translateY(-4%) scale(1.1);
+	}
+	to {
+		transform: translateY(4%) scale(1.1);
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.ed-reveal-pending {
+		opacity: 0;
+		transform: translateY(26px);
+	}
+	.ed-reveal-active {
+		opacity: 1;
+		transform: translateY(0);
+		transition:
+			transform 0.8s cubic-bezier(0.215, 0.61, 0.355, 1),
+			opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+	}
+}
+@supports (animation-timeline: scroll()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.ed-page-progress {
+			animation-name: ed-page-progress;
+			animation-duration: 1ms;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+		}
+		.ed-page-progress {
+			animation-timeline: scroll(root block);
+		}
+	}
+}
+@supports (animation-timeline: view()) {
+	@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		[data-parallax] img {
+			animation-name: ed-parallax;
+			animation-duration: 1ms;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+		}
+		[data-parallax] img {
+			animation-timeline: view(block);
+		}
+	}
+}
 .laguntza-interior section[id],
 .laguntza-home section[id] {
 	scroll-margin-top: 124px;
