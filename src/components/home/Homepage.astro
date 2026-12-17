@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { home } from '@config/home';
 import { Address, Phone, WhatsApp, SERVICES } from '@config/company';
+import PatientReviews from '@components/sections/PatientReviews.astro';
 import Jokin from '@images/jokin.webp';
 import Treatment from '@images/rehab.webp';
 import Interview from '@images/interview.webp';
@@ -369,6 +370,8 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 			</div>
 		</div>
 	</section>
+
+	<PatientReviews lang={lang} />
 
 	<section class="faq section-space shell" aria-labelledby="faq-title">
 		<div>

@@ -61,3 +61,25 @@ Suggested Spanish message:
 > Gracias por confiar en Laguntza Fisioterapia. Si quieres compartir tu
 > experiencia, puedes dejar una reseña honesta en Google. Tu opinión ayuda a
 > otras personas de Urnieta y Gipuzkoa a encontrarnos.
+
+## Quarterly review refresh
+
+Every quarter (and whenever Google Business Profile or directory URLs change),
+review `src/config/reviews.ts` so the curated excerpts and entity links stay
+aligned with live public profiles:
+
+1. Check recent public reviews on Google Business Profile and confirm that each
+   curated excerpt in `src/config/reviews.ts` still reflects real, un-gated
+   patient feedback in Basque (`eu`) and Spanish (`es`).
+2. Keep patient privacy intact: display only first name and last initial, town,
+   and general treatment context — never full surnames or sensitive clinical
+   details.
+3. Update `googleWriteReviewUrl` with the direct Google Business Profile
+   `g.page/r/.../review` link once copied from the GBP dashboard, and optionally
+   set `verifiedCountLabel` if displaying a verified count.
+4. Append newly claimed and verified directory URLs (such as Bing Places or
+   Apple Business Connect) to `businessSameAs` in `src/config/reviews.ts` so
+   `StructuredData.astro` emits them automatically.
+5. Update `lastReviewedDate` in `src/config/reviews.ts` and run `pnpm check`,
+   `pnpm test`, and `pnpm build` before deploying.
+

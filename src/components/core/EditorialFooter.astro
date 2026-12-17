@@ -4,10 +4,12 @@ import { Icon } from 'astro-icon/components';
 import { getLangFromUrl } from '@i18n/utils';
 import { home } from '@config/home';
 import { Address, Phone, WhatsApp, Email } from '@config/company';
+import { reviewsConfig } from '@config/reviews';
 import ThemeSwitcher from '@components/theme-switcher/ThemeSwitcher.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
+const reviewsCopy = reviewsConfig.copy[lang];
 const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
 const paths = ['services/', 'about/', 'consulta/', 'contact/'];
 const webCreditUrl =
@@ -63,12 +65,20 @@ const webCreditUrl =
 			<p class="label">{c.footerExplore}</p>
 			{paths.map((path, i) => <a href={`/${lang}/${path}`}>{c.nav[i]}</a>)}
 			<a
-				href="https://www.instagram.com/laguntzafisioterapia"
+				href={reviewsConfig.instagramUrl}
 				target="_blank"
 				rel="noopener noreferrer"
 			>
 				<Icon name="mdi:instagram" aria-hidden="true" />
 				Instagram
+			</a>
+			<a
+				href={reviewsConfig.googleProfileUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				<Icon name="mdi:star-outline" aria-hidden="true" />
+				{reviewsCopy.footerLinkLabel}
 			</a>
 		</nav>
 	</div>

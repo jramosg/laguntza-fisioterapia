@@ -1,6 +1,7 @@
 ---
 import { Address, Phone, Email, WhatsApp } from '@config/company';
 import { Practitioner } from '@config/practitioner';
+import { reviewsConfig } from '@config/reviews';
 import { getLangFromUrl } from '@i18n/utils';
 
 interface Props {
@@ -46,7 +47,7 @@ const structuredData = {
 		`${siteUrl}/main-logo-horizontal.png`,
 		`${siteUrl}/og-image-teal.jpeg`
 	],
-	sameAs: ['https://www.instagram.com/laguntzafisioterapia'],
+	sameAs: [...reviewsConfig.businessSameAs],
 	telephone: mobile,
 	email: Email.name.replace('mailto:', ''),
 	founder: {
@@ -211,6 +212,7 @@ const professionalData = {
 	'@type': 'Person',
 	'@id': personId,
 	name: Practitioner.name,
+	sameAs: [...reviewsConfig.personSameAs],
 	jobTitle:
 		lang === 'eu' ? 'Fisioterapeuta kolegiatua' : 'Fisioterapeuta colegiado',
 	description: Practitioner.sportsRole[lang],
@@ -237,7 +239,8 @@ const professionalData = {
 			identifier: Practitioner.registrationNumber,
 			recognizedBy: {
 				'@type': 'Organization',
-				name: Practitioner.collegeName
+				name: Practitioner.collegeName,
+				url: reviewsConfig.cofpvRegistryUrl
 			}
 		},
 		...Practitioner.qualifications.map(qualification => ({
