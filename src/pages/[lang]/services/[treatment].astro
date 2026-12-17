@@ -17,8 +17,7 @@ import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
 
-// One page per entry in src/config/treatments.ts, in both languages. The
-// hand-written service pages next to this file take priority over this route.
+// One page per entry in src/config/treatments.ts, in both languages.
 export function getStaticPaths() {
 	return getStaticLangPaths().flatMap(({ params }) =>
 		treatments.map(treatment => ({
@@ -99,7 +98,11 @@ const faqSchema = {
 
 			<ServiceStepper title={c.sessionTitle} items={c.session} />
 
-			<ServiceGridSection title={c.forWhomTitle} items={c.forWhom} />
+			<ServiceGridSection
+				title={c.forWhomTitle}
+				items={c.forWhom}
+				columns={treatment.forWhomColumns}
+			/>
 
 			<ServiceBenefits title={c.goalsTitle} benefits={c.goals} />
 
