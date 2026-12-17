@@ -774,6 +774,84 @@ export const ui = {
 		'footer.go-to': 'Joan hona:',
 		'footer.scroll-down': 'Behera jaitsi',
 
+		// --- Service depth: shared across the four service pages ----------
+		'service.common.sessions-title': 'Zenbat saio beharko ditut?',
+		'service.common.safety-title':
+			'Noiz komeni da lehenengo medikuarengana joatea',
+		'service.common.local-title': 'Non gaude eta nola iritsi',
+		'service.common.local-text':
+			'Kontsulta Urnietan dago, Donostiatik hamabost minutu ingurura eta Hernanitik eta Andoaindik bostera. Autoz erraz iristen da eta kalean aparkatzeko tokia dago arazorik gabe. Autobusez bazatoz, Donostia eta Andoain lotzen dituen linea oinez minutu gutxira gelditzen da. Aldez aurreko hitzorduarekin egiten dut lan, itxarongela beteta izan gabe: pertsona bakoitzaren denbora gordetzen dut, itxaron beharrik edo presarik gabe etor zaitezen.',
+		'service.common.faq-title': 'Ohiko galderak',
+		'service.common.first-visit-q': 'Zer eraman behar dut lehen saiora?',
+		'service.common.first-visit-a':
+			'Mugitzeko erosoa den arropa, eta eskura duzun edozein txosten, erradiografia edo erresonantzia. Ez duzu beste ezer ekarri beharrik. Ebakuntza egin badizute edo beste profesional batekin tratamenduan bazaude, kontaidazu hasieran: saioa planteatzeko modua dezente aldatzen du.',
+		'service.common.pain-q': 'Tratamenduak mina ematen du?',
+		'service.common.pain-a':
+			'Teknika batzuk deserosoak izan daitezke aplikatzen diren bitartean, batez ere eremua oso sentikor badago, baina tratamenduak ez du mingarria izan behar funtzionatzeko. Intentsitatea sentitzen duzunaren arabera egokitzen joango gara. Zerbait gehiegizkoa bazaizu, aldatu egiten dugu: ez dago inolako onurarik aguantatzeagatik aguantatzean.',
+		'service.common.insurance-q': 'Mutuekin lan egiten duzue?',
+		'service.common.insurance-a':
+			'Modu pribatuan artatzen dut, fakturarekin. Itzulketa-poliza askok zenbatekoaren zati bat estaltzen dute faktura aurkezten baduzu; beraz, merezi du hasi aurretik zure aseguruan galdetzea.',
+
+		// --- Physiotherapy page depth -------------------------------------
+		'service.physio.deep-text':
+			'Praktikan, horrek esan nahi du lehen saioa batez ere entzutea eta aztertzea dela. Noiz hasi zen, zerk okertzen duen, zerk arintzen duen, nola egiten duzun lo eta zuretzat garrantzitsua den zer ezin duzun egin jakitea interesatzen zait. Hortik abiatuta, eremuaren mugimendua, indarra eta sentikortasuna aztertzen ditut, eta nire ustez zer gertatzen ari den hitz arruntekin azaltzen dizut. Kontsultatik zure arazoa ulertuta ateratzea tratamenduaren parte da: hemen ez zaudenean asteko gainerako egunetan erabakiak hartzeko aukera ematen dizu.',
+		'service.physio.session-title': 'Nolakoa da lehen saio bat',
+		'service.physio.session-1-title': 'Hitz egiten dugu',
+		'service.physio.session-1-text':
+			'Hogei minutu luze historia klinikoarekin: noiz hasi zen, nola eboluzionatu duen, zer probatu duzun jada eta zer egin nahi duzun berriro.',
+		'service.physio.session-2-title': 'Balorazio fisikoa',
+		'service.physio.session-2-text':
+			'Eremuaren eta ingurukoen mugikortasuna, indarra, kontrola eta sentikortasuna aztertzen ditut, mina dagoen tokia ez baita beti jatorria.',
+		'service.physio.session-3-title': 'Ikusten dudana azaltzen dizut',
+		'service.physio.session-3-text':
+			'Beharrezkoak ez diren teknizismorik gabe, epe errealistekin eta oraindik ez dakidana ere esanez.',
+		'service.physio.session-4-title': 'Tratatzen hasten gara',
+		'service.physio.session-4-text':
+			'Tratamendua saio berean eta etxean egiteko bizpahiru jarraibide zehatz. Gutxi eta ondo eginak, inork betetzen ez duen zerrenda bat baino hobe.',
+		'service.physio.sessions-text':
+			'Arazoaren araberakoa da asko, baina orientazio gisa: duela gutxiko eta leku zehatz bateko min batek hiruzpalau saiotan erantzuten du normalean. Hilabeteak daramatzan min batek edo indar-galera duen lesio batek denbora gehiago behar du, normalean sei eta hamar saio artean aste batzuetan banatuta, aurrera egin ahala lan aktiboak pisu handiagoa hartuz. Bigarren edo hirugarren bisitan informazio nahikoa dugu bide onetik zoazen esateko. Hiruzpalau saiotan aldaketarik ez badago, berrikusi edo beste profesional batengana bideratzen zaitut: gauza berarekin tematzea beste emaitza bat espero izanez ez da plan bat.',
+		'service.physio.safety-text':
+			'Fisioterapiak gihar eta eskeletuko min gehienak konpontzen ditu, baina min guztiak ez dira gihar eta eskeletukoak. Mina kolpe gogor baten ondoren agertu bada eta ezin baduzu eremua bermatu edo mugitu, sukarrarekin, azalpenik gabeko pisu-galerarekin edo jarrera aldatuta ere arintzen ez den gaueko minarekin badator, gero eta handiagoa den indar-galera nabaritzen baduzu, edo esfinterrak kontrolatzeko asaldurarik badago, lehenengo gauza medikuaren balorazioa da. Deitu berdin eta orientatuko zaitut, baina kasu horietan ordena zuzena medikua lehenengo izatea da.',
+		'service.physio.faq-1-q': 'Medikuaren bolantea edo deribazioa behar dut?',
+		'service.physio.faq-1-a':
+			'Ez. Zuzenean har dezakezu hitzordua. Balorazioan irudi-proba bat edo mediku baten iritzia behar duen zerbait ikusten badut, esango dizut eta orientatzen lagunduko dizut.',
+		'service.physio.faq-2-q': 'Zenbat irauten du saio bakoitzak?',
+		'service.physio.faq-2-a':
+			'Lehenengoak hirurogei minutu inguru, balorazioak denbora behar baitu. Hurrengoek berrogeita bost eta berrogeita hamar minutu artean, egun horretan tokatzen denaren arabera.',
+		'service.physio.faq-3-q': 'Zenbatero etorri behar dut?',
+		'service.physio.faq-3-a':
+			'Hasieran astean behin izaten da normalean. Egoera egonkortu bezain laster hitzorduak tarte handiagoarekin jartzen ditugu, helburua horiek behar ez izatea baita, ez mugagabe etortzea.',
+
+		// --- Osteopathy page depth ----------------------------------------
+		'service.osteopathy.deep-text':
+			'Osteopatia ez da fisioterapiaren alternatiba bat: kasuak eskatzen duenean fisioterapiaren barruan erabiltzen dudan begiratzeko eta tratatzeko modu bat da. Bereziki baliagarria zait mina agertzen den eremuarekin bakarrik guztiz azaltzen ez denean, beti leku berean errepikatzen diren mugikortasun-murrizketak daudenean, edo norbaitek denbora daramanean min egiten duen puntua soilik tratatzen inguruan dagoenari begiratu gabe. Arrazoiketa klinikoa izaten jarraitzen du eta itxaropenak errealistak dira: mugikortasuna, mina eta funtzioa lantzen ditut, ez bizitza osorako zuzendu beharko liratekeen ustezko desorekak.',
+		'service.osteopathy.session-title': 'Nolakoa da osteopatia-saio bat',
+		'service.osteopathy.session-1-title': 'Historia eta testuingurua',
+		'service.osteopathy.session-1-text':
+			'Aurrekariak, ebakuntzak, kolpe zaharrak, lana eta atsedena. Osteopatian ibilbide luzeak informazio handia ematen du.',
+		'service.osteopathy.session-2-title': 'Balorazio globala',
+		'service.osteopathy.session-2-text':
+			'Min egiten dizun eremua aztertzen dut, baita harekin lotura duten beste eskualdeen mugikortasuna ere.',
+		'service.osteopathy.session-3-title': 'Eskuzko tratamendua',
+		'service.osteopathy.session-3-text':
+			'Artikulazioetako, ehun bigunetako eta erraietako teknikak aurkitutakoaren arabera, betiere jasaten duzunaren barruan.',
+		'service.osteopathy.session-4-title': 'Zer espero ondoren',
+		'service.osteopathy.session-4-text':
+			'Hurrengo berrogeita zortzi orduetan zer nabaritzea den normala eta hurrengo hitzorduan zer egingo genukeen azaltzen dizut.',
+		'service.osteopathy.sessions-text':
+			'Osteopatiarekin bloke labur bat planteatu eta baloratu ohi dut. Aste bat edo biko tartearekin egindako hiruzpalau saiok marjina nahikoa ematen dute ikuspegi hori zure kasuan funtzionatzen ari den ikusteko. Ondo erantzuten badu, askotan mantentze puntualera zabal daiteke tartea. Hiru saiotan minean edo mugikortasunean aldaketarik ez badago, ikuspegia aldatzen dugu edo beste alde batetik begiratzen diogu: ez du zentzurik inertziaz saioak kateatzeak.',
+		'service.osteopathy.safety-text':
+			'Badira manipulazio-teknikak indikatuta ez dauden egoerak, eta balorazioaren parte dira: duela gutxiko hausturak, osteoporosi aurreratua, antikoagulatzaile-tratamendua, infekzio aktiboak, lepoko arazo baskular batzuk edo patologia larriaren susmoa. Horregatik galdetzen dut aurrekariez eta medikazioaz ezer ukitu aurretik. Zerbait indikatuta ez badago, esango dizut eta beste modu batera lan egingo dugu, ia beti posible baita.',
+		'service.osteopathy.faq-1-q': 'Osteopatiak guztirako balio du?',
+		'service.osteopathy.faq-1-a':
+			'Ez, eta ez fidatu kontrakoa esaten dizunaz. Gihar eta eskeletuko sistemako min eta murrizketetan da erabilgarria. Hortik kanpo, zintzoena dagokion profesionalarengana bideratzea da.',
+		'service.osteopathy.faq-2-q': 'Normala da ondoren ondoeza nabaritzea?',
+		'service.osteopathy.faq-2-a':
+			'Ohikoa da eremua pixka bat kargatuta edo sentikor nabaritzea egun batez edo biz, entrenatu ondoren bezala. Okerrera egiten badu edo hitz egindakoaz bestelako zerbait agertzen bada, deitu.',
+		'service.osteopathy.faq-3-q': 'Artikulazioek krak egin behar dute?',
+		'service.osteopathy.faq-3-a':
+			'Ez. Soinu horrek ez du neurtzen teknikak funtzionatu duen ala ez, eta manipulatu gabe mugikortasuna hobetzeko modu asko daude. Hori ez egitea nahiago baduzu, beste modu batera egiten da.',
+
 		// Service-specific explanations and questions
 		'service.manual-therapy.deep-text':
 			'Laguntza Fisioterapian, Urnietan, zail egiten zaizun horretatik abiatzen naiz: lepoa biratzea, besoa altxatzea edo lanean mugitzea. Ez dut teknika bat aukeratzen soilik eremu bat mingarria delako. Balorazioak, zure lehentasunek eta tratamenduarekiko erantzunak gidatzen dute zure kasuan egokia izan daitekeen tresnaren aukeraketa.',

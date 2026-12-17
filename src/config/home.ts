@@ -165,9 +165,19 @@ export const home = {
 					'Bai. Euskaraz zein gaztelaniaz hitz egin dezakegu, erosoen sentitzen zaren hizkuntzan.'
 			},
 			{
+				question: 'Zenbat irauten du saio bakoitzak?',
+				answer:
+					'Lehen saioak 60 minutu inguru irauten du, balorazioak denbora behar baitu. Hurrengoek 45 eta 50 minutu artean irauten dute, egun horretan tokatzen denaren arabera.'
+			},
+			{
+				question: 'Mutuekin lan egiten duzue?',
+				answer:
+					'Modu pribatuan artatzen dut, fakturarekin. Itzulketa-poliza askok zenbatekoaren zati bat estaltzen dute faktura aurkezten baduzu; beraz, merezi du hasi aurretik zure aseguruan galdetzea.'
+			},
+			{
 				question: 'Non dago kontsulta?',
 				answer:
-					'Urnietako Zubitxo Plaza 3an (behea 2), herriaren erdigunean. Hernanitik eta Andoaindik minutu gutxira dago, eta Lasarte-Oria eta Donostiatik ere gertu. Astelehenetik ostiralera artatzen dut, aldez aurreko hitzorduarekin.'
+					'Urnietako Zubitxo Plaza 3an (behea 2), herriaren erdigunean, kalean aparkatzeko erraztasunarekin eta Donostia–Andoain autobus-geltokitik oinez minutu gutxira. Hernanitik eta Andoaindik bost minutura dago, eta Donostiatik hamabostera. Astelehenetik ostiralera artatzen dut, aldez aurreko hitzorduarekin.'
 			},
 			{
 				question: 'Medikuaren bolantea behar dut?',
@@ -356,9 +366,19 @@ export const home = {
 					'Por supuesto. Podemos hablar en euskera o en castellano, como te sientas más a gusto.'
 			},
 			{
+				question: '¿Cuánto dura cada sesión?',
+				answer:
+					'La primera sesión dura unos 60 minutos, porque la valoración necesita tiempo. Las siguientes duran entre 45 y 50 minutos, según lo que toque ese día.'
+			},
+			{
+				question: '¿Trabajáis con mutuas?',
+				answer:
+					'Atiendo de forma privada, con factura. Muchas pólizas de reembolso cubren parte del importe si presentas la factura, así que merece la pena preguntar en tu seguro antes de empezar.'
+			},
+			{
 				question: '¿Dónde está la consulta?',
 				answer:
-					'En Zubitxo Plaza 3 (bajo 2), en el centro de Urnieta. Está a pocos minutos de Hernani y Andoain, y cerca de Lasarte-Oria y Donostia. Atiendo de lunes a viernes, con cita previa.'
+					'En Zubitxo Plaza 3 (bajo 2), en el centro de Urnieta, con aparcamiento sencillo en la calle y a pocos minutos andando de la parada del autobús que une Donostia con Andoain. Está a cinco minutos de Hernani y Andoain, y a unos quince de Donostia. Atiendo de lunes a viernes, con cita previa.'
 			},
 			{
 				question: '¿Necesito un volante médico?',
