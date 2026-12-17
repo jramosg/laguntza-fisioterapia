@@ -33,18 +33,25 @@ const eu = lang === 'eu';
 		</div>
 		<div class="form-row">
 			<div class="field">
-				<label for="name"> {eu ? 'Izena' : 'Nombre'} <span>*</span> </label>
+				<label for="name">
+					{eu ? 'Izena' : 'Nombre'}
+					<span class="required-mark" aria-hidden="true">*</span>
+				</label>
 				<input
 					id="name"
 					name="name"
 					autocomplete="name"
 					required
 					maxlength="120"
+					aria-describedby="name-error"
 					placeholder={eu ? 'Zure izena' : 'Tu nombre'}
 				/>
+				<p id="name-error" class="field-error"></p>
 			</div>
 			<div class="field">
-				<label for="email"> Email <span>*</span> </label>
+				<label for="email">
+					Email <span class="required-mark" aria-hidden="true">*</span>
+				</label>
 				<input
 					id="email"
 					name="email"
@@ -53,8 +60,10 @@ const eu = lang === 'eu';
 					inputmode="email"
 					required
 					maxlength="254"
+					aria-describedby="email-error"
 					placeholder={eu ? 'Zure emaila' : 'Tu email'}
 				/>
+				<p id="email-error" class="field-error"></p>
 			</div>
 		</div>
 		<div class="field">
@@ -75,7 +84,7 @@ const eu = lang === 'eu';
 		<div class="field">
 			<label for="message">
 				{eu ? 'Nola lagun zaitzaket?' : '¿En qué puedo ayudarte?'}
-				<span>*</span>
+				<span class="required-mark" aria-hidden="true">*</span>
 			</label>
 			<textarea
 				id="message"
@@ -83,12 +92,14 @@ const eu = lang === 'eu';
 				required
 				maxlength="6000"
 				rows="4"
+				aria-describedby="message-error"
 				placeholder={
 					eu
 						? 'Lehen hitzordua hartu nahiko nuke…'
 						: 'Me gustaría pedir una primera cita…'
 				}
 			></textarea>
+			<p id="message-error" class="field-error"></p>
 		</div>
 		<div class="attachment-options">
 			<div class="attachment-heading">
@@ -136,7 +147,7 @@ const eu = lang === 'eu';
 				hidden
 			></ul>
 			<p class="attachment-count" data-attachment-count role="status"></p>
-			<p id="attachment-error" class="attachment-error" role="alert" hidden></p>
+			<p id="attachment-error" class="attachment-error" role="alert"></p>
 			<template data-attachment-template>
 				<li class="attachment-file">
 					<span class="attachment-file-icon">
@@ -164,7 +175,7 @@ const eu = lang === 'eu';
 					id="privacy-acknowledged"
 					name="privacyAcknowledged"
 					value="informed"
-					aria-describedby="privacy-summary"
+					aria-describedby="privacy-summary privacy-acknowledged-error"
 					required
 				/>
 				<span>
@@ -184,8 +195,10 @@ const eu = lang === 'eu';
 							: 'información de privacidad'}
 					</a>
 					{eu && ' jaso dudala berresten dut'}
+					<span class="required-mark" aria-hidden="true">*</span>
 				</span>
 			</label>
+			<p id="privacy-acknowledged-error" class="field-error"></p>
 		</div>
 		<div class="form-bottom">
 			<small>{eu ? '* Derrigorrezko eremuak' : '* Campos obligatorios'}</small>
@@ -195,13 +208,7 @@ const eu = lang === 'eu';
 			</button>
 		</div>
 	</form>
-	<div
-		class="form-status"
-		role="status"
-		aria-live="polite"
-		tabindex="-1"
-		hidden
-	></div>
+	<div class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
 	<noscript>
 		<p>
 			{eu
@@ -239,6 +246,11 @@ const eu = lang === 'eu';
 	.privacy-acknowledgement span {
 		color: var(--lf-ink);
 	}
+	.privacy-acknowledgement .required-mark,
+	.required-mark {
+		color: var(--lf-warm-text, #85501f);
+		margin-left: 2px;
+	}
 	input[type='checkbox'] {
 		flex: 0 0 20px;
 		width: 20px;
@@ -246,6 +258,11 @@ const eu = lang === 'eu';
 		margin: 1px 0 0;
 		accent-color: var(--lf-text-accent, #37697a);
 		cursor: pointer;
+	}
+	input[type='checkbox'][aria-invalid='true'] {
+		outline: 2px solid var(--lf-error-text, #733a24);
+		outline-offset: 2px;
+		border-radius: 2px;
 	}
 	laguntza-contact {
 		display: block;
@@ -325,6 +342,26 @@ const eu = lang === 'eu';
 		outline: 2px solid var(--lf-text-accent, #37697a);
 		outline-offset: 2px;
 	}
+	input:not([type='file']):not([type='checkbox'])[aria-invalid='true'],
+	textarea[aria-invalid='true'] {
+		border-bottom-color: var(--lf-error-text, #733a24);
+		background: var(--lf-error-surface, #f8e9df);
+	}
+	input[aria-invalid='true']:focus,
+	textarea[aria-invalid='true']:focus {
+		border-color: var(--lf-error-text, #733a24);
+		outline: 2px solid var(--lf-error-text, #733a24);
+		outline-offset: 2px;
+	}
+	.field-error {
+		margin: 8px 0 0;
+		font-size: 12px;
+		line-height: 1.5;
+		color: var(--lf-error-text, #733a24);
+	}
+	.field-error:empty {
+		margin: 0;
+	}
 	.attachment-options {
 		margin-block: 4px 30px;
 	}
@@ -366,6 +403,11 @@ const eu = lang === 'eu';
 	.attachment-options[data-dragging] .attachment-picker {
 		border-color: var(--lf-teal);
 		background: var(--lf-surface-accent, #dce7e6);
+	}
+	.attachment-picker[aria-invalid='true'],
+	.attachment-picker[data-error] {
+		border-color: var(--lf-error-text, #733a24);
+		background: var(--lf-error-surface, #f8e9df);
 	}
 	.attachment-picker:focus-visible,
 	.attachment-remove:focus-visible {
@@ -423,8 +465,7 @@ const eu = lang === 'eu';
 		display: grid;
 		gap: 8px;
 	}
-	.attachment-list[hidden],
-	.attachment-error[hidden] {
+	.attachment-list[hidden] {
 		display: none;
 	}
 	.attachment-file {
@@ -493,6 +534,11 @@ const eu = lang === 'eu';
 		border-radius: 10px;
 		padding: 12px 14px;
 	}
+	.attachment-options .attachment-error:empty {
+		margin: 0;
+		padding: 0;
+		background: transparent;
+	}
 	@media (pointer: coarse) {
 		.attachment-drop-hint {
 			display: none;
@@ -522,8 +568,10 @@ const eu = lang === 'eu';
 		background: var(--lf-error-surface, #f8e9df);
 		color: var(--lf-error-text, #733a24);
 	}
-	.form-status[hidden] {
-		display: none;
+	.form-status:empty {
+		margin: 0;
+		padding: 0;
+		background: transparent;
 	}
 	button[aria-busy='true'] svg {
 		animation: busy 1.2s linear infinite;

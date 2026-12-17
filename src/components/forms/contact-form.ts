@@ -6,19 +6,111 @@ import {
 	maxTotalAttachmentSize
 } from '@lib/contact';
 
+export type ContactFieldName =
+	'name' | 'email' | 'message' | 'privacyAcknowledged';
+
+export interface FieldValidationInput {
+	name: ContactFieldName;
+	value: string;
+	checked?: boolean;
+	validity?: Partial<Pick<ValidityState, 'valueMissing' | 'typeMismatch'>>;
+}
+
+const validationMessages = {
+	es: {
+		nameRequired: 'Escribe tu nombre.',
+		emailRequired: 'Escribe tu dirección de correo electrónico.',
+		emailInvalid: 'Escribe una dirección de correo electrónico válida.',
+		messageRequired: 'Cuéntame brevemente en qué puedo ayudarte.',
+		privacyRequired: 'Confirma que has recibido la información de privacidad.'
+	},
+	eu: {
+		nameRequired: 'Idatzi zure izena.',
+		emailRequired: 'Idatzi zure helbide elektronikoa.',
+		emailInvalid: 'Idatzi baliozko helbide elektroniko bat.',
+		messageRequired: 'Azaldu laburki nola lagun zaitzakedan.',
+		privacyRequired: 'Berretsi pribatutasunari buruzko informazioa jaso duzula.'
+	}
+} as const;
+
+export function getFieldValidationMessage(
+	field: FieldValidationInput,
+	lang: 'es' | 'eu'
+): string {
+	const copy = validationMessages[lang];
+	switch (field.name) {
+		case 'name':
+			return field.validity?.valueMissing || !field.value.trim()
+				? copy.nameRequired
+				: '';
+		case 'email': {
+			const trimmed = field.value.trim();
+			if (field.validity?.valueMissing || !trimmed) return copy.emailRequired;
+			if (
+				field.validity?.typeMismatch ||
+				!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)
+			)
+				return copy.emailInvalid;
+			return '';
+		}
+		case 'message':
+			return field.validity?.valueMissing || !field.value.trim()
+				? copy.messageRequired
+				: '';
+		case 'privacyAcknowledged':
+			return field.validity?.valueMissing || !field.checked
+				? copy.privacyRequired
+				: '';
+	}
+}
+
 class LaguntzaContact extends HTMLElement {
 	private lifecycle?: AbortController;
 	private submission?: { fingerprint: string; id: string };
 	private selectedFiles: File[] = [];
+	private announcementFrames = new Map<HTMLElement, number>();
+	private cancelAnnouncement(element: HTMLElement) {
+		const frame = this.announcementFrames.get(element);
+		if (frame !== undefined) {
+			cancelAnimationFrame(frame);
+			this.announcementFrames.delete(element);
+		}
+	}
+	private cancelAllAnnouncements() {
+		for (const frame of this.announcementFrames.values()) {
+			cancelAnimationFrame(frame);
+		}
+		this.announcementFrames.clear();
+	}
+	private setLiveMessage(element: HTMLElement, message: string) {
+		this.cancelAnnouncement(element);
+		if (!message) {
+			element.textContent = '';
+			return;
+		}
+		if (element.textContent === message) {
+			element.textContent = '';
+			const frame = requestAnimationFrame(() => {
+				this.announcementFrames.delete(element);
+				if (this.isConnected) element.textContent = message;
+			});
+			this.announcementFrames.set(element, frame);
+			return;
+		}
+		element.textContent = message;
+	}
 	connectedCallback() {
 		this.lifecycle?.abort();
+		this.cancelAllAnnouncements();
 		this.lifecycle = new AbortController();
 		const form = this.querySelector('form');
 		const button = this.querySelector<HTMLButtonElement>('button[type=submit]');
 		const label = this.querySelector<HTMLElement>('[data-submit-label]');
 		const status = this.querySelector<HTMLElement>('.form-status');
 		if (!form || !button || !label || !status) return;
-		const eu = this.dataset.lang === 'eu';
+		form.noValidate = true;
+		const lang = this.dataset.lang === 'eu' ? 'eu' : 'es';
+		const eu = lang === 'eu';
 		const originalLabel = label.textContent;
 		const signal = this.lifecycle.signal;
 		const attachments = this.querySelector<HTMLElement>('.attachment-options');
@@ -32,6 +124,88 @@ class LaguntzaContact extends HTMLElement {
 		);
 		const count = this.querySelector<HTMLElement>('[data-attachment-count]');
 		const fileError = this.querySelector<HTMLElement>('.attachment-error');
+		const validatedFields = (
+			[
+				['name', '#name', '#name-error'],
+				['email', '#email', '#email-error'],
+				['message', '#message', '#message-error'],
+				[
+					'privacyAcknowledged',
+					'#privacy-acknowledged',
+					'#privacy-acknowledged-error'
+				]
+			] as const
+		)
+			.map(([name, controlSelector, errorSelector]) => ({
+				name,
+				control: this.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+					controlSelector
+				),
+				error: this.querySelector<HTMLElement>(errorSelector)
+			}))
+			.filter(
+				(
+					item
+				): item is {
+					name: ContactFieldName;
+					control: HTMLInputElement | HTMLTextAreaElement;
+					error: HTMLElement;
+				} => Boolean(item.control && item.error)
+			);
+		const setFieldError = (
+			control: HTMLInputElement | HTMLTextAreaElement,
+			errorEl: HTMLElement,
+			message = ''
+		) => {
+			if (message) {
+				control.setAttribute('aria-invalid', 'true');
+			} else {
+				control.removeAttribute('aria-invalid');
+			}
+			this.setLiveMessage(errorEl, message);
+		};
+		const clearFieldErrors = () => {
+			for (const { control, error } of validatedFields) {
+				setFieldError(control, error);
+			}
+		};
+		const validateForm = () => {
+			let firstInvalid: HTMLInputElement | HTMLTextAreaElement | undefined;
+			for (const { name, control, error } of validatedFields) {
+				const message = getFieldValidationMessage(
+					{
+						name,
+						value: control.value,
+						checked:
+							control instanceof HTMLInputElement && control.type === 'checkbox'
+								? control.checked
+								: undefined,
+						validity: control.validity
+					},
+					lang
+				);
+				setFieldError(control, error, message);
+				if (message && !firstInvalid) firstInvalid = control;
+			}
+			firstInvalid?.focus();
+			return !firstInvalid;
+		};
+		for (const { control, error } of validatedFields) {
+			const clearOnInteraction = () => {
+				if (
+					control.getAttribute('aria-invalid') === 'true' ||
+					error.textContent
+				) {
+					setFieldError(control, error);
+				}
+			};
+			if (control instanceof HTMLInputElement && control.type === 'checkbox') {
+				control.addEventListener('change', clearOnInteraction, { signal });
+			} else {
+				control.addEventListener('input', clearOnInteraction, { signal });
+				control.addEventListener('change', clearOnInteraction, { signal });
+			}
+		}
 		const formatSize = (size: number) => {
 			const mib = size >= 1024 ** 2;
 			const value = mib ? size / 1024 ** 2 : Math.max(1, size / 1024);
@@ -41,9 +215,13 @@ class LaguntzaContact extends HTMLElement {
 		};
 		const showFileError = (message = '') => {
 			if (!fileError || !picker) return;
-			fileError.textContent = message;
-			fileError.hidden = !message;
+			this.setLiveMessage(fileError, message);
 			picker.toggleAttribute('data-error', Boolean(message));
+			if (message) {
+				picker.setAttribute('aria-invalid', 'true');
+			} else {
+				picker.removeAttribute('aria-invalid');
+			}
 		};
 		const renderFiles = () => {
 			if (!list || !template || !count) return;
@@ -187,23 +365,22 @@ class LaguntzaContact extends HTMLElement {
 			'reset',
 			() => {
 				this.selectedFiles = [];
+				clearFieldErrors();
 				showFileError();
 				renderFiles();
 			},
 			{ signal }
 		);
 		renderFiles();
-		const showStatus = (message: string, error = false) => {
-			status.textContent = message;
-			status.hidden = false;
-			status.toggleAttribute('data-error', error);
-			status.focus();
+		const showStatus = (message = '', error = false) => {
+			this.setLiveMessage(status, message);
+			status.toggleAttribute('data-error', Boolean(message) && error);
 		};
 		form.addEventListener(
 			'submit',
 			async event => {
 				event.preventDefault();
-				if (button.disabled || !form.reportValidity()) return;
+				if (button.disabled || !validateForm()) return;
 				const data = new FormData(form);
 				const files = [...this.selectedFiles];
 				if (
@@ -234,7 +411,7 @@ class LaguntzaContact extends HTMLElement {
 					this.submission = { fingerprint, id: crypto.randomUUID() };
 				}
 				data.set('requestId', this.submission.id);
-				status.hidden = true;
+				showStatus();
 				button.disabled = true;
 				button.setAttribute('aria-busy', 'true');
 				label.textContent = eu ? 'Bidaltzen…' : 'Enviando…';
@@ -292,6 +469,7 @@ class LaguntzaContact extends HTMLElement {
 	}
 	disconnectedCallback() {
 		this.lifecycle?.abort();
+		this.cancelAllAnnouncements();
 	}
 }
 if (!customElements.get('laguntza-contact'))
