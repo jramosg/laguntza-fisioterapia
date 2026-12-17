@@ -75,7 +75,7 @@ pre .language-id {
 
 /* Enhanced Focus States for Accessibility */
 *:focus-visible {
-	outline: 2px solid var(--theme-primary);
+	outline: 2px solid var(--lf-focus-ring);
 	outline-offset: 2px;
 	border-radius: 4px;
 }
@@ -83,14 +83,14 @@ pre .language-id {
 /* Button Focus States */
 button:focus-visible,
 .button:focus-visible {
-	outline: 2px solid var(--theme-primary);
+	outline: 2px solid var(--lf-focus-ring);
 	outline-offset: 2px;
 	box-shadow: 0 0 0 4px rgba(69, 130, 149, 0.2);
 }
 
 /* Link Focus States */
 a:focus-visible {
-	outline: 2px solid var(--theme-primary);
+	outline: 2px solid var(--lf-focus-ring);
 	outline-offset: 2px;
 	text-decoration: underline;
 }

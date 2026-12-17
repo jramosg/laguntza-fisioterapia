@@ -1,6 +1,4 @@
 ---
-import 'leaflet/dist/leaflet.css';
-
 export interface Props {
 	latitude: number;
 	longitude: number;
@@ -33,52 +31,151 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 
 <script>
 	import { Address } from '@config/company';
-	import L, { type LatLngTuple } from 'leaflet';
+	import type { LatLngTuple, Map as LeafletMapInstance } from 'leaflet';
+	import leafletCssUrl from 'leaflet/dist/leaflet.css?url';
+	import leafletOverridesCssUrl from '@styles/leaflet-overrides.css?url';
+
+	function loadStylesheet(href: string): Promise<void> {
+		const existing = document.head.querySelector<HTMLLinkElement>(
+			`link[rel="stylesheet"][href="${href}"]`
+		);
+		if (existing) {
+			if (existing.sheet) return Promise.resolve();
+			return new Promise((resolve, reject) => {
+				existing.addEventListener('load', () => resolve(), { once: true });
+				existing.addEventListener(
+					'error',
+					() => reject(new Error(`Failed to load ${href}`)),
+					{ once: true }
+				);
+			});
+		}
+
+		return new Promise((resolve, reject) => {
+			const link = document.createElement('link');
+			link.rel = 'stylesheet';
+			link.href = href;
+			link.addEventListener('load', () => resolve(), { once: true });
+			link.addEventListener(
+				'error',
+				() => {
+					link.remove();
+					reject(new Error(`Failed to load ${href}`));
+				},
+				{ once: true }
+			);
+			document.head.append(link);
+		});
+	}
 
 	class LeafletMap extends HTMLElement {
-		private map?: L.Map;
+		private map?: LeafletMapInstance;
+		private observer?: IntersectionObserver;
+		private lifecycle?: AbortController;
+		private loading = false;
+
 		connectedCallback() {
 			if (this.map) return;
-			const { latitude, longitude, zoom } = this.dataset;
-			const latlng: LatLngTuple = [Number(latitude), Number(longitude)];
 
-			const map = L.map(this, {
-				scrollWheelZoom: false,
-				dragging: false,
-				attributionControl: false
-			}).setView(latlng, Number(zoom));
+			this.lifecycle?.abort();
+			this.lifecycle = new AbortController();
+			const { signal } = this.lifecycle;
 
-			this.map = map;
-			// Habilitar interactividad al hacer clic
-			map.once('click', () => {
-				map.scrollWheelZoom.enable();
-				map.dragging.enable();
-			});
+			const triggerInit = () => {
+				void this.initMap();
+			};
 
-			L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-				maxZoom: 19,
-				attribution:
-					'&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-			}).addTo(map);
+			this.addEventListener('click', triggerInit, { signal });
+			this.addEventListener('focusin', triggerInit, { signal });
 
-			// Definir icono personalizado
-			const myIcon = L.icon({
-				iconUrl: '/assets/icons/marker.svg',
-				iconSize: [52, 52],
-				iconAnchor: [26, 52],
-				popupAnchor: [1, -34],
-				shadowSize: [41, 41]
-			});
-
-			L.marker(latlng, { icon: myIcon })
-				.addTo(map)
-				.bindPopup(
-					`<a href=${Address.url} target="_blank" rel="noopener noreferrer">Laguntza Fisioterapia</a>`
+			if ('IntersectionObserver' in window) {
+				const observer = new IntersectionObserver(
+					entries => {
+						if (entries.some(entry => entry.isIntersecting)) {
+							observer.disconnect();
+							this.observer = undefined;
+							void this.initMap();
+						}
+					},
+					{ rootMargin: '300px 0px' }
 				);
+				this.observer = observer;
+				observer.observe(this);
+			} else {
+				void this.initMap();
+			}
 		}
+
+		private async initMap() {
+			if (this.map || this.loading || !this.isConnected) return;
+			this.loading = true;
+			this.observer?.disconnect();
+			this.observer = undefined;
+
+			try {
+				const [leafletModule] = await Promise.all([
+					import('leaflet'),
+					loadStylesheet(leafletCssUrl),
+					loadStylesheet(leafletOverridesCssUrl)
+				]);
+
+				if (!this.isConnected || this.map) return;
+
+				const L = leafletModule.default ?? leafletModule;
+				const { latitude, longitude, zoom } = this.dataset;
+				const latlng: LatLngTuple = [Number(latitude), Number(longitude)];
+
+				const map = L.map(this, {
+					scrollWheelZoom: false,
+					dragging: false,
+					attributionControl: false
+				}).setView(latlng, Number(zoom));
+
+				this.map = map;
+				this.lifecycle?.abort();
+				this.lifecycle = undefined;
+
+				// Habilitar interactividad al hacer clic
+				map.once('click', () => {
+					map.scrollWheelZoom.enable();
+					map.dragging.enable();
+				});
+
+				L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+					maxZoom: 19,
+					attribution:
+						'&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+				}).addTo(map);
+
+				// Definir icono personalizado
+				const myIcon = L.icon({
+					iconUrl: '/assets/icons/marker.svg',
+					iconSize: [52, 52],
+					iconAnchor: [26, 52],
+					popupAnchor: [1, -34],
+					shadowSize: [41, 41]
+				});
+
+				L.marker(latlng, { icon: myIcon })
+					.addTo(map)
+					.bindPopup(
+						`<a href=${Address.url} target="_blank" rel="noopener noreferrer">Laguntza Fisioterapia</a>`
+					);
+			} catch {
+				// Leave loading cleared in finally so a later click or focus can retry.
+			} finally {
+				this.loading = false;
+			}
+		}
+
 		disconnectedCallback() {
+			this.observer?.disconnect();
+			this.observer = undefined;
+			this.lifecycle?.abort();
+			this.lifecycle = undefined;
 			this.map?.remove();
 			this.map = undefined;
+			this.loading = false;
 		}
 	}
 
@@ -106,36 +203,5 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 		padding: 0 var(--s);
 		z-index: 1;
 		border-radius: var(--theme-shape-radius);
-	}
-</style>
-<style is:global>
-	.leaflet-pane {
-		z-index: 0;
-	}
-
-	.leaflet-top {
-		z-index: 1;
-	}
-
-	.leaflet-control-zoom.leaflet-bar.leaflet-control {
-		border-radius: 24px;
-		overflow: hidden;
-		margin: 14px;
-		border-color: var(--theme-primary-200);
-		background-color: var(--theme-primary-200);
-	}
-
-	a.leaflet-control-zoom-in,
-	a.leaflet-control-zoom-out {
-		background-color: var(--theme-primary-100);
-		color: var(--theme-primary-800, #234652);
-		border-color: var(--theme-primary-800, #234652);
-	}
-
-	a.leaflet-control-zoom-in:hover,
-	a.leaflet-control-zoom-out:hover {
-		background-color: var(--theme-primary-800, #234652);
-		color: #fff;
-		border-color: var(--theme-primary-100);
 	}
 </style>

@@ -3,9 +3,10 @@ import NextStep from '@components/editorial/NextStep.astro';
 interface Props {
 	title?: string;
 	text?: string;
+	service?: string;
 	lang?: 'eu' | 'es';
 }
-const { title, text } = Astro.props;
+const { title, text, service } = Astro.props;
 ---
 
-<NextStep contained {title} {text} />
+<NextStep contained {title} {text} {service} />
