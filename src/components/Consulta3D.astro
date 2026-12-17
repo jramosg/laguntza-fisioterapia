@@ -25,9 +25,21 @@ const { lang = 'es' }: Props = Astro.props;
 			? 'Arrastatu birarazteko · scroll zoom'
 			: 'Arrastra para girar · scroll para zoom'}
 	</p>
-	<div class="consulta3d__loading">
+	<div class="consulta3d__loading" role="status">
 		{lang === 'eu' ? 'Kargatzen…' : 'Cargando…'}
 	</div>
+	<noscript>
+		<div class="consulta3d__noscript">
+			<p>
+				{lang === 'eu'
+					? '3D bisita interaktiboa ikusteko JavaScript behar da. Kontsultako argazkiak ikus ditzakezu galerian.'
+					: 'Se necesita JavaScript para ver la visita interactiva en 3D. Puedes ver las fotografías de la consulta en la galería.'}
+			</p>
+			<a class="consulta3d__gallery-link" href="#consulta-galeria">
+				{lang === 'eu' ? 'Ikusi argazkiak' : 'Ver fotografías'}
+			</a>
+		</div>
+	</noscript>
 </consulta-3d>
 
 <style>
@@ -110,6 +122,93 @@ const { lang = 'es' }: Props = Astro.props;
 		background: #0a0e10;
 		transition: opacity 0.5s ease;
 	}
+	.consulta3d__loading.is-error {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		padding: 1.5rem;
+		text-align: center;
+		letter-spacing: normal;
+		text-transform: none;
+		color: rgba(255, 255, 255, 0.88);
+	}
+	.consulta3d__loading :global(.consulta3d__error-msg) {
+		margin: 0;
+		max-width: 42ch;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+	.consulta3d__loading :global(.consulta3d__actions) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+	}
+	.consulta3d__loading :global(.consulta3d__retry),
+	.consulta3d__loading :global(.consulta3d__gallery-link),
+	.consulta3d__noscript .consulta3d__gallery-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 40px;
+		padding: 0.55rem 1.15rem;
+		border-radius: 100px;
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 500;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background-color 0.2s ease,
+			border-color 0.2s ease,
+			color 0.2s ease;
+	}
+	.consulta3d__loading :global(.consulta3d__retry) {
+		color: #fff;
+		background: var(--theme-primary-600, #458295);
+		border: 1px solid var(--theme-primary-600, #458295);
+	}
+	.consulta3d__loading :global(.consulta3d__retry:hover),
+	.consulta3d__loading :global(.consulta3d__retry:focus-visible) {
+		background: var(--theme-primary-400, #56a4bd);
+		border-color: var(--theme-primary-400, #56a4bd);
+	}
+	.consulta3d__loading :global(.consulta3d__gallery-link),
+	.consulta3d__noscript .consulta3d__gallery-link {
+		color: #fff;
+		background: rgba(255, 255, 255, 0.08);
+		border: 1px solid rgba(255, 255, 255, 0.24);
+	}
+	.consulta3d__loading :global(.consulta3d__gallery-link:hover),
+	.consulta3d__loading :global(.consulta3d__gallery-link:focus-visible),
+	.consulta3d__noscript .consulta3d__gallery-link:hover,
+	.consulta3d__noscript .consulta3d__gallery-link:focus-visible {
+		background: rgba(255, 255, 255, 0.16);
+		border-color: rgba(255, 255, 255, 0.45);
+	}
+	.consulta3d__noscript {
+		position: absolute;
+		inset: 0;
+		z-index: 6;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		padding: 1.5rem;
+		text-align: center;
+		color: rgba(255, 255, 255, 0.88);
+		background: #0a0e10;
+	}
+	.consulta3d__noscript p {
+		margin: 0;
+		max-width: 42ch;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
 	.consulta3d.is-ready .consulta3d__loading {
 		opacity: 0;
 		pointer-events: none;
@@ -173,6 +272,13 @@ const { lang = 'es' }: Props = Astro.props;
 
 	const COPY = {
 		es: {
+			loading: 'Cargando…',
+			unavailable:
+				'La vista 3D no está disponible en este dispositivo. Puedes ver las fotografías de la consulta.',
+			contextLost:
+				'Se ha interrumpido el contexto gráfico 3D. Intentando recuperar la vista…',
+			retry: 'Reintentar',
+			gallery: 'Ver fotografías',
 			rooms: [
 				{ a: 'Sala 1', b: '' },
 				{ a: 'Sala 2' },
@@ -187,6 +293,13 @@ const { lang = 'es' }: Props = Astro.props;
 			]
 		},
 		eu: {
+			loading: 'Kargatzen…',
+			unavailable:
+				'3D ikuspegia ez dago erabilgarri gailu honetan. Kontsultako argazkiak ikus ditzakezu.',
+			contextLost:
+				'3D grafikoen testuingurua eten egin da. Ikuspegia berreskuratzen saiatzen…',
+			retry: 'Saiatu berriro',
+			gallery: 'Ikusi argazkiak',
 			rooms: [
 				{ a: '1. gela', b: '' },
 				{ a: '2. gela', b: '' },
@@ -216,10 +329,51 @@ const { lang = 'es' }: Props = Astro.props;
 			const lang: Lang = this.dataset.lang === 'eu' ? 'eu' : 'es';
 			const host = this;
 			const copy = COPY[lang];
+			const loadingEl = host.querySelector<HTMLElement>('.consulta3d__loading');
+
+			const resetLoading = () => {
+				if (!loadingEl) return;
+				loadingEl.classList.remove('is-error');
+				loadingEl.setAttribute('role', 'status');
+				loadingEl.textContent = copy.loading;
+			};
+
+			const showFallback = (message: string, onRetry: () => void) => {
+				if (!loadingEl) return;
+				host.classList.remove('is-ready');
+				loadingEl.classList.add('is-error');
+				loadingEl.setAttribute('role', 'alert');
+				loadingEl.replaceChildren();
+
+				const msg = document.createElement('p');
+				msg.className = 'consulta3d__error-msg';
+				msg.textContent = message;
+
+				const actions = document.createElement('div');
+				actions.className = 'consulta3d__actions';
+
+				const retryBtn = document.createElement('button');
+				retryBtn.type = 'button';
+				retryBtn.className = 'consulta3d__retry';
+				retryBtn.textContent = copy.retry;
+				retryBtn.addEventListener('click', onRetry, {
+					once: true,
+					signal: this.lifecycle?.signal
+				});
+
+				const galleryLink = document.createElement('a');
+				galleryLink.className = 'consulta3d__gallery-link';
+				galleryLink.href = '#consulta-galeria';
+				galleryLink.textContent = copy.gallery;
+
+				actions.append(retryBtn, galleryLink);
+				loadingEl.append(msg, actions);
+			};
 
 			// Carga diferida: no descargamos ni montamos Three.js hasta que el
 			// modelo se acerca al viewport (mejor LCP en móvil).
 			const start = async () => {
+				const runController = new AbortController();
 				const THREE = await import('three');
 				if (!host.isConnected) return;
 				const { OrbitControls } =
@@ -309,6 +463,7 @@ const { lang = 'es' }: Props = Astro.props;
 					metal: mat(C.metal, { roughness: 0.35, metalness: 0.7 }),
 					plant: mat(C.plant, { roughness: 0.85 }),
 					white: mat(C.white, { roughness: 0.5 }),
+					ink: mat(C.ink, { roughness: 0.45 }),
 					glass: new THREE.MeshStandardMaterial({
 						color: C.glass,
 						roughness: 0.08,
@@ -769,16 +924,20 @@ const { lang = 'es' }: Props = Astro.props;
 				host
 					.querySelectorAll<HTMLButtonElement>('.consulta3d__views button')
 					.forEach(b => {
-						b.addEventListener('click', () => {
-							host
-								.querySelectorAll('.consulta3d__views button')
-								.forEach(x => x.classList.remove('is-active'));
-							b.classList.add('is-active');
-							targetView = VIEWS[b.dataset.view!];
-							viewT = 0;
-							fromPos.copy(camera.position);
-							fromTgt.copy(controls.target);
-						});
+						b.addEventListener(
+							'click',
+							() => {
+								host
+									.querySelectorAll('.consulta3d__views button')
+									.forEach(x => x.classList.remove('is-active'));
+								b.classList.add('is-active');
+								targetView = VIEWS[b.dataset.view!];
+								viewT = 0;
+								fromPos.copy(camera.position);
+								fromTgt.copy(controls.target);
+							},
+							{ signal: runController.signal }
+						);
 					});
 
 				// ---- sizing ----
@@ -813,15 +972,44 @@ const { lang = 'es' }: Props = Astro.props;
 				const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 				let frame = 0;
 				let visible = true;
+				let contextLost = false;
 				const visibility = new IntersectionObserver(entries => {
 					visible = entries[0].isIntersecting;
 				});
 				visibility.observe(host);
+
+				const onContextLost = (event: Event) => {
+					event.preventDefault();
+					contextLost = true;
+					cancelAnimationFrame(frame);
+					showFallback(copy.contextLost, retryStart);
+				};
+				const onContextRestored = () => {
+					contextLost = false;
+					resetLoading();
+					host.classList.add('is-ready');
+					resize();
+					animate();
+				};
+				renderer.domElement.addEventListener(
+					'webglcontextlost',
+					onContextLost,
+					{ signal: runController.signal }
+				);
+				renderer.domElement.addEventListener(
+					'webglcontextrestored',
+					onContextRestored,
+					{ signal: runController.signal }
+				);
+
 				this.cleanup = () => {
+					runController.abort();
 					cancelAnimationFrame(frame);
 					visibility.disconnect();
 					ro.disconnect();
 					controls.dispose();
+					labelEls.forEach(l => l.el.remove());
+					markEls.forEach(el => el.remove());
 					scene.traverse(object => {
 						if (object instanceof THREE.Mesh) {
 							object.geometry.dispose();
@@ -837,9 +1025,10 @@ const { lang = 'es' }: Props = Astro.props;
 						}
 					});
 					renderer.dispose();
+					renderer.domElement.remove();
 				};
 				const animate = () => {
-					if (!host.isConnected) return;
+					if (!host.isConnected || contextLost) return;
 					frame = requestAnimationFrame(animate);
 					if (!visible || document.hidden || host.clientWidth === 0) return;
 					if (targetView) {
@@ -857,6 +1046,20 @@ const { lang = 'es' }: Props = Astro.props;
 				animate();
 			};
 
+			const runStart = () => {
+				if (!host.isConnected) return;
+				void start().catch(() => {
+					showFallback(copy.unavailable, retryStart);
+				});
+			};
+
+			const retryStart = () => {
+				this.cleanup?.();
+				this.cleanup = undefined;
+				resetLoading();
+				runStart();
+			};
+
 			// Three.js (~176 KB + ~1.3 s of execution) must never compete with the
 			// hero LCP. Hold the whole pipeline until the page has loaded, then
 			// load it only when the model is actually near the viewport, and even
@@ -871,19 +1074,7 @@ const { lang = 'es' }: Props = Astro.props;
 						(entries, obs) => {
 							if (entries.some(e => e.isIntersecting)) {
 								obs.disconnect();
-								idle(() => {
-									if (host.isConnected)
-										void start().catch(() => {
-											const loading = host.querySelector(
-												'.consulta3d__loading'
-											);
-											if (loading)
-												loading.textContent =
-													lang === 'eu'
-														? '3D ikuspegia ez dago erabilgarri gailu honetan. Argazkiak ikus ditzakezu.'
-														: 'La vista 3D no está disponible en este dispositivo. Puedes ver las fotografías.';
-										});
-								});
+								idle(runStart);
 							}
 						},
 						{ rootMargin: '150px 0px' }
@@ -891,17 +1082,7 @@ const { lang = 'es' }: Props = Astro.props;
 					this.observer = io;
 					io.observe(host);
 				} else {
-					idle(() => {
-						if (host.isConnected)
-							void start().catch(() => {
-								const loading = host.querySelector('.consulta3d__loading');
-								if (loading)
-									loading.textContent =
-										lang === 'eu'
-											? '3D ikuspegia ez dago erabilgarri gailu honetan. Argazkiak ikus ditzakezu.'
-											: 'La vista 3D no está disponible en este dispositivo. Puedes ver las fotografías.';
-							});
-					});
+					idle(runStart);
 				}
 			};
 
