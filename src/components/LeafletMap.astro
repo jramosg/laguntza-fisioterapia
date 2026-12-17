@@ -1,13 +1,18 @@
 ---
+import { Address } from '@config/company';
+import type { Langs } from '@i18n/ui';
+
 export interface Props {
 	latitude: number;
 	longitude: number;
 	zoom: number;
 	/** URL del tileLayer, ver: https://leafletjs.com/reference.html#tilelayer */
 	tileLayer?: string;
+	lang?: Langs;
 }
 
-const { latitude, longitude, zoom, tileLayer } = Astro.props;
+const { latitude, longitude, zoom, tileLayer, lang = 'es' } = Astro.props;
+const eu = lang === 'eu';
 ---
 
 <leaflet-map
@@ -16,7 +21,51 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 	data-longitude={longitude}
 	data-zoom={zoom}
 	data-tiles={tileLayer}
-></leaflet-map>
+	data-lang={lang}
+>
+	<div class="leaflet-map__canvas" data-map-canvas></div>
+	<div class="leaflet-map__loading" role="status" data-map-loading>
+		{eu ? 'Mapa kargatzen…' : 'Cargando mapa…'}
+	</div>
+	<button type="button" class="leaflet-map__hint" data-map-hint hidden>
+		{eu
+			? 'Sakatu maparekin elkarreragiteko'
+			: 'Haz clic para interactuar con el mapa'}
+	</button>
+	<div class="leaflet-map__fallback" role="alert" data-map-error hidden>
+		<p>
+			{eu
+				? 'Ezin izan da mapa interaktiboa kargatu.'
+				: 'No se ha podido cargar el mapa interactivo.'}
+		</p>
+		<a
+			class="leaflet-map__external"
+			href={Address.url}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			{eu ? 'Ireki Google Maps-en' : 'Abrir en Google Maps'}
+		</a>
+	</div>
+	<noscript>
+		<div class="leaflet-map__fallback leaflet-map__noscript">
+			<p>
+				{eu
+					? 'Mapa interaktiboa ikusteko JavaScript behar da.'
+					: 'Se necesita JavaScript para ver el mapa interactivo.'}
+			</p>
+			<p class="leaflet-map__address">{Address.name}</p>
+			<a
+				class="leaflet-map__external"
+				href={Address.url}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				{eu ? 'Ireki Google Maps-en' : 'Abrir en Google Maps'}
+			</a>
+		</div>
+	</noscript>
+</leaflet-map>
 <div class="leaflet-attribution">
 	&copy;{' '}
 	<a
@@ -31,7 +80,11 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 
 <script>
 	import { Address } from '@config/company';
-	import type { LatLngTuple, Map as LeafletMapInstance } from 'leaflet';
+	import type {
+		LatLngTuple,
+		Map as LeafletMapInstance,
+		TileLayer
+	} from 'leaflet';
 	import leafletCssUrl from 'leaflet/dist/leaflet.css?url';
 	import leafletOverridesCssUrl from '@styles/leaflet-overrides.css?url';
 
@@ -68,10 +121,14 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 		});
 	}
 
+	const DEFAULT_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
 	class LeafletMap extends HTMLElement {
 		private map?: LeafletMapInstance;
+		private tiles?: TileLayer;
 		private observer?: IntersectionObserver;
 		private lifecycle?: AbortController;
+		private cleanupListeners?: () => void;
 		private loading = false;
 
 		connectedCallback() {
@@ -112,6 +169,13 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 			this.observer?.disconnect();
 			this.observer = undefined;
 
+			const loadingEl = this.querySelector<HTMLElement>('[data-map-loading]');
+			const hintEl = this.querySelector<HTMLButtonElement>('[data-map-hint]');
+			const errorEl = this.querySelector<HTMLElement>('[data-map-error]');
+
+			if (errorEl) errorEl.hidden = true;
+			if (loadingEl) loadingEl.hidden = false;
+
 			try {
 				const [leafletModule] = await Promise.all([
 					import('leaflet'),
@@ -122,10 +186,12 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 				if (!this.isConnected || this.map) return;
 
 				const L = leafletModule.default ?? leafletModule;
-				const { latitude, longitude, zoom } = this.dataset;
+				const { latitude, longitude, zoom, tiles: tileUrl } = this.dataset;
 				const latlng: LatLngTuple = [Number(latitude), Number(longitude)];
+				const canvas =
+					this.querySelector<HTMLElement>('[data-map-canvas]') ?? this;
 
-				const map = L.map(this, {
+				const map = L.map(canvas, {
 					scrollWheelZoom: false,
 					dragging: false,
 					attributionControl: false
@@ -135,17 +201,53 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 				this.lifecycle?.abort();
 				this.lifecycle = undefined;
 
-				// Habilitar interactividad al hacer clic
-				map.once('click', () => {
+				let interacted = false;
+				let hasLoadedTile = false;
+
+				const enableInteraction = () => {
+					if (interacted) return;
+					interacted = true;
 					map.scrollWheelZoom.enable();
 					map.dragging.enable();
-				});
+					if (hintEl) hintEl.hidden = true;
+					map.off('click', enableInteraction);
+				};
 
-				L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+				// Habilitar interactividad al hacer clic o tocar el mapa
+				map.once('click', enableInteraction);
+				hintEl?.addEventListener('click', enableInteraction, { once: true });
+
+				const resolvedTiles = tileUrl?.trim() || DEFAULT_TILES;
+				const tileLayer = L.tileLayer(resolvedTiles, {
 					maxZoom: 19,
 					attribution:
-						'&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+						'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 				}).addTo(map);
+				this.tiles = tileLayer;
+
+				const onTileLoad = () => {
+					hasLoadedTile = true;
+					if (loadingEl) loadingEl.hidden = true;
+					if (errorEl) errorEl.hidden = true;
+					if (hintEl && !interacted) hintEl.hidden = false;
+				};
+
+				const onTileError = () => {
+					if (hasLoadedTile) return;
+					if (loadingEl) loadingEl.hidden = true;
+					if (hintEl) hintEl.hidden = true;
+					if (errorEl) errorEl.hidden = false;
+				};
+
+				tileLayer.on('tileload', onTileLoad);
+				tileLayer.on('tileerror', onTileError);
+
+				this.cleanupListeners = () => {
+					hintEl?.removeEventListener('click', enableInteraction);
+					map.off('click', enableInteraction);
+					tileLayer.off('tileload', onTileLoad);
+					tileLayer.off('tileerror', onTileError);
+				};
 
 				// Definir icono personalizado
 				const myIcon = L.icon({
@@ -162,6 +264,9 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 						`<a href=${Address.url} target="_blank" rel="noopener noreferrer">Laguntza Fisioterapia</a>`
 					);
 			} catch {
+				if (loadingEl) loadingEl.hidden = true;
+				if (hintEl) hintEl.hidden = true;
+				if (errorEl) errorEl.hidden = false;
 				// Leave loading cleared in finally so a later click or focus can retry.
 			} finally {
 				this.loading = false;
@@ -173,6 +278,9 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 			this.observer = undefined;
 			this.lifecycle?.abort();
 			this.lifecycle = undefined;
+			this.cleanupListeners?.();
+			this.cleanupListeners = undefined;
+			this.tiles = undefined;
 			this.map?.remove();
 			this.map = undefined;
 			this.loading = false;
@@ -185,23 +293,109 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 
 <style>
 	.trukun-leaflet-map {
+		position: relative;
 		display: block;
 		height: 100%;
 		width: 100%;
 		border-radius: var(--theme-shape-radius);
-		z-index: 1;
+	}
+	.leaflet-map__canvas {
+		width: 100%;
+		height: 100%;
+		border-radius: inherit;
+	}
+	.leaflet-map__loading,
+	.leaflet-map__fallback {
+		position: absolute;
+		inset: 0;
+		z-index: 4;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		padding: 1.25rem;
+		text-align: center;
+		color: var(--theme-on-surface-1, #1f2d32);
+		background: var(--theme-surface-1, #eef2f1);
+		border-radius: inherit;
+	}
+	.leaflet-map__loading {
+		font-size: var(--font-size-sm, 0.875rem);
+		color: var(--theme-text-secondary, #4a5b60);
+	}
+	.leaflet-map__noscript {
+		z-index: 6;
+	}
+	.leaflet-map__loading[hidden],
+	.leaflet-map__fallback[hidden],
+	.leaflet-map__hint[hidden] {
+		display: none;
+	}
+	.leaflet-map__fallback p {
+		margin: 0;
+		max-width: 34ch;
+		font-size: 0.92rem;
+		line-height: 1.45;
+	}
+	.leaflet-map__address {
+		font-size: var(--font-size-sm, 0.85rem);
+		color: var(--theme-text-secondary, #4a5b60);
+	}
+	.leaflet-map__external {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 40px;
+		padding: 0.5rem 1.1rem;
+		border-radius: 100px;
+		font-size: 0.85rem;
+		font-weight: 500;
+		text-decoration: none;
+		color: #fff;
+		background: var(--theme-primary-600, #458295);
+		transition: background-color 0.2s ease;
+	}
+	.leaflet-map__external:hover,
+	.leaflet-map__external:focus-visible {
+		background: var(--theme-primary-800, #234652);
+	}
+	.leaflet-map__hint {
+		position: absolute;
+		left: 50%;
+		bottom: 2.4rem;
+		transform: translateX(-50%);
+		z-index: 3;
+		max-width: calc(100% - 2rem);
+		padding: 0.45rem 0.95rem;
+		min-height: 36px;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 100px;
+		font: inherit;
+		font-size: 0.8rem;
+		font-weight: 500;
+		line-height: 1.25;
+		color: #fff;
+		background: rgba(10, 14, 16, 0.78);
+		backdrop-filter: blur(8px);
+		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+		cursor: pointer;
+	}
+	.leaflet-map__hint:hover,
+	.leaflet-map__hint:focus-visible {
+		background: rgba(10, 14, 16, 0.92);
 	}
 	.leaflet-attribution {
-		text-align: right;
-		font-size: var(--font-size-sm);
-		color: var(--theme-text-secondary);
-		margin-top: 0.25rem;
 		position: absolute;
-		background-color: var(--theme-bg);
-		margin-top: -1rem;
-		margin-left: var(--s4);
-		padding: 0 var(--s);
-		z-index: 1;
-		border-radius: var(--theme-shape-radius);
+		right: 0.5rem;
+		bottom: 0.5rem;
+		z-index: 2;
+		margin: 0;
+		padding: 0.15rem 0.5rem;
+		text-align: right;
+		font-size: var(--font-size-sm, 0.75rem);
+		color: var(--theme-text-secondary);
+		background-color: var(--theme-bg, #fff);
+		border-radius: var(--theme-shape-radius, 6px);
 	}
 </style>
