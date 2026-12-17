@@ -38,10 +38,10 @@ const { lang = 'es' }: Props = Astro.props;
 		aspect-ratio: 16 / 10;
 		min-height: 360px;
 		max-height: 78vh;
-		border-radius: var(--theme-shape-radius);
+		border-radius: var(--lf-radius-shape);
 		overflow: hidden;
-		background: #0a0e10;
-		box-shadow: var(--shadow-lg, 0 12px 40px rgba(0, 0, 0, 0.18));
+		background: var(--lf-surface-dark);
+		box-shadow: var(--lf-shadow-lg);
 		touch-action: none;
 	}
 	.consulta3d :global(canvas) {
@@ -63,23 +63,23 @@ const { lang = 'es' }: Props = Astro.props;
 		font-size: 0.8rem;
 		font-weight: 500;
 		cursor: pointer;
-		color: rgba(255, 255, 255, 0.82);
-		background: rgba(10, 14, 16, 0.55);
+		color: var(--lf-on-dark-muted);
+		background: var(--lf-surface-dark-overlay);
 		backdrop-filter: blur(10px);
-		border: 1px solid rgba(255, 255, 255, 0.16);
+		border: 1px solid var(--lf-on-dark-line);
 		border-radius: 100px;
 		padding: 8px 15px;
 		min-height: 40px;
-		transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+		transition: all 0.3s var(--lf-ease);
 	}
 	.consulta3d__views button:hover {
-		color: #fff;
-		border-color: var(--theme-primary-400, #56a4bd);
+		color: var(--lf-on-dark);
+		border-color: var(--lf-teal-soft);
 	}
 	.consulta3d__views button.is-active {
-		color: #fff;
-		background: var(--theme-primary-600, #458295);
-		border-color: var(--theme-primary-600, #458295);
+		color: var(--lf-on-dark);
+		background: var(--lf-teal-action);
+		border-color: var(--lf-teal-action);
 	}
 
 	.consulta3d__hint {
@@ -90,10 +90,10 @@ const { lang = 'es' }: Props = Astro.props;
 		margin: 0;
 		padding: 9px 14px;
 		font-size: 0.74rem;
-		color: rgba(255, 255, 255, 0.6);
-		background: rgba(10, 14, 16, 0.55);
+		color: var(--lf-on-dark-subtle);
+		background: var(--lf-surface-dark-overlay);
 		backdrop-filter: blur(10px);
-		border: 1px solid rgba(255, 255, 255, 0.1);
+		border: 1px solid var(--lf-on-dark-pill);
 		border-radius: 100px;
 	}
 
@@ -103,11 +103,11 @@ const { lang = 'es' }: Props = Astro.props;
 		z-index: 5;
 		display: grid;
 		place-items: center;
-		color: rgba(255, 255, 255, 0.7);
+		color: var(--lf-on-dark-muted);
 		font-size: 0.9rem;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		background: #0a0e10;
+		background: var(--lf-surface-dark);
 		transition: opacity 0.5s ease;
 	}
 	.consulta3d.is-ready .consulta3d__loading {
@@ -125,19 +125,19 @@ const { lang = 'es' }: Props = Astro.props;
 		font-size: 0.7rem;
 		font-weight: 600;
 		letter-spacing: 0.02em;
-		color: #fff;
-		text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+		color: var(--lf-on-dark);
+		text-shadow: 0 1px 6px var(--lf-surface-dark);
 		padding: 3px 9px;
 		border-radius: 100px;
-		background: rgba(10, 14, 16, 0.78);
-		border: 1px solid rgba(255, 255, 255, 0.28);
+		background: var(--lf-surface-dark-label);
+		border: 1px solid var(--lf-on-dark-line);
 		transition: opacity 0.2s;
 	}
 	.consulta3d :global(.c3d-label b) {
 		display: block;
 		font-weight: 400;
 		font-size: 0.62rem;
-		color: rgba(255, 255, 255, 0.62);
+		color: var(--lf-on-dark-subtle);
 	}
 	.consulta3d :global(.c3d-mark) {
 		position: absolute;
@@ -145,11 +145,11 @@ const { lang = 'es' }: Props = Astro.props;
 		transform: translate(-50%, -50%);
 		pointer-events: none;
 		font-size: 0.58rem;
-		color: #fff;
+		color: var(--lf-on-dark);
 		padding: 1px 6px;
 		border-radius: 100px;
-		background: rgba(69, 130, 149, 0.82);
-		border: 1px solid rgba(255, 255, 255, 0.22);
+		background: var(--lf-teal-action);
+		border: 1px solid var(--lf-on-dark-line);
 	}
 
 	@media (max-width: 640px) {

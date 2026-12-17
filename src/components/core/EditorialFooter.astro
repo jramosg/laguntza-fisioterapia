@@ -95,14 +95,14 @@ const webCreditUrl =
 
 <style>
 	.editorial-footer {
-		background: var(--theme-primary-800, #234652);
-		color: #f5f6f3;
+		background: var(--lf-footer-bg);
+		color: var(--lf-on-dark);
 		--lf-focus-ring: var(--lf-focus-ring-on-dark);
-		--switch-bg: #ffffff14;
-		--switch-thumb: #f5f6f3;
-		--switch-thumb-dark: #f5f6f3;
-		--switch-fg: #f5f6f3b3;
-		--switch-fg-active: #234652;
+		--switch-bg: var(--lf-on-dark-pill);
+		--switch-thumb: var(--lf-on-dark);
+		--switch-thumb-dark: var(--lf-on-dark);
+		--switch-fg: var(--lf-on-dark-fg-muted);
+		--switch-fg-active: var(--lf-footer-bg);
 		padding: 80px max(24px, calc((100% - 1312px) / 2)) 24px;
 	}
 	:global(.laguntza-interior) .editorial-footer {
@@ -128,20 +128,20 @@ const webCreditUrl =
 		width: fit-content;
 		min-height: 44px;
 		text-decoration: none;
-		color: #d7ddda;
+		color: var(--lf-on-dark-muted);
 		font-size: 13px;
 		line-height: 1.8;
 		transition: color 200ms;
 	}
 	a:hover {
-		color: #f2b177;
+		color: var(--lf-warm-text);
 	}
 	.label {
 		margin-bottom: 20px;
 		font-size: 10px;
 		text-transform: uppercase;
 		letter-spacing: 0.14em;
-		color: #bdd0d5;
+		color: var(--lf-on-dark-subtle);
 	}
 	.map-link {
 		margin-top: 16px;
@@ -170,7 +170,7 @@ const webCreditUrl =
 		overflow-wrap: anywhere;
 	}
 	.footer-bottom {
-		border-top: 1px solid #ffffff24;
+		border-top: 1px solid var(--lf-on-dark-line);
 		padding-top: 24px;
 		display: flex;
 		align-items: center;
@@ -178,7 +178,7 @@ const webCreditUrl =
 		gap: 20px;
 		flex-wrap: wrap;
 		font-size: 10px;
-		color: #bdd0d5;
+		color: var(--lf-on-dark-subtle);
 	}
 	.footer-credit-link {
 		font-size: inherit;

@@ -1,8 +1,8 @@
 /* ============================================================================
    Laguntza Fisioterapia — Colors & Type
-   Foundational + semantic design tokens, lifted verbatim from the production
-   Astro site (src/styles/theme.css + typography.css).
-   Load this file, then use the semantic vars (--fg-1, --h1, --primary, …).
+   Foundational + semantic design tokens aligned with the live production
+   editorial palette (src/styles/editorial.css + theme.css + typography.css).
+   Load this file, then use the semantic vars (--lf-paper, --lf-ink, --fg-1, …).
    ============================================================================ */
 
 /* Inter — the brand typeface (production uses @fontsource-variable/inter).
@@ -60,14 +60,36 @@
 	/* ---- Gradients (the only brand gradients — teal diagonal) -------------- */
 	--gradient-primary: linear-gradient(135deg, #458295 0%, #56a4bd 50%, #3d6f7f 100%);
 
+	/* ---- Live editorial tokens (--lf-*) ----------------------------------- */
+	--lf-paper: #fbfbf8;
+	--lf-ink: #263432;
+	--lf-muted: #56665f;
+	--lf-line: #263b342b;
+	--lf-teal: #37697a;
+	--lf-teal-action: #37697a;
+	--lf-teal-soft: #6fa6b7;
+	--lf-orange: #e8944a;
+	--lf-surface-paper: var(--lf-paper);
+	--lf-surface-soft: #eef1eb;
+	--lf-surface-accent: #dce7e6;
+	--lf-surface-header: #fbfbf8f2;
+	--lf-surface-dark: #0a0e10;
+	--lf-border: var(--lf-line);
+	--lf-border-strong: #a4b6b0;
+	--lf-footer-bg: #234652;
+	--lf-on-dark: #f5f6f3;
+	--lf-on-dark-muted: #d7ddda;
+	--lf-on-dark-subtle: #bdd0d5;
+	--lf-warm-text: #f2b177;
+
 	/* ---- Semantic surfaces ------------------------------------------------- */
-	--bg: #ffffff;
-	--on-bg: #000000;
-	--surface-1: #f2f2f2;       /* subtle grey card fill */
-	--on-surface-1: #000000;
-	--surface-dark: #0a0e10;    /* editorial near-black used on the homepage */
-	--text-secondary: #6f6f70;
-	--outline: hsl(240 5.9% 90%);
+	--bg: var(--lf-paper);
+	--on-bg: var(--lf-ink);
+	--surface-1: var(--lf-surface-soft);       /* subtle sage card fill */
+	--on-surface-1: var(--lf-ink);
+	--surface-dark: var(--lf-surface-dark);    /* editorial near-black used on the homepage */
+	--text-secondary: var(--lf-muted);
+	--outline: #cfd7d0;
 
 	/* ---- Status ------------------------------------------------------------ */
 	--error: #dc2626;
@@ -156,12 +178,24 @@
 /* ---- Dark theme (the site ships a real dark mode) ------------------------ */
 [data-theme='dark'] {
 	color-scheme: dark;
-	--bg: hsl(0, 0%, 2%);
-	--on-bg: hsl(0, 0%, 100%);
-	--surface-1: hsl(0, 0%, 20%);
-	--text-secondary: #b3b3b4;
-	--outline: hsl(240 3.7% 15.9%);
-	--on-primary-container: #ffffff;
+	--lf-paper: #111d22;
+	--lf-ink: #e6eeea;
+	--lf-muted: #b6c4bd;
+	--lf-line: #a3c6d33b;
+	--lf-teal: #a3c6d3;
+	--lf-surface-paper: #111d22;
+	--lf-surface-soft: #18282e;
+	--lf-surface-accent: #20383f;
+	--lf-surface-header: #111d22f2;
+	--lf-border: #a3c6d33b;
+	--lf-border-strong: #6d8b90;
+	--bg: var(--lf-paper);
+	--on-bg: var(--lf-ink);
+	--surface-1: var(--lf-surface-soft);
+	--on-surface-1: var(--lf-ink);
+	--text-secondary: var(--lf-muted);
+	--outline: var(--lf-border-strong);
+	--on-primary-container: var(--lf-ink);
 	--fg-1: var(--on-bg);
 	--fg-2: var(--text-secondary);
 }

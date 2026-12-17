@@ -188,20 +188,20 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 		display: block;
 		height: 100%;
 		width: 100%;
-		border-radius: var(--theme-shape-radius);
+		border-radius: var(--lf-radius-shape);
 		z-index: 1;
 	}
 	.leaflet-attribution {
 		text-align: right;
 		font-size: var(--font-size-sm);
-		color: var(--theme-text-secondary);
+		color: var(--lf-muted);
 		margin-top: 0.25rem;
 		position: absolute;
-		background-color: var(--theme-bg);
+		background-color: var(--lf-paper);
 		margin-top: -1rem;
 		margin-left: var(--s4);
 		padding: 0 var(--s);
 		z-index: 1;
-		border-radius: var(--theme-shape-radius);
+		border-radius: var(--lf-radius-shape);
 	}
 </style>

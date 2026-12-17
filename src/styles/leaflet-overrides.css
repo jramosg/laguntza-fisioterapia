@@ -10,20 +10,20 @@
 	border-radius: 24px;
 	overflow: hidden;
 	margin: 14px;
-	border-color: var(--theme-primary-200);
-	background-color: var(--theme-primary-200);
+	border-color: var(--lf-map-control-border);
+	background-color: var(--lf-map-control-border);
 }
 
 .trukun-leaflet-map a.leaflet-control-zoom-in,
 .trukun-leaflet-map a.leaflet-control-zoom-out {
-	background-color: var(--theme-primary-100);
-	color: var(--theme-primary-800, #234652);
-	border-color: var(--theme-primary-800, #234652);
+	background-color: var(--lf-map-control-bg);
+	color: var(--lf-map-control-fg);
+	border-color: var(--lf-map-control-fg);
 }
 
 .trukun-leaflet-map a.leaflet-control-zoom-in:hover,
 .trukun-leaflet-map a.leaflet-control-zoom-out:hover {
-	background-color: var(--theme-primary-800, #234652);
-	color: #fff;
-	border-color: var(--theme-primary-100);
+	background-color: var(--lf-map-control-hover-bg);
+	color: var(--lf-map-control-hover-fg);
+	border-color: var(--lf-map-control-bg);
 }

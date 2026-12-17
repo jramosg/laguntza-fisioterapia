@@ -46,36 +46,50 @@ imageWidths.push(maxImageWidth);
 <style>
 	.service-intro {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: var(--s6);
+		grid-template-columns: 1.15fr 1fr;
+		gap: 64px;
 		align-items: center;
-		margin-bottom: var(--s8);
+		margin: 0;
 	}
 
 	.service-intro__text h2 {
-		color: var(--theme-primary);
-		margin-bottom: var(--s4);
+		color: var(--lf-ink);
+		margin-bottom: 28px;
 	}
 
 	.service-intro__text p {
-		line-height: 1.8;
-		color: var(--theme-on-bg);
+		line-height: 1.85;
+		color: var(--lf-muted);
+		font-size: 16px;
+		margin: 0 0 20px;
+	}
+
+	.service-intro__image {
+		border-radius: 80px 20px 20px 20px;
+		overflow: hidden;
 	}
 
 	.service-image {
-		border-radius: var(--theme-shape-radius);
+		border-radius: 0;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		aspect-ratio: 4 / 5;
 		object-fit: cover;
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 760px) {
 		.service-intro {
 			grid-template-columns: 1fr;
+			gap: 32px;
 		}
 
 		.service-intro__image {
-			order: -1;
+			order: 0;
+			max-height: 350px;
+		}
+
+		.service-image {
+			aspect-ratio: 4 / 3;
 		}
 	}
 </style>
