@@ -1,3 +1,5 @@
+import { ClinicSchedule } from './schedule.ts';
+
 // Homepage copy is kept together so both languages share the same structure.
 export const home = {
 	eu: {
@@ -45,14 +47,7 @@ export const home = {
 		visitTitle: 'Fisioterapia Urnietan, inguruko herrietatik gertu.',
 		visitAddressLabel: 'Helbidea',
 		visitHoursLabel: 'Ordutegia',
-		visitHours: [
-			{
-				days: 'Astelehena eta asteazkena',
-				times: '08:00–13:30 · 19:30–21:30'
-			},
-			{ days: 'Asteartea eta osteguna', times: '08:00–13:30' },
-			{ days: 'Ostirala', times: '15:00–21:30' }
-		],
+		visitHours: ClinicSchedule.eu,
 		visitNearLabel: 'Hemendik gertu',
 		visitNear: [
 			{ town: 'Hernani', distance: '3 km' },
@@ -237,11 +232,7 @@ export const home = {
 		visitTitle: 'Fisioterapia en Urnieta, cerca de los pueblos de alrededor.',
 		visitAddressLabel: 'Dirección',
 		visitHoursLabel: 'Horario',
-		visitHours: [
-			{ days: 'Lunes y miércoles', times: '08:00–13:30 · 19:30–21:30' },
-			{ days: 'Martes y jueves', times: '08:00–13:30' },
-			{ days: 'Viernes', times: '15:00–21:30' }
-		],
+		visitHours: ClinicSchedule.es,
 		visitNearLabel: 'Cerca de',
 		visitNear: [
 			{ town: 'Hernani', distance: '3 km' },

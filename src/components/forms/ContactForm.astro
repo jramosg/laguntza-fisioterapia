@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl } from '@i18n/utils';
+import { ConsultationServices, PreferredTimeWindows } from '@config/company';
 const lang = getLangFromUrl(Astro.url);
 const eu = lang === 'eu';
 ---
@@ -31,47 +32,93 @@ const eu = lang === 'eu';
 				autocomplete="off"
 			/>
 		</div>
-		<div class="form-row">
-			<div class="field">
-				<label for="name"> {eu ? 'Izena' : 'Nombre'} <span>*</span> </label>
-				<input
-					id="name"
-					name="name"
-					autocomplete="name"
-					required
-					maxlength="120"
-					placeholder={eu ? 'Zure izena' : 'Tu nombre'}
-				/>
-			</div>
-			<div class="field">
-				<label for="email"> Email <span>*</span> </label>
-				<input
-					id="email"
-					name="email"
-					type="email"
-					autocomplete="email"
-					inputmode="email"
-					required
-					maxlength="254"
-					placeholder={eu ? 'Zure emaila' : 'Tu email'}
-				/>
-			</div>
-		</div>
 		<div class="field">
-			<label for="phone">
-				{eu ? 'Telefonoa' : 'Teléfono'}
-				<small>{eu ? 'aukerakoa' : 'opcional'}</small>
-			</label>
+			<label for="name"> {eu ? 'Izena' : 'Nombre'} <span>*</span> </label>
 			<input
-				id="phone"
-				name="phone"
-				type="tel"
-				autocomplete="tel"
-				inputmode="tel"
-				maxlength="32"
-				placeholder="688 734 113"
+				id="name"
+				name="name"
+				autocomplete="name"
+				required
+				maxlength="120"
+				placeholder={eu ? 'Zure izena' : 'Tu nombre'}
 			/>
 		</div>
+		<fieldset class="contact-methods">
+			<legend>
+				{eu ? 'Telefonoa edo emaila' : 'Teléfono o email'}
+				<span>*</span>
+			</legend>
+			<p id="contact-methods-help" class="fieldset-help">
+				{eu
+					? 'Zehaztu gutxienez bat zuri erantzuteko.'
+					: 'Indica al menos uno para responderte.'}
+			</p>
+			<div class="form-row">
+				<div class="field">
+					<label for="phone">
+						{eu ? 'Telefonoa' : 'Teléfono'}
+					</label>
+					<input
+						id="phone"
+						name="phone"
+						type="tel"
+						autocomplete="tel"
+						inputmode="tel"
+						maxlength="32"
+						placeholder="688 734 113"
+						aria-describedby="contact-methods-help contact-method-error"
+					/>
+				</div>
+				<div class="field">
+					<label for="email"> Email </label>
+					<input
+						id="email"
+						name="email"
+						type="email"
+						autocomplete="email"
+						inputmode="email"
+						maxlength="254"
+						placeholder={eu ? 'Zure emaila' : 'Tu email'}
+						aria-describedby="contact-methods-help contact-method-error"
+					/>
+				</div>
+			</div>
+			<p
+				id="contact-method-error"
+				class="field-error"
+				data-contact-method-error
+				role="alert"
+				hidden
+			></p>
+		</fieldset>
+		<div class="field">
+			<label for="service">
+				{eu ? 'Zerbitzua edo arrazoia' : 'Servicio o motivo'}
+				<small>{eu ? 'aukerakoa' : 'opcional'}</small>
+			</label>
+			<select id="service" name="service">
+				<option value="">
+					{eu
+						? 'Aukeratu zerbitzua (aukerakoa)'
+						: 'Seleccionar servicio (opcional)'}
+				</option>
+				{ConsultationServices.map(service => <option value={service.slug}>
+					{service.labels[lang]}
+				</option>)}
+			</select>
+		</div>
+		<fieldset class="time-windows">
+			<legend>
+				{eu ? 'Nahiago duzun ordutegia' : 'Franja horaria preferida'}
+				<small>{eu ? 'aukerakoa' : 'opcional'}</small>
+			</legend>
+			<div class="time-chips">
+				{PreferredTimeWindows.map(window => <label class="time-chip">
+					<input type="checkbox" name="preferredWindows" value={window.id} />
+					<span>{window.labels[lang]}</span>
+				</label>)}
+			</div>
+		</fieldset>
 		<div class="field">
 			<label for="message">
 				{eu ? 'Nola lagun zaitzaket?' : '¿En qué puedo ayudarte?'}
@@ -249,32 +296,125 @@ const eu = lang === 'eu';
 	}
 	laguntza-contact {
 		display: block;
+		padding: 32px;
+		border: 1px solid var(--lf-line);
+		border-radius: 20px;
+		background: var(--lf-surface-paper, #fbfbf8);
 	}
 	.contact-trap {
 		display: none;
 	}
 	.form-heading {
-		margin-bottom: 38px;
+		margin-bottom: 32px;
 	}
 	.form-heading h2 {
-		font-size: clamp(30px, 3vw, 42px);
+		font-size: clamp(26px, 2.6vw, 36px);
 		line-height: 1.15;
-		letter-spacing: -0.05em;
+		letter-spacing: -0.045em;
 		max-width: 480px;
-		margin: 0 0 18px;
+		margin: 0 0 12px;
 	}
 	.form-heading > p:last-child {
-		font-size: 15px;
+		font-size: 14px;
 		color: var(--lf-muted);
 		margin: 0;
 	}
 	.form-row {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 30px;
+		gap: 20px;
 	}
 	.field {
-		margin-bottom: 26px;
+		margin-bottom: 22px;
+	}
+	fieldset {
+		border: 0;
+		padding: 0;
+		margin: 0 0 24px;
+		min-width: 0;
+	}
+	legend {
+		display: block;
+		padding: 0;
+		font-size: 13px;
+		font-weight: 500;
+		margin-bottom: 6px;
+		color: var(--lf-ink);
+	}
+	legend span {
+		color: var(--lf-warm-text, #85501f);
+	}
+	legend small {
+		font-size: 11px;
+		font-weight: 400;
+		color: var(--lf-muted);
+		margin-left: 8px;
+	}
+	.fieldset-help {
+		margin: 0 0 14px;
+		font-size: 12px;
+		color: var(--lf-muted);
+	}
+	.contact-methods .field {
+		margin-bottom: 0;
+	}
+	.field-error {
+		margin: 10px 0 0;
+		padding: 12px 14px;
+		border-radius: 10px;
+		font-size: 12px;
+		line-height: 1.6;
+		color: var(--lf-error-text, #733a24);
+		background: var(--lf-error-surface, #f8e9df);
+	}
+	.field-error[hidden] {
+		display: none;
+	}
+	.time-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 10px;
+	}
+	.time-chip {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 16px;
+		margin: 0;
+		border: 1px solid var(--lf-line);
+		border-radius: 999px;
+		background: var(--lf-field-surface, #eef1eb80);
+		color: var(--lf-muted);
+		font-size: 13px;
+		font-weight: 500;
+		cursor: pointer;
+		transition:
+			background 0.2s,
+			border-color 0.2s,
+			color 0.2s;
+	}
+	.time-chip input {
+		position: absolute;
+		opacity: 0;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		pointer-events: none;
+	}
+	.time-chip:hover {
+		border-color: var(--lf-teal, #37697a);
+		color: var(--lf-ink);
+	}
+	.time-chip:has(input:checked) {
+		background: var(--lf-surface-accent, #dce7e6);
+		border-color: var(--lf-teal, #37697a);
+		color: var(--lf-ink);
+	}
+	.time-chip:has(input:focus-visible) {
+		outline: 2px solid var(--lf-text-accent, #37697a);
+		outline-offset: 2px;
 	}
 	label {
 		display: block;
@@ -285,6 +425,9 @@ const eu = lang === 'eu';
 	label span {
 		color: var(--lf-warm-text, #85501f);
 	}
+	.time-chip span {
+		color: inherit;
+	}
 	label small {
 		font-size: 11px;
 		font-weight: 400;
@@ -292,26 +435,26 @@ const eu = lang === 'eu';
 		margin-left: 8px;
 	}
 	input:not([type='file']):not([type='checkbox']),
+	select,
 	textarea {
 		display: block;
 		width: 100%;
-		border: 0;
-		border-bottom: 1px solid var(--lf-border-strong, #a6b5ac);
+		border: 1px solid var(--lf-line, #d4dbd6);
 		background: var(--lf-field-surface, #eef1eb80);
 		color: var(--lf-ink);
-		padding: 16px;
-		min-height: 54px;
+		padding: 14px 16px;
+		min-height: 50px;
 		font: inherit;
-		font-size: 16px;
-		line-height: 1.6;
-		border-radius: 4px 4px 0 0;
+		font-size: 15px;
+		line-height: 1.5;
+		border-radius: 10px;
 		transition:
 			border-color 0.2s,
 			background 0.2s;
 	}
 	textarea {
 		resize: vertical;
-		min-height: 145px;
+		min-height: 130px;
 	}
 	input::placeholder,
 	textarea::placeholder {
@@ -319,11 +462,15 @@ const eu = lang === 'eu';
 		font-size: 14px;
 	}
 	input:focus,
+	select:focus,
 	textarea:focus {
 		background: var(--lf-surface-soft, #eef1eb);
 		border-color: var(--lf-text-accent, #37697a);
 		outline: 2px solid var(--lf-text-accent, #37697a);
 		outline-offset: 2px;
+	}
+	input[aria-invalid='true'] {
+		border-color: var(--lf-error-text, #733a24);
 	}
 	.attachment-options {
 		margin-block: 4px 30px;
@@ -533,13 +680,16 @@ const eu = lang === 'eu';
 			transform: rotate(360deg);
 		}
 	}
-	@media (max-width: 500px) {
+	@media (max-width: 600px) {
+		laguntza-contact {
+			padding: 22px 18px;
+		}
 		.form-row {
 			grid-template-columns: 1fr;
-			gap: 0;
+			gap: 18px;
 		}
 		.form-heading h2 {
-			font-size: 33px;
+			font-size: 28px;
 		}
 		.form-bottom {
 			gap: 14px;

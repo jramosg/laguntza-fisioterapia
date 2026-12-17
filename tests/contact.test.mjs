@@ -236,3 +236,90 @@ test('rate limits per IP, with separate minute and hour budgets', () => {
 	assert.equal(limit.allow('one', 180004), false);
 	assert.equal(limit.allow('one', 3600002), true);
 });
+
+test('allows phone-only submissions with structured service and preferred time windows', () => {
+	const parsed = contactSchema.parse({
+		requestId: fixture.requestId,
+		lang: 'es',
+		name: 'Ane',
+		email: '',
+		phone: '688 734 113',
+		service: 'osteopatia-gipuzkoa',
+		preferredWindows: ['friday-afternoon', 'evenings-mon-wed'],
+		message: 'Quisiera pedir cita para la semana que viene',
+		privacyAcknowledged: 'informed',
+		website: ''
+	});
+	assert.equal(parsed.email, '');
+	assert.equal(parsed.phone, '688 734 113');
+	assert.equal(parsed.service, 'osteopatia-gipuzkoa');
+	assert.deepEqual(parsed.preferredWindows, [
+		'friday-afternoon',
+		'evenings-mon-wed'
+	]);
+});
+
+test('rejects submissions with neither phone nor email and rejects unknown triage values', () => {
+	for (const values of [
+		{ email: '', phone: '' },
+		{ email: '   ', phone: '   ' },
+		{ email: undefined, phone: undefined },
+		{ service: 'unknown-service' },
+		{ preferredWindows: ['sunday-midnight'] }
+	]) {
+		assert.equal(
+			contactSchema.safeParse({ ...fixture, ...values }).success,
+			false
+		);
+	}
+});
+
+test('skips replyTo and visitor confirmation email when email is empty while rendering structured fields', async () => {
+	const messages = [];
+	const input = contactSchema.parse({
+		...fixture,
+		lang: 'eu',
+		email: '',
+		phone: '688 734 113',
+		service: 'puncion-seca-gipuzkoa',
+		preferredWindows: ['evenings-mon-wed', 'friday-afternoon']
+	});
+	const result = await processContact(
+		input,
+		settings,
+		async (message, options) => {
+			messages.push({ message, options });
+			return { data: { id: 'mock' }, error: null };
+		}
+	);
+	assert.equal(result.delivered, true);
+	assert.equal(messages.length, 1);
+	const [sent] = messages;
+	assert.equal(sent.message.replyTo, undefined);
+	assert.ok(sent.message.html.includes('Puntzio lehorra'));
+	assert.ok(sent.message.html.includes('Arratsaldeak Al/Az (19:30–21:30)'));
+	assert.ok(sent.message.html.includes('Ostiral arratsaldea (15:00–21:30)'));
+	assert.ok(sent.message.html.includes('tel:688734113'));
+	assert.ok(!sent.message.html.includes('mailto:'));
+	assert.ok(sent.message.text.includes('Puntzio lehorra'));
+	assert.ok(sent.message.text.includes('Arratsaldeak Al/Az (19:30–21:30)'));
+
+	const esClinic = renderContact(
+		contactSchema.parse({
+			...fixture,
+			lang: 'es',
+			email: '',
+			phone: '688 734 113',
+			service: 'terapia-manual-gipuzkoa',
+			preferredWindows: ['mornings-mon-thu']
+		})
+	);
+	assert.ok(esClinic.html.includes('Terapia manual'));
+	assert.ok(esClinic.html.includes('Mañanas L–J (08:00–13:30)'));
+	assert.ok(esClinic.text.includes('SERVICIO O MOTIVO: Terapia manual'));
+	assert.ok(
+		esClinic.text.includes(
+			'FRANJA HORARIA PREFERIDA: Mañanas L–J (08:00–13:30)'
+		)
+	);
+});

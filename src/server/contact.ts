@@ -40,7 +40,7 @@ export async function processContact(
 	const message: CreateEmailOptions = {
 		from: settings.from,
 		to: [...new Set(company)],
-		replyTo: input.email,
+		...(input.email ? { replyTo: input.email } : {}),
 		subject: subjects.clinic,
 		...rendered,
 		...(bcc?.length ? { bcc } : {}),
@@ -57,22 +57,24 @@ export async function processContact(
 	});
 	if (result.error || !result.data?.id) throw new Error('mail-delivery-failed');
 	// A mistyped, unverified address must never receive clinical content/files.
-	try {
-		const confirmation = await send(
-			{
-				from: settings.from,
-				to: [input.email],
-				replyTo: 'info@laguntzafisioterapia.com',
-				subject: subjects.confirmation,
-				...renderConfirmation(input.lang)
-			},
-			{ idempotencyKey: `laguntza-contact:${input.requestId}:confirmation` }
-		);
-		if (confirmation.error || !confirmation.data?.id)
+	if (input.email) {
+		try {
+			const confirmation = await send(
+				{
+					from: settings.from,
+					to: [input.email],
+					replyTo: 'info@laguntzafisioterapia.com',
+					subject: subjects.confirmation,
+					...renderConfirmation(input.lang)
+				},
+				{ idempotencyKey: `laguntza-contact:${input.requestId}:confirmation` }
+			);
+			if (confirmation.error || !confirmation.data?.id)
+				console.error('Contact confirmation delivery failed');
+		} catch {
+			// The clinic already received the request; do not encourage duplicate sends.
 			console.error('Contact confirmation delivery failed');
-	} catch {
-		// The clinic already received the request; do not encourage duplicate sends.
-		console.error('Contact confirmation delivery failed');
+		}
 	}
 	return { delivered: true };
 }

@@ -1,3 +1,7 @@
+import {
+	getConsultationServiceLabel,
+	getPreferredTimeWindowLabel
+} from '../config/schedule.ts';
 import type { ContactInput } from './contact-schema.ts';
 
 type Language = ContactInput['lang'];
@@ -27,13 +31,20 @@ const copy = {
 			'Pertsona batek webgunetik idatzi dizu. Hemen duzu bere mezua.',
 		name: 'IZEN-ABIZENAK',
 		email: 'EMAILA',
+		noEmail: 'Ez da zehaztu',
 		phone: 'TELEFONOA',
 		noPhone: 'Ez da zehaztu',
+		service: 'ZERBITZUA EDO ARRAZOIA',
+		preferredWindows: 'NAHIAGO DUZUN ORDUTEGIA',
+		notSpecified: 'Ez da zehaztu',
 		message: 'MEZUA',
 		attachments: 'DOKUMENTU ERANTSIAK',
 		noAttachments: 'Ez da dokumenturik erantsi.',
 		reply: 'Mezuari erantzun',
 		replyHelp: 'Email honi zuzenean erantzunez ere jar zaitezke harremanetan.',
+		callReply: 'Telefonoz deitu',
+		callReplyHelp:
+			'Ez da emailik zehaztu; deitu edo idatzi WhatsApp bidez telefonora.',
 		privateNotice:
 			'Barne erabilerarako mezua. Informazio pertsonala edo osasun datuak izan ditzake.',
 		address: 'Zubitxo Plaza, 3 · 2. etxabea',
@@ -62,13 +73,20 @@ const copy = {
 			'Una persona te ha escrito desde la web. Aquí tienes su mensaje.',
 		name: 'NOMBRE Y APELLIDOS',
 		email: 'EMAIL',
+		noEmail: 'No indicado',
 		phone: 'TELÉFONO',
 		noPhone: 'No indicado',
+		service: 'SERVICIO O MOTIVO',
+		preferredWindows: 'FRANJA HORARIA PREFERIDA',
+		notSpecified: 'No indicado',
 		message: 'MENSAJE',
 		attachments: 'DOCUMENTOS ADJUNTOS',
 		noAttachments: 'No se han adjuntado documentos.',
 		reply: 'Responder al mensaje',
 		replyHelp: 'También puedes responder directamente a este correo.',
+		callReply: 'Llamar por teléfono',
+		callReplyHelp:
+			'No se ha indicado email; puedes llamar o escribir por WhatsApp al teléfono facilitado.',
 		privateNotice:
 			'Mensaje para uso interno. Puede contener información personal o datos de salud.',
 		address: 'Zubitxo Plaza, 3 · Bajo 2',
@@ -210,7 +228,38 @@ function field(label: string, value: string) {
 
 export function renderContact(input: ContactInput): EmailTemplate {
 	const c = copy[input.lang];
-	const mailto = `mailto:${encodeURIComponent(input.email)}`;
+	const emailValue = input.email
+		? `<a class="teal-link" href="${escapeHtml(`mailto:${encodeURIComponent(input.email)}`)}" style="color:#315f6d;text-decoration:underline;word-break:break-word;overflow-wrap:anywhere;">${escapeHtml(input.email)}</a>`
+		: escapeHtml(c.noEmail);
+	const phoneHref = input.phone
+		? `tel:${input.phone.replace(/[^\d+]/g, '')}`
+		: '';
+	const phoneValue =
+		input.phone && phoneHref.length > 4
+			? `<a class="teal-link" href="${escapeHtml(phoneHref)}" style="color:#315f6d;text-decoration:underline;white-space:nowrap;">${escapeHtml(input.phone)}</a>`
+			: escapeHtml(input.phone || c.noPhone);
+	const serviceLabel = input.service
+		? (getConsultationServiceLabel(input.service, input.lang) ?? input.service)
+		: '';
+	const windowLabels = [...new Set(input.preferredWindows ?? [])]
+		.map(id => getPreferredTimeWindowLabel(id, input.lang) ?? id)
+		.filter(Boolean);
+	const hasTriage = Boolean(serviceLabel || windowLabels.length);
+	const triageHtml = hasTriage
+		? `<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>
+        <td class="data-cell" width="50%" valign="top" style="padding:23px 20px 0 0;">${field(c.service, escapeHtml(serviceLabel || c.notSpecified))}</td>
+        <td class="data-cell secondary-cell" width="50%" valign="top" style="padding-top:23px;">${field(c.preferredWindows, windowLabels.length ? windowLabels.map(label => escapeHtml(label)).join('<br />') : escapeHtml(c.notSpecified))}</td>
+      </tr></table>`
+		: '';
+	const triageText = hasTriage
+		? `\n${c.service}: ${serviceLabel || c.notSpecified}\n${c.preferredWindows}: ${windowLabels.length ? windowLabels.join(', ') : c.notSpecified}`
+		: '';
+	const replyAction = input.email
+		? `${button(c.reply, `mailto:${encodeURIComponent(input.email)}`)}${paragraph(c.replyHelp, 'margin-top:15px;font-size:12px;line-height:20px;')}`
+		: phoneHref.length > 4
+			? `${button(`${c.callReply} · ${input.phone}`, phoneHref)}${paragraph(c.callReplyHelp, 'margin-top:15px;font-size:12px;line-height:20px;')}`
+			: '';
+	const replyText = input.email ? c.replyHelp : c.callReplyHelp;
 	const files = input.attachments.length
 		? input.attachments.map(file => escapeHtml(file.name)).join('<br />')
 		: c.noAttachments;
@@ -218,19 +267,20 @@ export function renderContact(input: ContactInput): EmailTemplate {
     <tr><td class="content-pad" style="padding:0 48px 30px;">
       <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td class="rule" style="border-top:1px solid #dde5de;padding-top:25px;">${field(c.name, escapeHtml(input.name))}</td></tr></table>
       <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed;"><tr>
-        <td class="data-cell" width="65%" valign="top" style="padding:23px 20px 0 0;">${field(c.email, `<a class="teal-link" href="${escapeHtml(mailto)}" style="color:#315f6d;text-decoration:underline;word-break:break-word;overflow-wrap:anywhere;">${escapeHtml(input.email)}</a>`)}</td>
-        <td class="data-cell secondary-cell" width="35%" valign="top" style="padding-top:23px;">${field(c.phone, escapeHtml(input.phone || c.noPhone))}</td>
+        <td class="data-cell" width="65%" valign="top" style="padding:23px 20px 0 0;">${field(c.email, emailValue)}</td>
+        <td class="data-cell secondary-cell" width="35%" valign="top" style="padding-top:23px;">${field(c.phone, phoneValue)}</td>
       </tr></table>
+      ${triageHtml}
     </td></tr>
     <tr><td class="content-pad" style="padding:0 48px 28px;">
       <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td class="note-panel" bgcolor="#f1f5f1" style="padding:23px 24px;background-color:#f1f5f1;border-radius:12px;">${field(c.message, escapeHtml(input.message).replace(/\r\n|\r|\n/g, '<br />'))}</td></tr></table>
     </td></tr>
     <tr><td class="content-pad" style="padding:0 48px 28px;">${field(c.attachments + (input.attachments.length ? ` / ${input.attachments.length}` : ''), files)}</td></tr>
-    <tr><td class="content-pad" style="padding:0 48px 28px;">${button(c.reply, mailto)}${paragraph(c.replyHelp, 'margin-top:15px;font-size:12px;line-height:20px;')}</td></tr>
+    ${replyAction ? `<tr><td class="content-pad" style="padding:0 48px 28px;">${replyAction}</td></tr>` : ''}
     <tr><td class="content-pad" style="padding:0 48px 30px;">${paragraph(c.privateNotice, 'font-size:12px;line-height:20px;')}</td></tr>`;
 	return {
 		html: frame(input.lang, c.clinicPreheader, c.clinicSubject, content),
-		text: `${c.clinicSubject}\n\n${c.name}: ${input.name}\n${c.email}: ${input.email}\n${c.phone}: ${input.phone || c.noPhone}\n\n${c.message}\n${input.message}\n\n${c.attachments}\n${input.attachments.length ? input.attachments.map(file => file.name).join('\n') : c.noAttachments}\n\n${c.replyHelp}\n\n${c.privateNotice}\n\n${plainFooter(input.lang)}`
+		text: `${c.clinicSubject}\n\n${c.name}: ${input.name}\n${c.email}: ${input.email || c.noEmail}\n${c.phone}: ${input.phone || c.noPhone}${triageText}\n\n${c.message}\n${input.message}\n\n${c.attachments}\n${input.attachments.length ? input.attachments.map(file => file.name).join('\n') : c.noAttachments}\n\n${replyText}\n\n${c.privateNotice}\n\n${plainFooter(input.lang)}`
 	};
 }
 

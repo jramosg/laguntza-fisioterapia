@@ -7,7 +7,14 @@ import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import { home } from '@config/home';
-import { Address, Email, Phone, WhatsApp } from '@config/company';
+import {
+	Address,
+	ClinicSchedule,
+	ClinicScheduleNote,
+	Email,
+	Phone,
+	WhatsApp
+} from '@config/company';
 import Entrance from '@images/consulta-entrada.webp';
 export function getStaticPaths() {
 	return getStaticLangPaths();
@@ -28,17 +35,8 @@ const seo = {
 		{ name: c.nav[3], url: `/${lang}/contact/` }
 	]
 };
-const schedule = [
-	{
-		days: eu ? 'Astelehena eta asteazkena' : 'Lunes y miércoles',
-		times: '08:00–13:30 / 19:30–21:30'
-	},
-	{
-		days: eu ? 'Asteartea eta osteguna' : 'Martes y jueves',
-		times: '08:00–13:30'
-	},
-	{ days: eu ? 'Ostirala' : 'Viernes', times: '15:00–21:30' }
-];
+const schedule = ClinicSchedule[lang];
+const scheduleNote = ClinicScheduleNote[lang];
 ---
 
 <Layout {seo}>
@@ -100,7 +98,21 @@ const schedule = [
 			<span class="channel-detail">{Email.name}</span>
 		</a>
 	</section>
-	<section class="ed-shell ed-section contact-layout">
+	<section
+		class="contact-hours ed-shell"
+		aria-label={eu ? 'Arreta ordutegia' : 'Horario de atención'}
+	>
+		<div class="contact-hours-bar">
+			<dl class="contact-hours-list">
+				{schedule.map(row => <div>
+					<dt>{row.days}:</dt>
+					<dd>{row.times}</dd>
+				</div>)}
+			</dl>
+			<p class="contact-hours-note">{scheduleNote}</p>
+		</div>
+	</section>
+	<section id="contacto-form" class="ed-shell ed-section contact-layout">
 		<div class="contact-info ed-sticky">
 			<p class="ed-kicker">{eu ? 'ZUBITXO PLAZAN' : 'EN ZUBITXO PLAZA'}</p>
 			<h2>{eu ? 'Hemen aurkituko nauzu.' : 'Aquí me encontrarás.'}</h2>
@@ -118,20 +130,6 @@ const schedule = [
 				{c.maps}
 				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 			</a>
-			<div class="schedule">
-				<h3>{eu ? 'Ordutegia' : 'Horario'}</h3>
-				<dl>
-					{schedule.map(row => <div>
-						<>
-							<dt>{row.days}</dt>
-							<dd>{row.times}</dd>
-						</>
-					</div>)}
-				</dl>
-				<p>
-					{eu ? 'Aldez aurreko hitzorduarekin' : 'Atención con cita previa'}
-				</p>
-			</div>
 		</div>
 		<div class="ed-reveal">
 			<ContactForm />
@@ -258,15 +256,61 @@ const schedule = [
 		font-size: 11px;
 		color: var(--lf-muted);
 	}
+	.contact-hours {
+		margin-top: 20px;
+	}
+	.contact-hours-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 16px 24px;
+		border: 1px solid var(--lf-line);
+		border-radius: 14px;
+		background: var(--lf-surface-soft, #eef1eb);
+	}
+	.contact-hours-list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, auto));
+		gap: 12px 32px;
+		margin: 0;
+		flex: 1;
+	}
+	.contact-hours-list > div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 6px;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+	.contact-hours-list dt {
+		font-weight: 500;
+		color: var(--lf-ink);
+	}
+	.contact-hours-list dd {
+		margin: 0;
+		color: var(--lf-muted);
+	}
+	.contact-hours-note {
+		margin: 0;
+		padding-left: 24px;
+		border-left: 1px solid var(--lf-line);
+		font-size: 12px;
+		color: var(--lf-muted);
+		white-space: nowrap;
+	}
 	.contact-layout {
 		display: grid;
-		grid-template-columns: 0.8fr 1.2fr;
-		gap: 120px;
+		grid-template-columns: 0.72fr 1.28fr;
+		gap: 80px;
+		align-items: start;
+		padding-top: 56px;
 	}
 	.contact-info h2 {
 		font-size: 35px;
 		max-width: 300px;
-		margin-bottom: 26px;
+		margin-bottom: 20px;
 	}
 	.contact-info address {
 		font-size: 16px;
@@ -274,32 +318,6 @@ const schedule = [
 		line-height: 1.8;
 		color: var(--lf-muted);
 		margin-bottom: 12px;
-	}
-	.schedule {
-		margin-top: 44px;
-	}
-	.schedule h3 {
-		font-size: 20px;
-		margin-bottom: 20px;
-	}
-	.schedule dl {
-		max-width: 350px;
-	}
-	.schedule dl > div {
-		padding-block: 15px;
-		border-top: 1px solid var(--lf-line);
-	}
-	.schedule dt {
-		font-size: 13px;
-	}
-	.schedule dd {
-		font-size: 12px;
-		color: var(--lf-muted);
-		margin: 4px 0 0;
-	}
-	.schedule > p {
-		font-size: 11px;
-		color: var(--lf-muted);
 	}
 	.location-layout {
 		display: grid;
@@ -342,8 +360,22 @@ const schedule = [
 		height: 100%;
 	}
 	@media (max-width: 1100px) {
+		.contact-hours-bar {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 12px;
+		}
+		.contact-hours-list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			width: 100%;
+			gap: 10px 20px;
+		}
+		.contact-hours-note {
+			padding-left: 0;
+			border-left: 0;
+		}
 		.contact-layout {
-			gap: 64px;
+			gap: 56px;
 		}
 		.location-layout {
 			gap: 48px;
@@ -372,16 +404,23 @@ const schedule = [
 		.channel-detail {
 			margin-top: 10px;
 		}
+		.contact-hours {
+			margin-top: 12px;
+		}
+		.contact-hours-bar {
+			padding: 16px 20px;
+		}
+		.contact-hours-list {
+			grid-template-columns: 1fr;
+			gap: 8px;
+		}
 		.contact-layout,
 		.location-layout {
 			grid-template-columns: 1fr;
-			gap: 48px;
+			gap: 40px;
 		}
 		.contact-info h2 {
 			font-size: 33px;
-		}
-		.schedule {
-			margin-top: 30px;
 		}
 		.entrance-photo {
 			height: 350px;
