@@ -66,7 +66,7 @@ export const SERVICES = {
 			},
 			{
 				id: 'specialized-techniques',
-				title: 'Fisioterapiako Teknika Espezializatuak',
+				title: 'Teknika espezializatuak',
 				desc: '',
 				bullets: [
 					{
@@ -133,7 +133,7 @@ export const SERVICES = {
 			},
 			{
 				id: 'specialized-techniques',
-				title: 'Técnicas Especializadas de Fisioterapia',
+				title: 'Técnicas especializadas',
 				desc: '',
 				bullets: [
 					{

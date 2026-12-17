@@ -27,7 +27,7 @@ const eu = lang === 'eu';
 			{paths.map((path, i) => <a
 				href={`/${lang}/${path}`}
 				aria-current={
-					Astro.url.pathname === `/${lang}/${path}` ? 'page' : undefined
+					Astro.url.pathname.startsWith(`/${lang}/${path}`) ? 'page' : undefined
 				}
 			>
 				{c.nav[i]}
@@ -86,7 +86,9 @@ const eu = lang === 'eu';
 							href={`/${lang}/${path}`}
 							data-reveal
 							aria-current={
-								Astro.url.pathname === `/${lang}/${path}` ? 'page' : undefined
+								Astro.url.pathname.startsWith(`/${lang}/${path}`)
+									? 'page'
+									: undefined
 							}
 						>
 							<span>0{i + 1}</span>

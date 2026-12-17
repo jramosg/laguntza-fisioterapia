@@ -17,8 +17,7 @@ import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
 
-// One page per entry in src/config/treatments.ts, in both languages. The
-// hand-written service pages next to this file take priority over this route.
+// One page per entry in src/config/treatments.ts, in both languages.
 export function getStaticPaths() {
 	return getStaticLangPaths().flatMap(({ params }) =>
 		treatments.map(treatment => ({
@@ -49,15 +48,18 @@ const seo = {
 	]
 };
 
-const faqSchema = {
-	'@context': 'https://schema.org',
-	'@type': 'FAQPage',
-	mainEntity: c.faq.map(({ q, a }) => ({
-		'@type': 'Question',
-		name: q,
-		acceptedAnswer: { '@type': 'Answer', text: a }
-	}))
-};
+const faqSchema =
+	c.faq.length > 0
+		? {
+				'@context': 'https://schema.org',
+				'@type': 'FAQPage',
+				mainEntity: c.faq.map(({ q, a }) => ({
+					'@type': 'Question',
+					name: q,
+					acceptedAnswer: { '@type': 'Answer', text: a }
+				}))
+			}
+		: null;
 ---
 
 <Layout {seo}>
@@ -66,11 +68,13 @@ const faqSchema = {
 		name={c.heroTitle}
 		description={c.seoDescription}
 	/>
-	<script
-		slot="head"
-		type="application/ld+json"
-		set:html={JSON.stringify(faqSchema)}
-	/>
+	{faqSchema && (
+		<script
+			slot="head"
+			type="application/ld+json"
+			set:html={JSON.stringify(faqSchema)}
+		/>
+	)}
 	<SectionHero
 		id={`${treatment.slug}-hero`}
 		image={treatment.image}
@@ -97,20 +101,30 @@ const faqSchema = {
 
 			<ClinicalCareNotice {lang} />
 
-			<ServiceStepper title={c.sessionTitle} items={c.session} />
+			{c.session.length > 0 && (
+				<ServiceStepper title={c.sessionTitle} items={c.session} />
+			)}
 
-			<ServiceGridSection title={c.forWhomTitle} items={c.forWhom} />
+			<ServiceGridSection
+				title={c.forWhomTitle}
+				items={c.forWhom}
+				columns={treatment.forWhomColumns}
+			/>
 
 			<ServiceBenefits title={c.goalsTitle} benefits={c.goals} />
 
-			<ServiceTextSection title={c.safetyTitle} paragraphs={c.safety} />
+			{c.safety.length > 0 && (
+				<ServiceTextSection title={c.safetyTitle} paragraphs={c.safety} />
+			)}
 
-			<FAQ
-				id={`${treatment.slug}-faq-title`}
-				title={c.faqTitle}
-				items={c.faq}
-				compact
-			/>
+			{c.faq.length > 0 && (
+				<FAQ
+					id={`${treatment.slug}-faq-title`}
+					title={c.faqTitle}
+					items={c.faq}
+					compact
+				/>
+			)}
 
 			<RelatedServices current={treatment.slug} />
 
@@ -122,13 +136,36 @@ const faqSchema = {
 </Layout>
 
 <style>
-	.service-page {
-		padding-top: var(--s6);
-		padding-bottom: var(--s6);
+	:global(.service-page) {
+		padding-block: 90px;
 	}
 
 	.service-content {
-		max-width: 900px;
+		max-width: 1120px;
 		margin: 0 auto;
+	}
+
+	.service-content > :global(* + *) {
+		margin-top: 72px;
+	}
+
+	.service-content :global(:is(h2, h3)) {
+		color: var(--lf-ink);
+	}
+
+	@media (max-width: 1100px) {
+		.service-content {
+			max-width: none;
+		}
+	}
+
+	@media (max-width: 760px) {
+		:global(.service-page) {
+			padding-block: 64px;
+		}
+
+		.service-content > :global(* + *) {
+			margin-top: 52px;
+		}
 	}
 </style>

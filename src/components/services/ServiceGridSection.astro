@@ -36,51 +36,60 @@ const { title, items, columns = 2, id } = Astro.props;
 
 <style>
 	.service-grid-section {
-		margin-bottom: var(--s8);
+		margin: 0;
 	}
 
 	.service-grid-section h2 {
-		color: var(--theme-primary);
-		margin-bottom: var(--s5);
-		text-align: center;
+		color: var(--lf-ink);
+		margin-bottom: 36px;
+		text-align: left;
 	}
 
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(var(--grid-cols), 1fr);
-		gap: var(--s4);
+		gap: 0 40px;
 	}
 
 	.item-card {
-		background: var(--theme-surface-1);
-		padding: var(--s5);
-		border-radius: calc(var(--theme-shape-radius) / 2);
-		border-left: 4px solid var(--theme-primary);
+		background: none;
+		border: 0;
+		border-top: 1px solid var(--lf-line);
+		border-radius: 0;
+		padding: 28px 0;
+		box-shadow: none;
 		text-decoration: none;
 		color: inherit;
 		transition:
-			transform var(--theme-transition),
-			box-shadow var(--theme-transition);
+			transform 0.2s var(--lf-ease),
+			color 0.2s var(--lf-ease);
 	}
 
 	.item-card--link:hover {
-		transform: translateY(-4px);
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+		color: var(--lf-teal);
+		box-shadow: none;
+		transform: translateX(4px);
 	}
 
 	.item-card h3 {
-		color: var(--theme-primary-dark);
+		color: var(--lf-ink);
 		margin-bottom: var(--s2);
-		font-size: var(--font-size-md);
+		font-size: 24px;
+		letter-spacing: -0.04em;
+	}
+
+	.item-card--link:hover h3 {
+		color: var(--lf-teal);
 	}
 
 	.item-card p {
-		color: var(--theme-on-surface-1);
-		line-height: 1.6;
+		color: var(--lf-muted);
+		font-size: 15px;
+		line-height: 1.8;
 		margin: 0;
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 760px) {
 		.grid {
 			grid-template-columns: 1fr;
 		}

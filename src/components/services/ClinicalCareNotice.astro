@@ -33,24 +33,30 @@ const aboutUrl = `/${lang}/about/`;
 
 <style>
 	.clinical-care-notice {
-		margin: var(--s7) 0;
-		padding: var(--s5);
-		border: 1px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);
-		border-radius: var(--theme-shape-radius);
-		background: color-mix(in srgb, var(--theme-primary) 6%, transparent);
+		background: none;
+		border: 0;
+		border-block: 1px solid var(--lf-line);
+		border-radius: 0;
+		padding: 30px 0;
+		margin: 0;
 	}
 
 	.clinical-care-notice h2 {
 		margin: 0 0 var(--s3);
-		color: var(--theme-primary-dark);
+		color: var(--lf-ink);
+		font-size: 18px;
+		letter-spacing: -0.02em;
 	}
 
 	.clinical-care-notice p {
 		margin: var(--s2) 0 0;
+		font-size: 13px;
 		line-height: 1.6;
+		color: var(--lf-muted);
 	}
 
 	.clinical-care-notice a {
 		font-weight: 600;
+		color: var(--lf-teal);
 	}
 </style>

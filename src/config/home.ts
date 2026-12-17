@@ -188,7 +188,7 @@ export const home = {
 		footerCredits: 'Web diseinua eta garapena',
 		menu: 'Menua ireki',
 		close: 'Menua itxi',
-		nav: ['Zerbitzuak', 'Jokin', 'Kontsulta', 'Kontaktua'],
+		nav: ['Zerbitzuak', 'Niri buruz', 'Kontsulta', 'Kontaktua'],
 		languageLabel: 'Hizkuntza',
 		homeLabel: 'Laguntza · Hasiera'
 	},
@@ -379,7 +379,7 @@ export const home = {
 		footerCredits: 'Diseño y desarrollo web',
 		menu: 'Abrir menú',
 		close: 'Cerrar menú',
-		nav: ['Servicios', 'Jokin', 'La consulta', 'Contacto'],
+		nav: ['Servicios', 'Sobre mí', 'La consulta', 'Contacto'],
 		languageLabel: 'Idioma',
 		homeLabel: 'Laguntza · Inicio'
 	}

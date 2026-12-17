@@ -51,17 +51,20 @@ const {
 
 <style>
 	.faq {
-		padding: var(--s9) 0;
+		padding-block: 80px;
 	}
 	.faq--compact {
 		padding: 0;
-		margin-bottom: var(--s8);
+		margin-bottom: 0;
+	}
+	.faq :global(.content__container) {
+		width: 100%;
 	}
 	.faq--compact :global(.faq__container--compact) {
 		padding: 0;
 	}
 	.faq--compact .faq__title {
-		color: var(--theme-primary);
+		color: var(--lf-ink);
 	}
 	.faq__title {
 		font-size: var(--font-size-xl);
@@ -69,33 +72,35 @@ const {
 		letter-spacing: -0.02em;
 		line-height: 1.1;
 		margin: 0 0 var(--s6);
+		color: var(--lf-ink);
 	}
 	.faq__list {
 		display: flex;
 		flex-direction: column;
-		gap: var(--s3);
 	}
 	.faq__item {
-		border: 1px solid var(--theme-outline, rgba(0, 0, 0, 0.12));
-		border-radius: var(--theme-shape-radius, 1rem);
-		background: var(--theme-bg);
-		transition:
-			border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-			background 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+		border: 0;
+		border-top: 1px solid var(--lf-line);
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+	}
+	.faq__item:last-child {
+		border-bottom: 1px solid var(--lf-line);
 	}
 	.faq__item[open] {
-		border-color: var(--theme-primary);
-		background: var(--theme-surface-1, #f2f2f2);
+		background: none;
 	}
 	.faq__q {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--s4);
-		padding: var(--s4) var(--s5);
+		padding: 24px 0;
 		min-height: 44px;
-		font-size: var(--font-size-base);
+		font-size: 16px;
 		font-weight: 600;
+		color: var(--lf-ink);
 		cursor: pointer;
 		list-style: none;
 	}
@@ -104,25 +109,24 @@ const {
 	}
 	.faq__icon {
 		flex-shrink: 0;
-		color: var(--theme-primary);
-		transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+		color: var(--lf-teal);
+		transition: transform 0.3s var(--lf-ease);
 	}
 	.faq__item[open] .faq__icon {
 		transform: rotate(180deg);
 	}
 	.faq__a {
 		margin: 0;
-		padding: 0 var(--s5) var(--s5);
-		font-size: var(--font-size-base);
+		padding: 0 0 28px;
+		font-size: 15px;
 		line-height: 1.6;
+		color: var(--lf-muted);
 	}
 	.faq__q:focus-visible {
-		outline: 2px solid var(--theme-primary);
+		outline: 2px solid var(--lf-teal);
 		outline-offset: 2px;
-		border-radius: var(--theme-shape-radius, 1rem);
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.faq__item,
 		.faq__icon {
 			transition: none;
 		}

@@ -91,21 +91,21 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 		display: block;
 		height: 100%;
 		width: 100%;
-		border-radius: var(--theme-shape-radius);
+		border-radius: var(--lf-radius-shape);
 		z-index: 1;
 	}
 	.leaflet-attribution {
 		text-align: right;
 		font-size: var(--font-size-sm);
-		color: var(--theme-text-secondary);
+		color: var(--lf-muted);
 		margin-top: 0.25rem;
 		position: absolute;
-		background-color: var(--theme-bg);
+		background-color: var(--lf-paper);
 		margin-top: -1rem;
 		margin-left: var(--s4);
 		padding: 0 var(--s);
 		z-index: 1;
-		border-radius: var(--theme-shape-radius);
+		border-radius: var(--lf-radius-shape);
 	}
 </style>
 <style is:global>
@@ -121,21 +121,21 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 		border-radius: 24px;
 		overflow: hidden;
 		margin: 14px;
-		border-color: var(--theme-primary-200);
-		background-color: var(--theme-primary-200);
+		border-color: var(--lf-map-control-border);
+		background-color: var(--lf-map-control-border);
 	}
 
 	a.leaflet-control-zoom-in,
 	a.leaflet-control-zoom-out {
-		background-color: var(--theme-primary-100);
-		color: var(--theme-primary-800, #234652);
-		border-color: var(--theme-primary-800, #234652);
+		background-color: var(--lf-map-control-bg);
+		color: var(--lf-map-control-fg);
+		border-color: var(--lf-map-control-fg);
 	}
 
 	a.leaflet-control-zoom-in:hover,
 	a.leaflet-control-zoom-out:hover {
-		background-color: var(--theme-primary-800, #234652);
-		color: #fff;
-		border-color: var(--theme-primary-100);
+		background-color: var(--lf-map-control-hover-bg);
+		color: var(--lf-map-control-hover-fg);
+		border-color: var(--lf-map-control-bg);
 	}
 </style>

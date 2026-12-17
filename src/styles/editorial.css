@@ -4,17 +4,46 @@ body.laguntza-interior {
 	--lf-paper: #fbfbf8;
 	--lf-ink: #263432;
 	--lf-muted: #56665f;
-	--lf-text-muted: var(--lf-muted);
 	--lf-line: #263b342b;
 	--lf-teal: #37697a;
+	--lf-teal-action: #37697a;
+	--lf-teal-soft: #6fa6b7;
 	--lf-orange: #e8944a;
 	--lf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+	--lf-text-primary: var(--lf-ink);
+	--lf-text-muted: var(--lf-muted);
+	--lf-text-accent: var(--lf-teal);
+	--lf-surface-paper: var(--lf-paper);
+	--lf-surface-soft: #eef1eb;
+	--lf-surface-accent: #dce7e6;
+	--lf-surface-header: #fbfbf8f2;
+	--lf-surface-dark: #0a0e10;
+	--lf-surface-dark-overlay: #0a0e108c;
+	--lf-surface-dark-label: #0a0e10c7;
+	--lf-border: var(--lf-line);
+	--lf-border-strong: #a4b6b0;
+	--lf-footer-bg: #234652;
+	--lf-on-dark: #f5f6f3;
+	--lf-on-dark-muted: #d7ddda;
+	--lf-on-dark-subtle: #bdd0d5;
+	--lf-on-dark-fg-muted: #f5f6f3b3;
+	--lf-on-dark-line: #ffffff24;
+	--lf-on-dark-pill: #ffffff14;
+	--lf-warm-text: #f2b177;
+	--lf-map-control-bg: #e3eef2;
+	--lf-map-control-border: #cbe0e8;
+	--lf-map-control-fg: #234652;
+	--lf-map-control-hover-bg: #234652;
+	--lf-map-control-hover-fg: #fbfbf8;
+	--lf-radius-shape: clamp(1rem, 2rem, 3rem);
+	--lf-shadow-lg:
+		0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 	--theme-bg: var(--lf-paper);
 	--theme-on-bg: var(--lf-ink);
-	--theme-surface-1: #eef1eb;
+	--theme-surface-1: var(--lf-surface-soft);
 	--theme-on-surface-1: var(--lf-ink);
-	--theme-primary-container: #dce7e6;
-	--theme-primary-container-alt: #eef1eb;
+	--theme-primary-container: var(--lf-surface-accent);
+	--theme-primary-container-alt: var(--lf-surface-soft);
 	--theme-on-primary-container: var(--lf-ink);
 	--theme-text-secondary: var(--lf-muted);
 	--theme-outline: #cfd7d0;
@@ -41,6 +70,8 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	--lf-muted: #b6c4bd;
 	--lf-line: #a3c6d33b;
 	--lf-teal: #a3c6d3;
+	--lf-teal-action: #37697a;
+	--lf-teal-soft: #a3c6d3;
 	--lf-text-primary: #e6eeea;
 	--lf-text-muted: #b6c4bd;
 	--lf-text-accent: #a3c6d3;
@@ -57,6 +88,11 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	--lf-success-surface: #1c352d;
 	--lf-error-surface: #3e2824;
 	--lf-error-text: #ffb49f;
+	--lf-map-control-bg: #18282e;
+	--lf-map-control-border: #6d8b90;
+	--lf-map-control-fg: #e6eeea;
+	--lf-map-control-hover-bg: #a3c6d3;
+	--lf-map-control-hover-fg: #111d22;
 	--theme-primary: #a3c6d3;
 	--theme-surface-1: #18282e;
 	--theme-primary-container: #20383f;
@@ -247,197 +283,6 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	box-shadow: 0 4px 18px #0a0e1020;
 	font-size: 13px;
 }
-/* Detailed treatment pages share the same typographic and spacing rhythm. */
-.laguntza-interior #page .service-page {
-	padding-block: 90px;
-}
-.laguntza-interior #page .service-content {
-	max-width: 1120px;
-}
-.laguntza-interior #page .service-content > * + * {
-	margin-top: 72px;
-}
-.laguntza-interior #page .service-content :is(h2, h3) {
-	color: var(--lf-ink);
-}
-.laguntza-interior #page .service-intro {
-	gap: 64px;
-	grid-template-columns: 1.15fr 1fr;
-	margin: 0;
-}
-.laguntza-interior #page .service-intro__text h2 {
-	margin-bottom: 28px;
-}
-.laguntza-interior #page .service-intro__text p {
-	color: var(--lf-muted);
-	font-size: 16px;
-	margin: 0 0 20px;
-}
-.laguntza-interior #page .service-intro__image {
-	border-radius: 80px 20px 20px 20px;
-	overflow: hidden;
-}
-.laguntza-interior #page .service-intro__image img {
-	border-radius: 0;
-	aspect-ratio: 4/5;
-	height: 100%;
-	object-fit: cover;
-}
-.laguntza-interior #page .clinical-care-notice {
-	background: none;
-	border: 0;
-	border-block: 1px solid var(--lf-line);
-	border-radius: 0;
-	padding: 30px 0;
-	margin-bottom: 0;
-}
-.laguntza-interior #page .clinical-care-notice h2 {
-	font-size: 18px;
-	letter-spacing: -0.02em;
-}
-.laguntza-interior #page .clinical-care-notice p {
-	font-size: 13px;
-	color: var(--lf-muted);
-}
-.laguntza-interior #page .service-grid-section {
-	margin-bottom: 0;
-}
-.laguntza-interior #page .service-grid-section h2 {
-	text-align: left;
-	margin-bottom: 36px;
-}
-.laguntza-interior #page .service-grid-section .grid {
-	gap: 0 40px;
-}
-.laguntza-interior #page .item-card {
-	background: none;
-	border: 0;
-	border-top: 1px solid var(--lf-line);
-	border-radius: 0;
-	padding: 28px 0;
-	box-shadow: none;
-}
-.laguntza-interior #page .item-card h3 {
-	font-size: 24px;
-	letter-spacing: -0.04em;
-}
-.laguntza-interior #page .item-card p {
-	font-size: 15px;
-	color: var(--lf-muted);
-	line-height: 1.8;
-}
-.laguntza-interior #page .item-card--link:hover {
-	color: var(--lf-teal);
-	box-shadow: none;
-	transform: translateX(4px);
-}
-.laguntza-interior #page .service-benefits {
-	padding: 48px;
-	border-radius: 22px 80px 22px 22px;
-	background: var(--lf-surface-soft, #eef1eb);
-	margin-bottom: 0;
-}
-.laguntza-interior #page .benefits-list {
-	grid-template-columns: 1fr 1fr;
-	gap: 20px 40px;
-	margin-top: 30px;
-}
-.laguntza-interior #page .benefits-list li {
-	font-size: 15px;
-}
-.laguntza-interior #page .service-stepper {
-	margin: 0;
-}
-.laguntza-interior #page .service-stepper h2 {
-	text-align: left;
-	margin-bottom: 40px;
-}
-.laguntza-interior #page .stepper {
-	max-width: none;
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 36px 64px;
-}
-.laguntza-interior #page .step {
-	gap: 22px;
-}
-.laguntza-interior #page .step__number {
-	color: var(--lf-teal);
-	background: transparent;
-	border: 1px solid var(--lf-border-strong, #a4b6b0);
-	font-size: 14px;
-	box-shadow: none;
-}
-.laguntza-interior #page .step__line {
-	width: 1px;
-	background: var(--lf-border-strong, #a4b6b0);
-}
-.laguntza-interior #page .step__content h3 {
-	font-size: 22px;
-}
-.laguntza-interior #page .step__content p {
-	font-size: 15px;
-	line-height: 1.8;
-	color: var(--lf-muted);
-}
-.laguntza-interior #page .service-text {
-	max-width: 800px;
-	margin-bottom: 0;
-}
-.laguntza-interior #page .service-text p {
-	color: var(--lf-muted);
-	font-size: 16px;
-	margin-block: 20px;
-}
-.laguntza-interior #page .service-location {
-	padding: 36px 0;
-	text-align: left;
-	border-block: 1px solid var(--lf-line);
-	border-radius: 0;
-	background: none;
-	margin-bottom: 0;
-}
-.laguntza-interior #page .service-location h2 {
-	font-size: 25px;
-}
-.laguntza-interior #page .service-location p {
-	margin: 0;
-	font-size: 15px;
-	color: var(--lf-muted);
-	max-width: 720px;
-}
-.laguntza-interior #page .faq {
-	padding-block: 80px;
-}
-.laguntza-interior #page .faq--compact {
-	padding: 0;
-	margin-bottom: 0;
-}
-.laguntza-interior #page .faq .content__container {
-	width: 100%;
-}
-.laguntza-interior #page .faq__item {
-	border: 0;
-	border-top: 1px solid var(--lf-line);
-	border-radius: 0;
-	background: none;
-	box-shadow: none;
-}
-.laguntza-interior #page .faq__item:last-child {
-	border-bottom: 1px solid var(--lf-line);
-}
-.laguntza-interior #page .faq__item[open] {
-	background: none;
-}
-.laguntza-interior #page .faq__q {
-	font-size: 16px;
-	padding: 24px 0;
-}
-.laguntza-interior #page .faq__a {
-	padding: 0 0 28px;
-	font-size: 15px;
-	color: var(--lf-muted);
-}
 @media (max-width: 1100px) {
 	.ed-shell,
 	.laguntza-interior #page .content__container {
@@ -445,9 +290,6 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	}
 	.ed-intro {
 		gap: 56px;
-	}
-	.laguntza-interior #page .service-content {
-		max-width: none;
 	}
 }
 @media (max-width: 960px) {
@@ -487,36 +329,6 @@ html[data-theme='dark'] :is(body.laguntza-home, body.laguntza-interior) {
 	}
 	.ed-lead {
 		font-size: 24px;
-	}
-	.laguntza-interior #page .service-page {
-		padding-block: 64px;
-	}
-	.laguntza-interior #page .service-content > * + * {
-		margin-top: 52px;
-	}
-	.laguntza-interior #page .service-intro {
-		grid-template-columns: 1fr;
-		gap: 32px;
-	}
-	.laguntza-interior #page .service-intro__image {
-		order: 0;
-		max-height: 350px;
-	}
-	.laguntza-interior #page .service-intro__image img {
-		aspect-ratio: 4/3;
-	}
-	.laguntza-interior #page .service-benefits {
-		padding: 28px;
-	}
-	.laguntza-interior #page .benefits-list,
-	.laguntza-interior #page .stepper {
-		grid-template-columns: 1fr;
-	}
-	.laguntza-interior #page .service-grid-section .grid {
-		grid-template-columns: 1fr;
-	}
-	.laguntza-interior #page .faq .content__container {
-		width: 100%;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
