@@ -243,7 +243,8 @@ test('all twelve bilingual service routes include localized treatment context in
 			'fisioterapia-deportiva-gipuzkoa',
 			'Kirol-fisioterapia',
 			'Fisioterapia deportiva'
-		]
+		],
+		['neuromodulacion-gipuzkoa', 'Neuromodulazioa', 'Neuromodulación']
 	];
 
 	for (const [slug, euLabel, esLabel] of serviceExpectations) {
@@ -310,6 +311,131 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 		assert.ok(
 			html.includes(`data-fallback="${genericMessage}"`),
 			`Expected generic AskBar fallback on ${path}`
+		);
+	}
+});
+
+test('services catalog deduplicates modalities, renders the 8-link symptom bar, and links all 3 specialized techniques', async () => {
+	const expectations = [
+		{
+			lang: 'es',
+			symptomLabel: 'Motivos de consulta habituales',
+			techniques: [
+				['Punción Seca', '/es/services/puncion-seca-gipuzkoa/'],
+				['Neuromodulación', '/es/services/neuromodulacion-gipuzkoa/'],
+				[
+					'Fisioterapia deportiva',
+					'/es/services/fisioterapia-deportiva-gipuzkoa/'
+				]
+			],
+			disallowedInSpecialized: ['Terapia Manual', 'Osteopatía']
+		},
+		{
+			lang: 'eu',
+			symptomLabel: 'Kontsultara etortzeko ohiko arrazoiak',
+			techniques: [
+				['Puntzio lehorra', '/eu/services/puncion-seca-gipuzkoa/'],
+				['Neuromodulazioa', '/eu/services/neuromodulacion-gipuzkoa/'],
+				['Kirol-fisioterapia', '/eu/services/fisioterapia-deportiva-gipuzkoa/']
+			],
+			disallowedInSpecialized: ['Terapia manuala', 'Osteopatia']
+		}
+	];
+
+	for (const {
+		lang,
+		symptomLabel,
+		techniques,
+		disallowedInSpecialized
+	} of expectations) {
+		const response = await fetch(`${base}/${lang}/services/`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+
+		// Symptom bar renders with all 8 links
+		assert.ok(
+			html.includes(symptomLabel),
+			`Expected symptom bar label on /${lang}/services/`
+		);
+		const symptomSection = html.match(
+			/<section[^>]*class="[^"]*symptom-bar--services[^"]*"[^>]*>[\s\S]*?<\/section>/
+		);
+		assert.ok(
+			symptomSection,
+			`Expected symptom-bar--services section on /${lang}/services/`
+		);
+		const symptomLinks = symptomSection[0].match(
+			/<a\s+href="\/(?:es|eu)\/services\/[^"]+"/g
+		);
+		assert.equal(
+			symptomLinks?.length,
+			8,
+			`Expected 8 symptom links on /${lang}/services/`
+		);
+
+		// Specialized techniques section has exactly 3 linked cards and no duplicates
+		const specializedSection = html.match(
+			/<section[^>]*id="specialized-techniques"[^>]*>[\s\S]*?<\/section>/
+		);
+		assert.ok(
+			specializedSection,
+			`Expected specialized-techniques section on /${lang}/services/`
+		);
+		const articles = specializedSection[0].match(/<article\b/g);
+		assert.equal(
+			articles?.length,
+			3,
+			`Expected 3 specialized technique cards on /${lang}/services/`
+		);
+		for (const [title, href] of techniques) {
+			assert.ok(
+				specializedSection[0].includes(`href="${href}"`),
+				`Expected specialized technique link ${href} on /${lang}/services/`
+			);
+			assert.ok(
+				specializedSection[0].includes(title),
+				`Expected specialized technique title ${title} on /${lang}/services/`
+			);
+		}
+		for (const duplicate of disallowedInSpecialized) {
+			assert.ok(
+				!specializedSection[0].includes(`>${duplicate}<`) &&
+					!specializedSection[0].includes(`${duplicate}\n`),
+				`Did not expect duplicate modality "${duplicate}" in specialized-techniques on /${lang}/services/`
+			);
+		}
+	}
+});
+
+test('fisioterapia-gipuzkoa links card 4 to puncion-seca-gipuzkoa and renders RelatedServices including neuromodulacion-gipuzkoa', async () => {
+	for (const [lang, relatedTitle] of [
+		['es', 'Otros servicios de fisioterapia'],
+		['eu', 'Beste fisioterapia zerbitzu batzuk']
+	]) {
+		const response = await fetch(
+			`${base}/${lang}/services/fisioterapia-gipuzkoa/`
+		);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+
+		assert.ok(
+			html.includes(`href="/${lang}/services/puncion-seca-gipuzkoa/"`),
+			`Expected link to puncion-seca-gipuzkoa on /${lang}/services/fisioterapia-gipuzkoa/`
+		);
+		assert.ok(
+			html.includes(relatedTitle),
+			`Expected RelatedServices heading on /${lang}/services/fisioterapia-gipuzkoa/`
+		);
+		assert.ok(
+			html.includes(`href="/${lang}/services/neuromodulacion-gipuzkoa/"`),
+			`Expected neuromodulacion-gipuzkoa in RelatedServices on /${lang}/services/fisioterapia-gipuzkoa/`
+		);
+		// RelatedServices should exclude the current page (fisioterapia-gipuzkoa)
+		const relatedIndex = html.indexOf(relatedTitle);
+		const relatedSlice = html.slice(relatedIndex, relatedIndex + 3000);
+		assert.ok(
+			!relatedSlice.includes(`href="/${lang}/services/fisioterapia-gipuzkoa/"`),
+			`Did not expect self-link in RelatedServices on /${lang}/services/fisioterapia-gipuzkoa/`
 		);
 	}
 });
