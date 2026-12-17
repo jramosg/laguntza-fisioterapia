@@ -31,3 +31,7 @@ export function getServiceBookingUrl(
 		getServiceBookingMessage(lang, serviceOrPath)
 	);
 }
+
+export function getWhatsAppBookingUrl(lang: BookingLang): string {
+	return getServiceBookingUrl(lang);
+}
