@@ -66,6 +66,8 @@ const fallback = topic
 )}
 
 <script>
+	import { trackOutboundClick } from '@lib/analytics';
+
 	// Without this script a `[data-ask]` form still works as a plain GET to
 	// wa.me; the floating bar simply stays hidden.
 	const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
@@ -87,6 +89,12 @@ const fallback = topic
 				const message = text
 					? `${form.dataset.greeting} ${text}`
 					: form.dataset.fallback || '';
+				trackOutboundClick({
+					channel: 'whatsapp',
+					placement: form.hasAttribute('data-ask-hero')
+						? 'hero_ask_bar'
+						: 'floating_ask_bar'
+				});
 				window.open(
 					`${form.action}?text=${encodeURIComponent(message)}`,
 					'_blank',

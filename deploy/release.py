@@ -13,6 +13,7 @@ import tempfile
 import time
 from pathlib import Path
 from html.parser import HTMLParser
+from urllib.parse import urlparse
 
 TARGETS = {
     "test": ("test.laguntzafisioterapia.com", "/var/www/laguntza-fisioterapia", "/etc/nginx/sites-enabled/laguntza-fisioterapia"),
@@ -79,10 +80,16 @@ def content_security_policy(client):
             self.active = False
             self.body = []
             self.hashes = set()
+            self.analytics_origins = set()
 
         def handle_starttag(self, tag, attributes):
             attrs = dict(attributes)
             if tag == 'script':
+                src = attrs.get('src')
+                if src and 'data-analytics-script' in attrs:
+                    parsed = urlparse(src)
+                    if parsed.scheme in ('https', 'http') and parsed.netloc:
+                        self.analytics_origins.add(f"{parsed.scheme}://{parsed.netloc}")
                 self.active = 'src' not in attrs and attrs.get('type', '').lower() in ('', 'module', 'text/javascript', 'application/javascript')
                 self.body = []
 
@@ -99,15 +106,17 @@ def content_security_policy(client):
     scripts = Scripts()
     for page in client.rglob('*.html'):
         scripts.feed(page.read_text())
+    script_sources = ["'self'", *sorted(scripts.analytics_origins), *sorted(scripts.hashes)]
+    connect_sources = ["'self'", *sorted(scripts.analytics_origins)]
     # ClientRouter, GSAP and Leaflet need dynamic inline styles; scripts do not
     # need unsafe-inline or unsafe-eval. Keep the theme bootstrap hash allowed.
     return "; ".join([
         "default-src 'self'", "base-uri 'none'", "object-src 'none'",
         "frame-ancestors 'none'", "form-action 'self'",
-        "script-src 'self' " + ' '.join(sorted(scripts.hashes)),
+        "script-src " + ' '.join(script_sources),
         "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob: https://tile.openstreetmap.org",
-        "font-src 'self'", "connect-src 'self'", "frame-src 'none'",
+        "font-src 'self'", "connect-src " + ' '.join(connect_sources), "frame-src 'none'",
         "worker-src 'self' blob:", "upgrade-insecure-requests",
     ])
 

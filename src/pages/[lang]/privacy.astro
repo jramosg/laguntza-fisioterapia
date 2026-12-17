@@ -1,5 +1,7 @@
 ---
 import LegalDocument from '@layouts/LegalDocument.astro';
+import { ANALYTICS_SCRIPT_URL } from 'astro:env/server';
+import { getExternalAnalyticsHost } from '@lib/analytics-config';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import { Address, Email } from '@config/company';
 export function getStaticPaths() {
@@ -8,6 +10,7 @@ export function getStaticPaths() {
 const lang = getLangFromUrl(Astro.url);
 const eu = lang === 'eu';
 const title = eu ? 'Pribatutasuna' : 'Privacidad';
+const externalAnalyticsHost = getExternalAnalyticsHost(ANALYTICS_SCRIPT_URL);
 
 const sections = [
 	{ id: 'controller', label: eu ? 'Arduraduna' : 'Responsable' },
@@ -131,12 +134,21 @@ const updated = eu
 	</section>
 	<section id="preferences" aria-labelledby="preferences-title">
 		<h2 id="preferences-title">
-			{eu ? 'Hobespenak eta mapa' : 'Preferencias y mapa'}
+			{eu ? 'Hobespenak, neurketa eta mapa' : 'Preferencias, medición y mapa'}
 		</h2>
 		<p>
 			{eu
 				? 'Eskuz aukeratutako hizkuntza urtebetez gordetzen dugu cookie batean. Argitasun- edo iluntasun-hobespena nabigatzailean gordetzen da, aldatu edo gunearen datuak ezabatu arte. Ez dugu publizitate- edo analitika-cookierik erabiltzen.'
 				: 'Guardamos la elección manual de idioma durante un año en una cookie. La preferencia de modo claro u oscuro queda en el navegador hasta que la cambies o borres los datos del sitio. No usamos cookies publicitarias ni analíticas.'}
+		</p>
+		<p>
+			{eu
+				? externalAnalyticsHost
+					? `Webgunearen erabilera orokorra eta harremanetarako kanalen klikak ulertzeko, cookierik gabeko neurketa agregatua erabiltzen dugu (${externalAnalyticsHost} kanpo-hornitzailearen bidez). Saioan zehar sarrera-orria, jatorrizko domeinua eta kanpaina-parametroak soilik gordetzen dira nabigatzaileko sessionStorage biltegian, cookierik sortu gabe. Ez zaio inoiz neurketa-zerbitzuari izenik, posta elektronikorik, telefonorik, mezu-testurik edo osasun-daturik bidaltzen.`
+					: 'Webgunearen erabilera orokorra eta harremanetarako kanalen klikak ulertzeko, cookierik gabeko neurketa agregatua erabil dezakegu. Saioan zehar sarrera-orria, jatorrizko domeinua eta kanpaina-parametroak soilik gordetzen dira nabigatzaileko sessionStorage biltegian, cookierik sortu gabe. Ez zaio inoiz neurketa-zerbitzuari izenik, posta elektronikorik, telefonorik, mezu-testurik edo osasun-daturik bidaltzen.'
+				: externalAnalyticsHost
+					? `Para entender el uso general de la web y los clics en canales de contacto, utilizamos medición agregada sin cookies alojada externamente en ${externalAnalyticsHost}. Durante la sesión solo se guardan en sessionStorage del navegador la página de entrada, el dominio referente y los parámetros de campaña, sin instalar cookies. Nunca se envían a la analítica nombres, correos, teléfonos, textos de mensajes ni datos de salud.`
+					: 'Para entender el uso general de la web y los clics en canales de contacto, podemos utilizar medición agregada sin cookies. Durante la sesión solo se guardan en sessionStorage del navegador la página de entrada, el dominio referente y los parámetros de campaña, sin instalar cookies. Nunca se envían a la analítica nombres, correos, teléfonos, textos de mensajes ni datos de salud.'}
 		</p>
 		<p>
 			{eu
