@@ -1,9 +1,15 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { home } from '@config/home';
-import { WhatsApp, Phone } from '@config/company';
+import {
+	ClinicSchedule,
+	ClinicScheduleNote,
+	Phone,
+	WhatsApp
+} from '@config/company';
 import { getLangFromUrl } from '@i18n/utils';
 import { getServiceBookingUrl } from '@lib/service-booking';
+import { extractServiceSlug } from '@lib/whatsapp-booking';
 interface Props {
 	contained?: boolean;
 	title?: string;
@@ -14,6 +20,12 @@ const { contained = false, title, text, service } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
 const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
+const serviceSlug = extractServiceSlug(service ?? Astro.url);
+const contactFormUrl = serviceSlug
+	? `/${lang}/contact/?service=${encodeURIComponent(serviceSlug)}#contacto-form`
+	: `/${lang}/contact/#contacto-form`;
+const schedule = ClinicSchedule[lang];
+const scheduleNote = ClinicScheduleNote[lang];
 ---
 
 <section class:list={['next-step', { 'next-step--contained': contained }]}>
@@ -26,6 +38,16 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 						? 'Zure hurrengo pausoa, elkarrekin.'
 						: 'Tu siguiente paso, juntos.')}
 			</h2>
+			<div class="next-hours" aria-label={c.visitHoursLabel}>
+				<p class="next-hours-label">{c.visitHoursLabel}</p>
+				<dl>
+					{schedule.map(row => <div>
+						<dt>{row.days}</dt>
+						<dd>{row.times}</dd>
+					</div>)}
+				</dl>
+				<p class="next-hours-note">{scheduleNote}</p>
+			</div>
 		</div>
 		<div>
 			<p>{text || c.contactText}</p>
@@ -44,6 +66,12 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 			</a>
 			<a class="next-phone" href={WhatsApp.urlCall}>
 				{WhatsApp.name}
+				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+			</a>
+			<a class="next-form-link" href={contactFormUrl}>
+				{lang === 'eu'
+					? 'Edo eskatu hitzordua formulario bidez'
+					: 'O solicita cita desde el formulario'}
 				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 			</a>
 			<small>{c.contactNote}</small>
@@ -99,6 +127,64 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 	.next-phone svg {
 		width: 19px;
 		height: 19px;
+	}
+	.next-form-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		margin-top: 8px;
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--lf-text-accent, #37697a);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.next-form-link svg {
+		width: 15px;
+		height: 15px;
+		flex-shrink: 0;
+	}
+	.next-hours {
+		margin-top: 28px;
+		padding-top: 18px;
+		border-top: 1px solid var(--lf-line, #263b342b);
+		max-width: 480px;
+	}
+	.next-hours-label {
+		margin: 0 0 10px;
+		font-size: 10px;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--lf-text-muted, #63726b);
+	}
+	.next-hours dl {
+		display: grid;
+		gap: 6px;
+		margin: 0;
+	}
+	.next-hours dl > div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 4px 16px;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+	.next-hours dt {
+		font-weight: 500;
+		color: var(--lf-text-primary, #263432);
+	}
+	.next-hours dd {
+		margin: 0;
+		color: var(--lf-text-muted, #5c6b64);
+	}
+	.next-hours-note {
+		margin: 10px 0 0;
+		font-size: 11px;
+		color: var(--lf-text-muted, #5c6b64);
 	}
 	small {
 		display: block;

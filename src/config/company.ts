@@ -24,6 +24,22 @@ export const WhatsApp = {
 	urlCall: 'tel:+34688734113'
 };
 
+export {
+	ClinicSchedule,
+	ClinicScheduleNote,
+	ConsultationServices,
+	PreferredTimeWindows,
+	consultationServiceSlugs,
+	formatClinicScheduleText,
+	getConsultationServiceLabel,
+	getPreferredTimeWindowLabel,
+	preferredTimeWindowIds,
+	type ClinicScheduleRow,
+	type ConsultationServiceSlug,
+	type PreferredTimeWindowId,
+	type ScheduleLang
+} from './schedule';
+
 export const sectionImages = {
 	'assessment-diagnosis': Interview,
 	'exercise-prevention': Prevention,

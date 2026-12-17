@@ -5,13 +5,14 @@ import { Icon } from 'astro-icon/components';
 import ThemeSwitcher from '@components/theme-switcher/ThemeSwitcher.astro';
 import { getLangFromUrl, switchLanguage } from '@i18n/utils';
 import { home } from '@config/home';
-import { WhatsApp } from '@config/company';
+import { getServiceBookingUrl } from '@lib/service-booking';
 
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
 const paths = ['services/', 'about/', 'consulta/', 'contact/'];
-const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const bookingUrl = getServiceBookingUrl(lang, Astro.url);
 const eu = lang === 'eu';
+const mobileBookLabel = eu ? 'Hitzordua' : c.book;
 ---
 
 <header class="editorial-header">
@@ -50,8 +51,12 @@ const eu = lang === 'eu';
 				href={bookingUrl}
 				target="_blank"
 				rel="noopener noreferrer"
+				aria-label={c.book}
 			>
-				{c.book}
+				<span class="header-book-full">{c.book}</span>
+				<span class="header-book-compact" aria-hidden="true">
+					{mobileBookLabel}
+				</span>
 				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 			</a>
 			<laguntza-navigation>
@@ -205,9 +210,14 @@ const eu = lang === 'eu';
 		border-radius: 50px;
 		font-size: 13px;
 		font-weight: 600;
+		white-space: nowrap;
+		flex-shrink: 0;
 		transition:
 			background 200ms,
 			border-color 200ms;
+	}
+	.header-book-compact {
+		display: none;
 	}
 	.header-book:hover {
 		background: #e8944a;
@@ -235,18 +245,36 @@ const eu = lang === 'eu';
 	}
 	@media (max-width: 960px) {
 		.header-inner {
-			height: 80px;
-			padding-inline: 24px;
+			height: 76px;
+			padding-inline: 20px;
+			gap: 12px;
 		}
 		.brand {
-			width: 142px;
+			width: 132px;
 		}
-		.desktop-nav,
-		.header-book {
+		.desktop-nav {
 			display: none;
 		}
 		.header-actions {
 			gap: 8px;
+			min-width: 0;
+		}
+		.header-book {
+			min-height: 44px;
+			padding: 0 14px;
+			gap: 6px;
+			background: #e8944a;
+			border-color: #e8944a;
+			color: #202e30;
+			font-size: 12px;
+		}
+		.header-book:hover {
+			background: #f2a35e;
+			border-color: #f2a35e;
+		}
+		.header-book :global(svg) {
+			width: 14px;
+			height: 14px;
 		}
 		laguntza-navigation {
 			display: block;
@@ -255,14 +283,15 @@ const eu = lang === 'eu';
 			display: inline-flex;
 			align-items: center;
 			min-height: 44px;
-			padding: 0 20px;
+			padding: 0 16px;
 			border: 0;
 			border-radius: 50px;
 			background: var(--lf-text-primary, #202e30);
 			color: var(--lf-surface-paper, #fbfbf8);
 			font: inherit;
-			font-size: 13px;
+			font-size: 12px;
 			font-weight: 600;
+			white-space: nowrap;
 			cursor: pointer;
 			transition: transform 200ms var(--menu-ease);
 		}
@@ -370,22 +399,40 @@ const eu = lang === 'eu';
 		font-weight: 500;
 		letter-spacing: -0.02em;
 	}
-	@media (max-width: 380px) {
+	@media (max-width: 520px) {
 		.header-inner {
-			padding-inline: 18px;
-			gap: 10px;
+			padding-inline: 12px;
+			gap: 8px;
 		}
 		.brand {
-			width: 112px;
+			width: 104px;
 		}
 		.header-actions {
-			gap: 4px;
+			gap: 6px;
 		}
-		.menu-trigger {
-			padding-inline: 16px;
+		.languages {
+			gap: 0;
 		}
 		.languages a {
-			width: 44px;
+			width: 34px;
+			min-height: 44px;
+			font-size: 11px;
+		}
+		.header-book {
+			padding: 0 12px;
+			font-size: 12px;
+		}
+		.header-book-full {
+			display: none;
+		}
+		.header-book-compact {
+			display: inline;
+		}
+		.header-book :global(svg) {
+			display: none;
+		}
+		.menu-trigger {
+			padding-inline: 12px;
 		}
 	}
 </style>

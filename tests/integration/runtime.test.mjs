@@ -314,6 +314,66 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('the action accepts phone-only submissions with service and preferred windows and rejects missing contact methods', async () => {
+	const phoneOnly = makeForm();
+	phoneOnly.delete('email');
+	phoneOnly.set('phone', '688 734 113');
+	phoneOnly.set('service', 'osteopatia-gipuzkoa');
+	phoneOnly.append('preferredWindows', 'friday-afternoon');
+	phoneOnly.append('preferredWindows', 'evenings-mon-wed');
+	const okResponse = await fetch(`${base}/_actions/contact/`, {
+		method: 'POST',
+		headers: { Origin: base },
+		body: phoneOnly
+	});
+	assert.equal(okResponse.status, 200);
+
+	const noContact = makeForm();
+	noContact.delete('email');
+	noContact.delete('phone');
+	const badResponse = await fetch(`${base}/_actions/contact/`, {
+		method: 'POST',
+		headers: { Origin: base },
+		body: noContact
+	});
+	assert.equal(badResponse.status, 400);
+});
+
+test('unified clinic split hours render across homepage, contact page, service CTA, and footer in both languages', async () => {
+	for (const [path, dayLabel] of [
+		['/es/', 'Lunes y miércoles'],
+		['/eu/', 'Astelehena eta asteazkena'],
+		['/es/contact/', 'Lunes y miércoles'],
+		['/eu/contact/', 'Astelehena eta asteazkena'],
+		['/es/services/osteopatia-gipuzkoa/', 'Lunes y miércoles'],
+		['/eu/services/osteopatia-gipuzkoa/', 'Astelehena eta asteazkena']
+	]) {
+		const response = await fetch(`${base}${path}`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+		assert.ok(html.includes(dayLabel), `Expected schedule days on ${path}`);
+		assert.ok(
+			html.includes('08:00–13:30 · 19:30–21:30'),
+			`Expected split hours on ${path}`
+		);
+		assert.ok(html.includes('15:00–21:30'), `Expected Friday hours on ${path}`);
+		assert.ok(
+			html.includes('class="footer-hours"'),
+			`Expected footer hours strip on ${path}`
+		);
+	}
+
+	const serviceHtml = await (
+		await fetch(`${base}/es/services/osteopatia-gipuzkoa/`)
+	).text();
+	assert.ok(
+		serviceHtml.includes(
+			'/es/contact/?service=osteopatia-gipuzkoa#contacto-form'
+		),
+		'Expected contextual contact form link in NextStep on service page'
+	);
+});
+
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({

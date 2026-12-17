@@ -32,6 +32,44 @@ class LaguntzaContact extends HTMLElement {
 		);
 		const count = this.querySelector<HTMLElement>('[data-attachment-count]');
 		const fileError = this.querySelector<HTMLElement>('.attachment-error');
+		const phoneInput = form.querySelector<HTMLInputElement>('#phone');
+		const emailInput = form.querySelector<HTMLInputElement>('#email');
+		const serviceSelect = form.querySelector<HTMLSelectElement>('#service');
+		const contactMethodError = this.querySelector<HTMLElement>(
+			'[data-contact-method-error]'
+		);
+		const preselectedService = new URLSearchParams(window.location.search).get(
+			'service'
+		);
+		if (
+			serviceSelect &&
+			preselectedService &&
+			Array.from(serviceSelect.options).some(
+				option => option.value === preselectedService
+			)
+		) {
+			serviceSelect.value = preselectedService;
+		}
+		const setContactMethodError = (message = '') => {
+			if (contactMethodError) {
+				contactMethodError.textContent = message;
+				contactMethodError.hidden = !message;
+			}
+			const invalid = Boolean(message);
+			phoneInput?.setAttribute('aria-invalid', String(invalid));
+			emailInput?.setAttribute('aria-invalid', String(invalid));
+		};
+		const hasContactMethod = () =>
+			Boolean(phoneInput?.value.trim() || emailInput?.value.trim());
+		for (const field of [phoneInput, emailInput]) {
+			field?.addEventListener(
+				'input',
+				() => {
+					if (hasContactMethod()) setContactMethodError();
+				},
+				{ signal }
+			);
+		}
 		const formatSize = (size: number) => {
 			const mib = size >= 1024 ** 2;
 			const value = mib ? size / 1024 ** 2 : Math.max(1, size / 1024);
@@ -187,6 +225,7 @@ class LaguntzaContact extends HTMLElement {
 			'reset',
 			() => {
 				this.selectedFiles = [];
+				setContactMethodError();
 				showFileError();
 				renderFiles();
 			},
@@ -203,7 +242,18 @@ class LaguntzaContact extends HTMLElement {
 			'submit',
 			async event => {
 				event.preventDefault();
-				if (button.disabled || !form.reportValidity()) return;
+				if (button.disabled) return;
+				if (!hasContactMethod()) {
+					setContactMethodError(
+						eu
+							? 'Zehaztu telefonoa edo emaila, zurekin harremanetan jarri ahal izateko.'
+							: 'Indica al menos un teléfono o un email para poder responderte.'
+					);
+					phoneInput?.focus();
+					return;
+				}
+				setContactMethodError();
+				if (!form.reportValidity()) return;
 				const data = new FormData(form);
 				const files = [...this.selectedFiles];
 				if (
@@ -226,6 +276,8 @@ class LaguntzaContact extends HTMLElement {
 					data.get('name'),
 					data.get('email'),
 					data.get('phone'),
+					data.get('service'),
+					data.getAll('preferredWindows'),
 					data.get('message'),
 					data.get('lang'),
 					files.map(file => [file.name, file.size, file.lastModified])
