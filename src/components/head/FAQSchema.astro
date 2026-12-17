@@ -1,9 +1,13 @@
 ---
 import { getLangFromUrl } from '../../i18n/utils';
-import { getFaq } from '@config/faq';
+import { getFaq, type FaqItem } from '@config/faq';
+
+interface Props {
+	items?: FaqItem[];
+}
 
 const lang = getLangFromUrl(Astro.url);
-const items = getFaq(lang);
+const { items = getFaq(lang) } = Astro.props;
 
 const faqData = {
 	'@context': 'https://schema.org',

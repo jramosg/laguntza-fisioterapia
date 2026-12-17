@@ -13,6 +13,7 @@ import ServiceCTA from '@components/services/ServiceCTA.astro';
 import ServiceStepper from '@components/services/ServiceStepper.astro';
 import ServiceTextSection from '@components/services/ServiceTextSection.astro';
 import FAQ from '@components/sections/FAQ.astro';
+import FAQSchema from '@components/head/FAQSchema.astro';
 import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
@@ -48,16 +49,6 @@ const seo = {
 		{ name: c.heroTitle, url: `/${lang}/services/${treatment.slug}/` }
 	]
 };
-
-const faqSchema = {
-	'@context': 'https://schema.org',
-	'@type': 'FAQPage',
-	mainEntity: c.faq.map(({ q, a }) => ({
-		'@type': 'Question',
-		name: q,
-		acceptedAnswer: { '@type': 'Answer', text: a }
-	}))
-};
 ---
 
 <Layout {seo}>
@@ -66,11 +57,7 @@ const faqSchema = {
 		name={c.heroTitle}
 		description={c.seoDescription}
 	/>
-	<script
-		slot="head"
-		type="application/ld+json"
-		set:html={JSON.stringify(faqSchema)}
-	/>
+	<FAQSchema slot="head" items={c.faq} />
 	<SectionHero
 		id={`${treatment.slug}-hero`}
 		image={treatment.image}
