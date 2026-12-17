@@ -139,7 +139,7 @@ const documents = [
 	}
 	.document-sidebar {
 		position: sticky;
-		top: 132px;
+		top: calc(var(--lf-header-height) + 32px);
 		align-self: start;
 	}
 	.document-sidebar .ed-kicker {
@@ -201,7 +201,7 @@ const documents = [
 		color: var(--lf-muted);
 	}
 	.document-copy :global(section) {
-		scroll-margin-top: 132px;
+		scroll-margin-top: calc(var(--lf-header-height) + 32px);
 	}
 	.document-copy :global(section + section) {
 		margin-top: clamp(36px, 4vw, 56px);
