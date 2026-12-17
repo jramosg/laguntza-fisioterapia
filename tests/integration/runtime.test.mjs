@@ -227,6 +227,57 @@ test('the Astro runtime does not expose the retired compatibility endpoint', asy
 		assert.equal(response.status, 404);
 	}
 });
+test('localized contact pages render persistent live regions, aria-describedby bindings, and required cues', async () => {
+	for (const lang of ['es', 'eu']) {
+		const response = await fetch(`${base}/${lang}/contact/`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+
+		const attachmentError = html.match(/<p[^>]+id="attachment-error"[^>]*>/);
+		assert.ok(attachmentError, `${lang}: #attachment-error should exist`);
+		assert.match(attachmentError[0], /role="alert"/);
+		assert.doesNotMatch(attachmentError[0], /\bhidden\b/);
+
+		const formStatus = html.match(
+			/<div[^>]+class="[^"]*form-status[^"]*"[^>]*>/
+		);
+		assert.ok(formStatus, `${lang}: .form-status should exist`);
+		assert.match(formStatus[0], /role="status"/);
+		assert.match(formStatus[0], /aria-live="polite"/);
+		assert.doesNotMatch(formStatus[0], /\bhidden\b/);
+
+		for (const [id, describedBy] of [
+			['name', 'name-error'],
+			['email', 'email-error'],
+			['message', 'message-error'],
+			['privacy-acknowledged', 'privacy-summary privacy-acknowledged-error']
+		]) {
+			const control = html.match(
+				new RegExp(`<(?:input|textarea)[^>]+id="${id}"[^>]*>`)
+			);
+			assert.ok(control, `${lang}: #${id} should exist`);
+			assert.match(
+				control[0],
+				new RegExp(`aria-describedby="${describedBy}"`),
+				`${lang}: #${id} should reference ${describedBy}`
+			);
+			assert.match(
+				html,
+				new RegExp(`<p[^>]+id="${id}-error"[^>]*></p>`),
+				`${lang}: #${id}-error should exist`
+			);
+		}
+
+		const privacyLabel = html.match(
+			/<label[^>]+for="privacy-acknowledged"[^>]*>[\s\S]*?<\/label>/
+		);
+		assert.ok(privacyLabel, `${lang}: privacy label should exist`);
+		assert.match(
+			privacyLabel[0],
+			/<span[^>]+class="[^"]*required-mark[^"]*"[^>]+aria-hidden="true"[^>]*>\*<\/span>/
+		);
+	}
+});
 
 function makeForm() {
 	const form = new FormData();

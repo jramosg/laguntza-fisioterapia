@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { contactSchema } from '../src/server/contact-schema.ts';
 import { processContact, ContactRateLimit } from '../src/server/contact.ts';
 import {
@@ -235,4 +238,109 @@ test('rate limits per IP, with separate minute and hour budgets', () => {
 	assert.equal(limit.allow('one', 120003), true);
 	assert.equal(limit.allow('one', 180004), false);
 	assert.equal(limit.allow('one', 3600002), true);
+});
+test('maps client-side validation errors for required fields, malformed email, and privacy acknowledgement in es and eu', () => {
+	const raw = readFileSync(
+		new URL('../src/components/forms/contact-form.ts', import.meta.url),
+		'utf8'
+	);
+	const stripped = stripTypeScriptTypes(raw)
+		.replace(/^import[\s\S]*?from\s+['"][^'"]+['"];\s*$/gm, '')
+		.replace(/^export /gm, '');
+	const { getFieldValidationMessage } = runInNewContext(
+		`${stripped}\n({ getFieldValidationMessage });`,
+		{
+			HTMLElement: class {},
+			customElements: { get: () => true, define: () => {} }
+		}
+	);
+	for (const lang of ['es', 'eu']) {
+		const nameError = getFieldValidationMessage(
+			{ name: 'name', value: '   ', validity: { valueMissing: true } },
+			lang
+		);
+		assert.ok(nameError.length > 0);
+		assert.equal(
+			getFieldValidationMessage({ name: 'name', value: 'Ana' }, lang),
+			''
+		);
+
+		const emailRequired = getFieldValidationMessage(
+			{ name: 'email', value: '', validity: { valueMissing: true } },
+			lang
+		);
+		const emailInvalid = getFieldValidationMessage(
+			{
+				name: 'email',
+				value: 'not-an-email',
+				validity: { typeMismatch: true }
+			},
+			lang
+		);
+		assert.ok(emailRequired.length > 0);
+		assert.ok(emailInvalid.length > 0);
+		assert.notEqual(emailRequired, emailInvalid);
+		assert.equal(
+			getFieldValidationMessage(
+				{ name: 'email', value: 'visitor@example.com' },
+				lang
+			),
+			''
+		);
+
+		const messageError = getFieldValidationMessage(
+			{ name: 'message', value: '   ' },
+			lang
+		);
+		assert.ok(messageError.length > 0);
+		assert.equal(
+			getFieldValidationMessage(
+				{ name: 'message', value: 'Consulta de prueba' },
+				lang
+			),
+			''
+		);
+
+		const privacyError = getFieldValidationMessage(
+			{
+				name: 'privacyAcknowledged',
+				value: 'informed',
+				checked: false,
+				validity: { valueMissing: true }
+			},
+			lang
+		);
+		assert.ok(privacyError.length > 0);
+		assert.equal(
+			getFieldValidationMessage(
+				{ name: 'privacyAcknowledged', value: 'informed', checked: true },
+				lang
+			),
+			''
+		);
+	}
+	assert.notEqual(
+		getFieldValidationMessage({ name: 'name', value: '' }, 'es'),
+		getFieldValidationMessage({ name: 'name', value: '' }, 'eu')
+	);
+	assert.notEqual(
+		getFieldValidationMessage(
+			{ name: 'email', value: 'bad', validity: { typeMismatch: true } },
+			'es'
+		),
+		getFieldValidationMessage(
+			{ name: 'email', value: 'bad', validity: { typeMismatch: true } },
+			'eu'
+		)
+	);
+	assert.notEqual(
+		getFieldValidationMessage(
+			{ name: 'privacyAcknowledged', value: 'informed', checked: false },
+			'es'
+		),
+		getFieldValidationMessage(
+			{ name: 'privacyAcknowledged', value: 'informed', checked: false },
+			'eu'
+		)
+	);
 });
