@@ -12,10 +12,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: laguntza-${{ inputs.environment || 'test' }}-server
-  cancel-in-progress: false
-
 jobs:
   build:
     name: Validate and scan release
@@ -74,13 +70,16 @@ jobs:
             deployment.tar.gz
             deployment.sha256
           compression-level: 0
-          retention-days: 3
+          retention-days: 30
 
   deploy:
     name: Publish validated release
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    concurrency:
+      group: laguntza-${{ inputs.environment || 'test' }}-server
+      cancel-in-progress: false
     environment: ${{ inputs.environment == 'test' && 'Test' || 'Production' }}
     env:
       TARGET_ENV: ${{ inputs.environment || 'test' }}
@@ -88,13 +87,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - id: download-artifact
+        name: Download release artifact
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: laguntza-${{ github.sha }}
           path: ${{ runner.temp }}/laguntza-release
       - name: Verify artifact
-        working-directory: ${{ runner.temp }}/laguntza-release
-        run: sha256sum --check deployment.sha256
+        env:
+          DOWNLOAD_OUTCOME: ${{ steps.download-artifact.outcome }}
+        run: |
+          release_dir="$RUNNER_TEMP/laguntza-release"
+          if [ "$DOWNLOAD_OUTCOME" != "success" ] || [ ! -f "$release_dir/deployment.tar.gz" ] || [ ! -f "$release_dir/deployment.sha256" ]; then
+            echo "::error::Release artifact laguntza-$GITHUB_SHA could not be downloaded or is missing deployment.tar.gz / deployment.sha256 (it may have expired or been deleted). Re-dispatch the 'Deploy to Server' workflow for commit $GITHUB_SHA." >&2
+            exit 1
+          fi
+          cd "$release_dir"
+          sha256sum --check deployment.sha256
       - name: Prepare scoped SSH key
         env:
           SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
