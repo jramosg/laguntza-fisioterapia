@@ -1,7 +1,5 @@
 ---
-import Layout from '@layouts/Page.astro';
-import Container from '@components/core/Container.astro';
-import SectionHero from '@components/SectionHero.astro';
+import ServicePage from '@layouts/ServicePage.astro';
 import {
 	getLangFromUrl,
 	getStaticLangPaths,
@@ -13,9 +11,6 @@ import Osteopathy from '@images/osteopathy-manual-care.webp';
 import ServiceIntro from '@components/services/ServiceIntro.astro';
 import ServiceGridSection from '@components/services/ServiceGridSection.astro';
 import ServiceBenefits from '@components/services/ServiceBenefits.astro';
-import ServiceLocation from '@components/services/ServiceLocation.astro';
-import ServiceCTA from '@components/services/ServiceCTA.astro';
-import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
 
@@ -28,18 +23,21 @@ const t = useTranslations(lang);
 
 const seo = {
 	title: t('service.osteopathy.seo-title'),
-	description: t('service.osteopathy.seo-description'),
-	breadcrumb: [
-		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
-		{
-			name: lang === 'eu' ? 'Zerbitzuak' : 'Servicios',
-			url: `/${lang}/services/`
-		},
-		{
-			name: t('service.osteopathy.hero-title'),
-			url: `/${lang}/services/osteopatia-gipuzkoa/`
-		}
-	]
+	description: t('service.osteopathy.seo-description')
+};
+
+const hero = {
+	id: 'osteopathy-hero',
+	title: t('service.osteopathy.hero-title'),
+	subtitle: t('service.osteopathy.hero-subtitle'),
+	image: Osteopathy,
+	imageLayout: 'portrait' as const,
+	imagePosition: '55% center',
+	showImageCaption: false,
+	imageAlt:
+		lang === 'eu'
+			? 'Burua eskuekin eutsita eskuzko tratamendu batean'
+			: 'Apoyo manual de la cabeza durante un tratamiento'
 };
 
 const osteopathyBenefits = [
@@ -69,66 +67,25 @@ const osteopathyConditions = [
 ];
 ---
 
-<Layout {seo}>
-	<ServiceSchema
-		slot="head"
-		name={t('service.osteopathy.hero-title')}
-		description={t('service.osteopathy.seo-description')}
+<ServicePage {lang} slug="osteopatia-gipuzkoa" {seo} {hero}>
+	<ServiceIntro
+		title={t('service.osteopathy.what-is-title')}
+		text={t('service.osteopathy.what-is-text')}
+		image={Interview}
+		imageAlt={t('service.osteopathy.hero-title')}
 	/>
-	<SectionHero
-		id="osteopathy-hero"
-		image={Osteopathy}
-		imageLayout="portrait"
-		imagePosition="55% center"
-		showImageCaption={false}
-		imageAlt={
-			lang === 'eu'
-				? 'Burua eskuekin eutsita eskuzko tratamendu batean'
-				: 'Apoyo manual de la cabeza durante un tratamiento'
-		}
-	>
-		<h1 slot="title">{t('service.osteopathy.hero-title')}</h1>
-		<Fragment slot="desc">{t('service.osteopathy.hero-subtitle')}</Fragment>
-	</SectionHero>
 
-	<Container class="service-page">
-		<article class="service-content">
-			<ServiceIntro
-				title={t('service.osteopathy.what-is-title')}
-				text={t('service.osteopathy.what-is-text')}
-				image={Interview}
-				imageAlt={t('service.osteopathy.hero-title')}
-			/>
+	<ClinicalCareNotice {lang} />
 
-			<ClinicalCareNotice {lang} />
+	<ServiceBenefits
+		title={t('service.osteopathy.benefits-title')}
+		benefits={osteopathyBenefits}
+	/>
 
-			<ServiceBenefits
-				title={t('service.osteopathy.benefits-title')}
-				benefits={osteopathyBenefits}
-			/>
+	<ServiceGridSection
+		title={t('service.osteopathy.conditions-title')}
+		items={osteopathyConditions}
+	/>
 
-			<ServiceGridSection
-				title={t('service.osteopathy.conditions-title')}
-				items={osteopathyConditions}
-			/>
-
-			<RelatedServices current="osteopatia-gipuzkoa" />
-
-			<ServiceLocation />
-
-			<ServiceCTA />
-		</article>
-	</Container>
-</Layout>
-
-<style>
-	.service-page {
-		padding-top: var(--s6);
-		padding-bottom: var(--s6);
-	}
-
-	.service-content {
-		max-width: 900px;
-		margin: 0 auto;
-	}
-</style>
+	<RelatedServices current="osteopatia-gipuzkoa" />
+</ServicePage>

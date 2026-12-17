@@ -1,7 +1,5 @@
 ---
-import Layout from '@layouts/Page.astro';
-import Container from '@components/core/Container.astro';
-import SectionHero from '@components/SectionHero.astro';
+import ServicePage from '@layouts/ServicePage.astro';
 import {
 	getLangFromUrl,
 	getStaticLangPaths,
@@ -13,12 +11,9 @@ import Shoulder from '@images/shoulder-manual-therapy.webp';
 import ServiceIntro from '@components/services/ServiceIntro.astro';
 import ServiceGridSection from '@components/services/ServiceGridSection.astro';
 import ServiceBenefits from '@components/services/ServiceBenefits.astro';
-import ServiceLocation from '@components/services/ServiceLocation.astro';
-import ServiceCTA from '@components/services/ServiceCTA.astro';
 import ServiceStepper from '@components/services/ServiceStepper.astro';
 import ServiceTextSection from '@components/services/ServiceTextSection.astro';
 import FAQ from '@components/sections/FAQ.astro';
-import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
 
@@ -31,18 +26,19 @@ const t = useTranslations(lang);
 
 const seo = {
 	title: t('service.manual-therapy.seo-title'),
-	description: t('service.manual-therapy.seo-description'),
-	breadcrumb: [
-		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
-		{
-			name: lang === 'eu' ? 'Zerbitzuak' : 'Servicios',
-			url: `/${lang}/services/`
-		},
-		{
-			name: t('service.manual-therapy.hero-title'),
-			url: `/${lang}/services/terapia-manual-gipuzkoa/`
-		}
-	]
+	description: t('service.manual-therapy.seo-description')
+};
+
+const hero = {
+	id: 'manual-therapy-hero',
+	title: t('service.manual-therapy.hero-title'),
+	subtitle: t('service.manual-therapy.hero-subtitle'),
+	image: Rehab,
+	imageAlt:
+		lang === 'eu'
+			? 'Eskuzko tratamendua Laguntza Fisioterapian, Urnietan'
+			: 'Tratamiento manual en Laguntza Fisioterapia, Urnieta',
+	imagePosition: 'center 62%'
 };
 
 const manualTherapyTechniques = [
@@ -83,90 +79,51 @@ const manualTherapyFaq = [1, 2, 3, 4].map(item => ({
 }));
 ---
 
-<Layout {seo}>
-	<ServiceSchema
-		slot="head"
-		name={t('service.manual-therapy.hero-title')}
-		description={t('service.manual-therapy.seo-description')}
-	/>
-	<SectionHero
-		id="manual-therapy-hero"
-		image={Rehab}
+<ServicePage {lang} slug="terapia-manual-gipuzkoa" {seo} {hero}>
+	<ServiceIntro
+		title={t('service.manual-therapy.what-is-title')}
+		text={t('service.manual-therapy.what-is-text')}
+		detailText={t('service.manual-therapy.deep-text')}
+		image={Shoulder}
 		imageAlt={
 			lang === 'eu'
-				? 'Eskuzko tratamendua Laguntza Fisioterapian, Urnietan'
-				: 'Tratamiento manual en Laguntza Fisioterapia, Urnieta'
+				? 'Sorbaldaren eskuzko tratamendua'
+				: 'Tratamiento manual del hombro'
 		}
-		imagePosition="center 62%"
-	>
-		<h1 slot="title">{t('service.manual-therapy.hero-title')}</h1>
-		<Fragment slot="desc">{t('service.manual-therapy.hero-subtitle')}</Fragment>
-	</SectionHero>
+		imagePosition="center 68%"
+	/>
 
-	<Container class="service-page">
-		<article class="service-content">
-			<ServiceIntro
-				title={t('service.manual-therapy.what-is-title')}
-				text={t('service.manual-therapy.what-is-text')}
-				detailText={t('service.manual-therapy.deep-text')}
-				image={Shoulder}
-				imageAlt={
-					lang === 'eu'
-						? 'Sorbaldaren eskuzko tratamendua'
-						: 'Tratamiento manual del hombro'
-				}
-				imagePosition="center 68%"
-			/>
+	<ClinicalCareNotice {lang} />
 
-			<ClinicalCareNotice {lang} />
+	<ServiceStepper
+		title={t('service.manual-therapy.session-title')}
+		items={manualTherapySession}
+	/>
 
-			<ServiceStepper
-				title={t('service.manual-therapy.session-title')}
-				items={manualTherapySession}
-			/>
+	<ServiceGridSection
+		title={t('service.manual-therapy.techniques-title')}
+		items={manualTherapyTechniques}
+	/>
 
-			<ServiceGridSection
-				title={t('service.manual-therapy.techniques-title')}
-				items={manualTherapyTechniques}
-			/>
+	<ServiceBenefits
+		title={t('service.manual-therapy.benefits-title')}
+		benefits={manualTherapyBenefits}
+	/>
 
-			<ServiceBenefits
-				title={t('service.manual-therapy.benefits-title')}
-				benefits={manualTherapyBenefits}
-			/>
+	<ServiceTextSection
+		title={t('service.manual-therapy.sessions-title')}
+		paragraphs={[
+			t('service.manual-therapy.sessions-text'),
+			t('service.manual-therapy.safety-text')
+		]}
+	/>
 
-			<ServiceTextSection
-				title={t('service.manual-therapy.sessions-title')}
-				paragraphs={[
-					t('service.manual-therapy.sessions-text'),
-					t('service.manual-therapy.safety-text')
-				]}
-			/>
+	<FAQ
+		id="manual-therapy-faq-title"
+		title={t('service.manual-therapy.faq-title')}
+		items={manualTherapyFaq}
+		compact
+	/>
 
-			<FAQ
-				id="manual-therapy-faq-title"
-				title={t('service.manual-therapy.faq-title')}
-				items={manualTherapyFaq}
-				compact
-			/>
-
-			<RelatedServices current="terapia-manual-gipuzkoa" />
-
-			<ServiceLocation />
-
-			<ServiceCTA />
-		</article>
-	</Container>
-</Layout>
-
-<style>
-	.service-page {
-		padding-top: var(--s6);
-		padding-bottom: var(--s6);
-	}
-
-	.service-content {
-		max-width: 900px;
-		margin: 0 auto;
-	}
-</style>
+	<RelatedServices current="terapia-manual-gipuzkoa" />
+</ServicePage>
