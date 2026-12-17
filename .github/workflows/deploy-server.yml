@@ -21,6 +21,10 @@ jobs:
     name: Validate and scan release
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     env:
       TARGET_ENV: ${{ inputs.environment || 'test' }}
     steps:
@@ -67,6 +71,10 @@ jobs:
           exit-code: '1'
           ignore-unfixed: true
           severity: CRITICAL,HIGH
+      - name: Attest deployment archive provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: deployment.tar.gz
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: laguntza-${{ github.sha }}
@@ -82,6 +90,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: ${{ inputs.environment == 'test' && 'Test' || 'Production' }}
+    permissions:
+      contents: read
+      attestations: read
     env:
       TARGET_ENV: ${{ inputs.environment || 'test' }}
     steps:
@@ -95,6 +106,19 @@ jobs:
       - name: Verify artifact
         working-directory: ${{ runner.temp }}/laguntza-release
         run: sha256sum --check deployment.sha256
+      - name: Verify build provenance attestation
+        working-directory: ${{ runner.temp }}/laguntza-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$TARGET_ENV" in test|production) ;; *) exit 1 ;; esac
+          set -- \
+            --repo jramosg/laguntza-fisioterapia \
+            --signer-workflow jramosg/laguntza-fisioterapia/.github/workflows/deploy-server.yml
+          if [ "$TARGET_ENV" != test ]; then
+            set -- "$@" --source-ref refs/heads/master
+          fi
+          gh attestation verify deployment.tar.gz "$@"
       - name: Prepare scoped SSH key
         env:
           SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
