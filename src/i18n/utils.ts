@@ -35,5 +35,6 @@ export function switchLanguage(url: URL) {
 		pathParts.splice(1, 0, defaultLang);
 	}
 
-	return pathParts.join('/');
+	const switched = pathParts.join('/');
+	return switched.endsWith('/') ? switched : `${switched}/`;
 }
