@@ -18,6 +18,14 @@ export const contactSchema = z.object({
 		.nullish()
 		.transform(value => value || ''),
 	message: z.string().trim().min(1).max(6000),
+	attendanceCertificate: z
+		.union([z.boolean(), z.string()])
+		.nullish()
+		.transform(
+			value =>
+				value === true || value === 'true' || value === 'on' || value === '1'
+		)
+		.default(false),
 	privacyAcknowledged: z.literal('informed'),
 	website: z
 		.string()
