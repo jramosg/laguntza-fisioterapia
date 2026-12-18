@@ -1,11 +1,20 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { contactSchema } from '../src/server/contact-schema.ts';
 import { processContact, ContactRateLimit } from '../src/server/contact.ts';
 import {
 	renderContact,
 	renderConfirmation
 } from '../src/server/contact-emails.ts';
+import {
+	isAllowedAttachment,
+	maxAttachments,
+	maxAttachmentSize,
+	maxTotalAttachmentSize
+} from '../src/lib/contact.ts';
 const fixture = {
 	requestId: '9b324342-d56c-48d9-a01e-f96f0a089c69',
 	lang: 'es',
@@ -235,4 +244,233 @@ test('rate limits per IP, with separate minute and hour budgets', () => {
 	assert.equal(limit.allow('one', 120003), true);
 	assert.equal(limit.allow('one', 180004), false);
 	assert.equal(limit.allow('one', 3600002), true);
+});
+
+function loadContactFormHelpers() {
+	const raw = readFileSync(
+		new URL('../src/components/forms/contact-form.ts', import.meta.url),
+		'utf8'
+	);
+	const stripped = stripTypeScriptTypes(raw)
+		.replace(/^import[\s\S]*?;\s*/gm, '')
+		.replace(/^export /gm, '');
+	class MockHTMLElement {}
+	const customElements = {
+		get: () => undefined,
+		define: () => {}
+	};
+	return runInNewContext(
+		`${stripped}\n({
+			DRAFT_STORAGE_KEY,
+			attachmentLimitError,
+			getRecoveryActions,
+			validateContactFields,
+			mapServerFieldErrors,
+			loadDraft,
+			saveDraft,
+			clearDraft
+		});`,
+		{
+			HTMLElement: MockHTMLElement,
+			customElements,
+			actions: {},
+			isInputError: () => false,
+			isAllowedAttachment,
+			maxAttachments,
+			maxAttachmentSize,
+			maxTotalAttachmentSize
+		}
+	);
+}
+
+test('normalizes optional attendanceCertificate boolean and FormData values', () => {
+	assert.equal(contactSchema.parse(fixture).attendanceCertificate, false);
+	for (const truthy of [true, 'true', 'on', '1']) {
+		assert.equal(
+			contactSchema.parse({ ...fixture, attendanceCertificate: truthy })
+				.attendanceCertificate,
+			true
+		);
+	}
+	for (const falsy of [false, 'false', '', null, undefined]) {
+		assert.equal(
+			contactSchema.parse({ ...fixture, attendanceCertificate: falsy })
+				.attendanceCertificate,
+			false
+		);
+	}
+});
+
+test('includes 24-working-hour SLA and attendance certificate info in bilingual confirmation emails without visitor data', () => {
+	const es = renderConfirmation('es');
+	assert.match(es.html, /24 horas laborables/i);
+	assert.match(es.text, /24 horas laborables/i);
+	assert.match(es.html, /justificante de asistencia/i);
+	assert.match(es.text, /justificante de asistencia/i);
+
+	const eu = renderConfirmation('eu');
+	assert.match(eu.html, /24 lanordu/i);
+	assert.match(eu.text, /24 lanordu/i);
+	assert.match(eu.html, /bertaratze-ziurtagiria/i);
+	assert.match(eu.text, /bertaratze-ziurtagiria/i);
+});
+
+test('renders attendance certificate selection in clinic emails for both locales', () => {
+	const esRequested = renderContact({
+		...fixture,
+		lang: 'es',
+		attendanceCertificate: true
+	});
+	assert.match(esRequested.html, /JUSTIFICANTE DE ASISTENCIA/);
+	assert.match(esRequested.html, /Sí, solicitado/);
+	assert.match(esRequested.text, /JUSTIFICANTE DE ASISTENCIA: Sí, solicitado/);
+
+	const esNotRequested = renderContact({
+		...fixture,
+		lang: 'es',
+		attendanceCertificate: false
+	});
+	assert.match(esNotRequested.html, /No solicitado/);
+	assert.match(
+		esNotRequested.text,
+		/JUSTIFICANTE DE ASISTENCIA: No solicitado/
+	);
+
+	const euRequested = renderContact({
+		...fixture,
+		lang: 'eu',
+		attendanceCertificate: true
+	});
+	assert.match(euRequested.html, /BERTARATZE-ZIURTAGIRIA/);
+	assert.match(euRequested.html, /Bai, eskatuta/);
+	assert.match(euRequested.text, /BERTARATZE-ZIURTAGIRIA: Bai, eskatuta/);
+});
+
+test('validates contact fields inline, maps Astro 400 Zod errors, and lists DOCX in attachment errors', () => {
+	const helpers = loadContactFormHelpers();
+
+	const esErrors = helpers.validateContactFields(
+		{
+			name: ' ',
+			email: 'ane@ejemplo',
+			phone: '1'.repeat(33),
+			message: '',
+			privacyAcknowledged: false
+		},
+		false
+	);
+	assert.ok(esErrors.name);
+	assert.ok(esErrors.email);
+	assert.ok(esErrors.phone);
+	assert.ok(esErrors.message);
+	assert.ok(esErrors.privacyAcknowledged);
+
+	const euErrors = helpers.validateContactFields(
+		{
+			name: 'Ane',
+			email: 'ane@example.com',
+			phone: '688 734 113',
+			message: 'Kaixo',
+			privacyAcknowledged: true
+		},
+		true
+	);
+	assert.deepEqual({ ...euErrors }, {});
+
+	const mapped = helpers.mapServerFieldErrors(
+		{
+			email: ['Invalid email'],
+			attachments: ['Invalid attachment']
+		},
+		false
+	);
+	assert.ok(mapped.fieldErrors.email);
+	assert.match(mapped.attachmentError, /DOCX/);
+	assert.match(helpers.attachmentLimitError(true), /DOCX/);
+	assert.match(helpers.attachmentLimitError(false), /DOCX/);
+});
+
+test('persists contact drafts in sessionStorage without files and degrades safely when storage is blocked', () => {
+	const helpers = loadContactFormHelpers();
+	const backing = new Map();
+	const storage = {
+		getItem: key => backing.get(key) ?? null,
+		setItem: (key, value) => backing.set(key, value),
+		removeItem: key => backing.delete(key)
+	};
+
+	const saved = helpers.saveDraft(
+		{
+			name: 'Ane Etxeberria',
+			email: 'ane@example.com',
+			phone: '600 000 000',
+			message: 'Dolor lumbar',
+			attendanceCertificate: true
+		},
+		storage
+	);
+	assert.equal(saved, true);
+	assert.deepEqual(
+		{ ...helpers.loadDraft(storage) },
+		{
+			name: 'Ane Etxeberria',
+			email: 'ane@example.com',
+			phone: '600 000 000',
+			message: 'Dolor lumbar',
+			attendanceCertificate: true
+		}
+	);
+	assert.ok(!backing.get(helpers.DRAFT_STORAGE_KEY).includes('attachments'));
+
+	helpers.clearDraft(storage);
+	assert.equal(helpers.loadDraft(storage), null);
+
+	const blocked = {
+		getItem: () => {
+			throw new Error('blocked');
+		},
+		setItem: () => {
+			throw new Error('blocked');
+		},
+		removeItem: () => {
+			throw new Error('blocked');
+		}
+	};
+	assert.equal(helpers.loadDraft(blocked), null);
+	assert.equal(
+		helpers.saveDraft(
+			{
+				name: 'Ane',
+				email: '',
+				phone: '',
+				message: '',
+				attendanceCertificate: false
+			},
+			blocked
+		),
+		false
+	);
+	assert.doesNotThrow(() => helpers.clearDraft(blocked));
+});
+
+test('provides clickable WhatsApp and phone recovery links in both JS failures and noscript fallback', () => {
+	const helpers = loadContactFormHelpers();
+	for (const eu of [false, true]) {
+		const recovery = helpers.getRecoveryActions(eu);
+		assert.ok(recovery.retryLabel.length > 0);
+		assert.deepEqual(
+			Array.from(recovery.links, link => link.href),
+			['https://wa.me/34688734113', 'tel:+34943036070', 'tel:+34688734113']
+		);
+	}
+
+	const astroSource = readFileSync(
+		new URL('../src/components/forms/ContactForm.astro', import.meta.url),
+		'utf8'
+	);
+	const noscript = astroSource.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+	assert.ok(noscript, 'Expected <noscript> block in ContactForm.astro');
+	assert.match(noscript, /href=\{WhatsApp\.url\}/);
+	assert.match(noscript, /href=\{Phone\.url\}/);
+	assert.match(noscript, /href=\{WhatsApp\.urlCall\}/);
 });

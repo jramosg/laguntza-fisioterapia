@@ -131,6 +131,18 @@ const schedule = [
 				<p>
 					{eu ? 'Aldez aurreko hitzorduarekin' : 'Atención con cita previa'}
 				</p>
+				<div class="schedule-reassurance">
+					<p>
+						{eu
+							? 'Ohiko erantzuna 24 lanordu baino lehen.'
+							: 'Respuesta habitual en menos de 24 h laborables.'}
+					</p>
+					<p>
+						{eu
+							? 'Bertaratze-ziurtagiria eskuragarri eskatuz gero.'
+							: 'Justificante de asistencia disponible bajo petición.'}
+					</p>
+				</div>
 			</div>
 		</div>
 		<div class="ed-reveal">
@@ -300,6 +312,21 @@ const schedule = [
 	.schedule > p {
 		font-size: 11px;
 		color: var(--lf-muted);
+	}
+	.schedule-reassurance {
+		margin-top: 22px;
+		padding-top: 20px;
+		border-top: 1px solid var(--lf-line);
+		max-width: 350px;
+	}
+	.schedule-reassurance p {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.65;
+		color: var(--lf-muted);
+	}
+	.schedule-reassurance p + p {
+		margin-top: 6px;
 	}
 	.location-layout {
 		display: grid;

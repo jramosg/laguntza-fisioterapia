@@ -9,15 +9,17 @@ const copy = {
 	eu: {
 		confirmationSubject: 'Zure mezua jaso dut · Laguntza Fisioterapia',
 		clinicSubject: 'Kontsulta berria · Laguntza Fisioterapia',
-		preheader: 'Zure mezua jaso dut. Lehenbailehen erantzungo dizut.',
+		preheader: 'Zure mezua jaso dut. 24 lanordu baino lehen erantzungo dizut.',
 		eyebrow: 'HARREMANETAN GAUDE',
 		title: 'Eskerrik asko<br />idazteagatik.',
 		intro:
-			'Zure mezua Laguntzara iritsi da. Patxadaz irakurriko dut, eta lehenbailehen jarriko naiz zurekin harremanetan.',
+			'Zure mezua Laguntzara iritsi da. Patxadaz irakurriko dut, eta normalean 24 lanordu baino lehen erantzungo dizut.',
 		profession: 'Fisioterapeuta',
 		contactTitle: 'Nirekin lehenago hitz egin nahi baduzu',
 		contactBody: 'WhatsApp bidez idatz dezakezu edo kontsultara deitu.',
 		call: 'Kontsultara deitu',
+		certificateNote:
+			'Lanerako edo asegururako bertaratze-ziurtagiria behar baduzu, hitzordua eskatzean edo saioa amaitzean eska dezakezu, kosturik gabe.',
 		appointment:
 			'Mezu honek zure mezua jaso dudala baieztatzen du. Hitzorduaren eguna eta ordua nirekin adostuko dituzu.',
 		clinicPreheader: 'Webgunetik kontsulta berri bat iritsi da.',
@@ -29,6 +31,9 @@ const copy = {
 		email: 'EMAILA',
 		phone: 'TELEFONOA',
 		noPhone: 'Ez da zehaztu',
+		certificate: 'BERTARATZE-ZIURTAGIRIA',
+		certificateRequested: 'Bai, eskatuta',
+		certificateNotRequested: 'Ez da eskatu',
 		message: 'MEZUA',
 		attachments: 'DOKUMENTU ERANTSIAK',
 		noAttachments: 'Ez da dokumenturik erantsi.',
@@ -44,15 +49,18 @@ const copy = {
 	es: {
 		confirmationSubject: 'He recibido tu mensaje · Laguntza Fisioterapia',
 		clinicSubject: 'Nueva consulta · Laguntza Fisioterapia',
-		preheader: 'He recibido tu mensaje. Te responderé lo antes posible.',
+		preheader:
+			'He recibido tu mensaje. Te responderé en menos de 24 h laborables.',
 		eyebrow: 'ESTAMOS EN CONTACTO',
 		title: 'Gracias por<br />escribirme.',
 		intro:
-			'Tu mensaje ha llegado a Laguntza. Lo leeré con calma y me pondré en contacto contigo lo antes posible.',
+			'Tu mensaje ha llegado a Laguntza. Lo leeré con calma y te responderé habitualmente en menos de 24 horas laborables.',
 		profession: 'Fisioterapeuta',
 		contactTitle: 'Si necesitas hablar conmigo antes',
 		contactBody: 'Puedes escribirme por WhatsApp o llamar a la consulta.',
 		call: 'Llamar a la consulta',
+		certificateNote:
+			'Si necesitas un justificante de asistencia para el trabajo o el seguro, puedes solicitarlo al pedir cita o al finalizar tu sesión sin coste adicional.',
 		appointment:
 			'Este correo confirma que he recibido tu mensaje. El día y la hora de tu cita los acordaremos personalmente.',
 		clinicPreheader: 'Ha llegado una nueva consulta desde la web.',
@@ -64,6 +72,9 @@ const copy = {
 		email: 'EMAIL',
 		phone: 'TELÉFONO',
 		noPhone: 'No indicado',
+		certificate: 'JUSTIFICANTE DE ASISTENCIA',
+		certificateRequested: 'Sí, solicitado',
+		certificateNotRequested: 'No solicitado',
 		message: 'MENSAJE',
 		attachments: 'DOCUMENTOS ADJUNTOS',
 		noAttachments: 'No se han adjuntado documentos.',
@@ -197,10 +208,11 @@ export function renderConfirmation(lang: Language): EmailTemplate {
       <p class="muted" style="margin:18px 0 0;${font}font-size:13px;line-height:22px;color:#63746c;">${c.call}</p>
       <p style="margin:0;${font}font-size:13px;line-height:22px;"><a class="teal-link" href="tel:+34943036070" style="display:inline-block;padding:11px 0;color:#315f6d;text-decoration:underline;white-space:nowrap;">943 036 070</a>&nbsp;&nbsp; · &nbsp;&nbsp;<a class="teal-link" href="tel:+34688734113" style="display:inline-block;padding:11px 0;color:#315f6d;text-decoration:underline;white-space:nowrap;">688 734 113</a></p>
     </td></tr>
+    <tr><td class="content-pad" style="padding:0 48px 18px;">${paragraph(c.certificateNote, 'font-size:13px;line-height:22px;')}</td></tr>
     <tr><td class="content-pad" style="padding:0 48px 32px;">${paragraph(c.appointment, 'font-size:12px;line-height:20px;')}</td></tr>`;
 	return {
 		html: frame(lang, c.preheader, c.confirmationSubject, content),
-		text: `${c.title.replace('<br />', ' ')}\n\n${c.intro}\n\nJokin Ramos\n${c.profession}\n\n${c.contactTitle}\n${c.contactBody}\nWhatsApp: https://wa.me/34688734113\n${c.call}: 943 036 070 · 688 734 113\n\n${c.appointment}\n\n${plainFooter(lang)}`
+		text: `${c.title.replace('<br />', ' ')}\n\n${c.intro}\n\nJokin Ramos\n${c.profession}\n\n${c.contactTitle}\n${c.contactBody}\nWhatsApp: https://wa.me/34688734113\n${c.call}: 943 036 070 · 688 734 113\n\n${c.certificateNote}\n\n${c.appointment}\n\n${plainFooter(lang)}`
 	};
 }
 
@@ -214,6 +226,9 @@ export function renderContact(input: ContactInput): EmailTemplate {
 	const files = input.attachments.length
 		? input.attachments.map(file => escapeHtml(file.name)).join('<br />')
 		: c.noAttachments;
+	const certificateStatus = input.attendanceCertificate
+		? c.certificateRequested
+		: c.certificateNotRequested;
 	const content = `${hero(c.clinicEyebrow, c.clinicTitle, c.clinicIntro)}
     <tr><td class="content-pad" style="padding:0 48px 30px;">
       <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td class="rule" style="border-top:1px solid #dde5de;padding-top:25px;">${field(c.name, escapeHtml(input.name))}</td></tr></table>
@@ -221,6 +236,7 @@ export function renderContact(input: ContactInput): EmailTemplate {
         <td class="data-cell" width="65%" valign="top" style="padding:23px 20px 0 0;">${field(c.email, `<a class="teal-link" href="${escapeHtml(mailto)}" style="color:#315f6d;text-decoration:underline;word-break:break-word;overflow-wrap:anywhere;">${escapeHtml(input.email)}</a>`)}</td>
         <td class="data-cell secondary-cell" width="35%" valign="top" style="padding-top:23px;">${field(c.phone, escapeHtml(input.phone || c.noPhone))}</td>
       </tr></table>
+      <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td style="padding-top:23px;">${field(c.certificate, escapeHtml(certificateStatus))}</td></tr></table>
     </td></tr>
     <tr><td class="content-pad" style="padding:0 48px 28px;">
       <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td class="note-panel" bgcolor="#f1f5f1" style="padding:23px 24px;background-color:#f1f5f1;border-radius:12px;">${field(c.message, escapeHtml(input.message).replace(/\r\n|\r|\n/g, '<br />'))}</td></tr></table>
@@ -230,7 +246,7 @@ export function renderContact(input: ContactInput): EmailTemplate {
     <tr><td class="content-pad" style="padding:0 48px 30px;">${paragraph(c.privateNotice, 'font-size:12px;line-height:20px;')}</td></tr>`;
 	return {
 		html: frame(input.lang, c.clinicPreheader, c.clinicSubject, content),
-		text: `${c.clinicSubject}\n\n${c.name}: ${input.name}\n${c.email}: ${input.email}\n${c.phone}: ${input.phone || c.noPhone}\n\n${c.message}\n${input.message}\n\n${c.attachments}\n${input.attachments.length ? input.attachments.map(file => file.name).join('\n') : c.noAttachments}\n\n${c.replyHelp}\n\n${c.privateNotice}\n\n${plainFooter(input.lang)}`
+		text: `${c.clinicSubject}\n\n${c.name}: ${input.name}\n${c.email}: ${input.email}\n${c.phone}: ${input.phone || c.noPhone}\n${c.certificate}: ${certificateStatus}\n\n${c.message}\n${input.message}\n\n${c.attachments}\n${input.attachments.length ? input.attachments.map(file => file.name).join('\n') : c.noAttachments}\n\n${c.replyHelp}\n\n${c.privateNotice}\n\n${plainFooter(input.lang)}`
 	};
 }
 

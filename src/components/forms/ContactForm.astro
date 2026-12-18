@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl } from '@i18n/utils';
+import { Phone, WhatsApp } from '@config/company';
 const lang = getLangFromUrl(Astro.url);
 const eu = lang === 'eu';
 ---
@@ -15,8 +16,8 @@ const eu = lang === 'eu';
 		</h2>
 		<p>
 			{eu
-				? 'Utzi zure datuak eta zurekin harremanetan jarriko naiz.'
-				: 'Déjame tus datos y me pondré en contacto contigo.'}
+				? 'Utzi zure datuak eta 24 lanordu baino lehen erantzungo dizut.'
+				: 'Déjame tus datos y te responderé en menos de 24 h laborables.'}
 		</p>
 	</div>
 	<form id="contactForm">
@@ -42,6 +43,13 @@ const eu = lang === 'eu';
 					maxlength="120"
 					placeholder={eu ? 'Zure izena' : 'Tu nombre'}
 				/>
+				<p
+					id="name-error"
+					class="field-error"
+					data-field-error="name"
+					role="alert"
+					hidden
+				></p>
 			</div>
 			<div class="field">
 				<label for="email"> Email <span>*</span> </label>
@@ -55,6 +63,13 @@ const eu = lang === 'eu';
 					maxlength="254"
 					placeholder={eu ? 'Zure emaila' : 'Tu email'}
 				/>
+				<p
+					id="email-error"
+					class="field-error"
+					data-field-error="email"
+					role="alert"
+					hidden
+				></p>
 			</div>
 		</div>
 		<div class="field">
@@ -71,6 +86,13 @@ const eu = lang === 'eu';
 				maxlength="32"
 				placeholder="688 734 113"
 			/>
+			<p
+				id="phone-error"
+				class="field-error"
+				data-field-error="phone"
+				role="alert"
+				hidden
+			></p>
 		</div>
 		<div class="field">
 			<label for="message">
@@ -89,6 +111,13 @@ const eu = lang === 'eu';
 						: 'Me gustaría pedir una primera cita…'
 				}
 			></textarea>
+			<p
+				id="message-error"
+				class="field-error"
+				data-field-error="message"
+				role="alert"
+				hidden
+			></p>
 		</div>
 		<div class="attachment-options">
 			<div class="attachment-heading">
@@ -152,6 +181,21 @@ const eu = lang === 'eu';
 				</li>
 			</template>
 		</div>
+		<div class="form-certificate">
+			<label class="form-checkbox" for="attendance-certificate">
+				<input
+					type="checkbox"
+					id="attendance-certificate"
+					name="attendanceCertificate"
+					value="true"
+				/>
+				<span>
+					{eu
+						? 'Bertaratze-ziurtagiria behar dut (lanerako edo asegururako)'
+						: 'Necesito justificante de asistencia (trabajo o seguro)'}
+				</span>
+			</label>
+		</div>
 		<div class="form-privacy">
 			<p id="privacy-summary" class="privacy-summary">
 				{eu
@@ -186,9 +230,27 @@ const eu = lang === 'eu';
 					{eu && ' jaso dudala berresten dut'}
 				</span>
 			</label>
+			<p
+				id="privacyAcknowledged-error"
+				class="field-error"
+				data-field-error="privacyAcknowledged"
+				role="alert"
+				hidden
+			></p>
 		</div>
 		<div class="form-bottom">
-			<small>{eu ? '* Derrigorrezko eremuak' : '* Campos obligatorios'}</small>
+			<div class="form-bottom-meta">
+				<small
+					>{eu ? '* Derrigorrezko eremuak' : '* Campos obligatorios'}</small
+				>
+				<p
+					class="draft-status"
+					data-draft-status
+					role="status"
+					aria-live="polite"
+					hidden
+				></p>
+			</div>
 			<button type="submit" class="ed-pill">
 				<span data-submit-label>{eu ? 'Mezua bidali' : 'Enviar mensaje'}</span>
 				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
@@ -203,11 +265,29 @@ const eu = lang === 'eu';
 		hidden
 	></div>
 	<noscript>
-		<p>
-			{eu
-				? 'Formularioak JavaScript behar du. Telefonoz edo WhatsApp bidez harremanetan jar zaitezke.'
-				: 'El formulario necesita JavaScript. Puedes contactar por teléfono o WhatsApp.'}
-		</p>
+		<div class="noscript-fallback">
+			<p>
+				{eu
+					? 'Formularioak JavaScript behar du. Zuzenean harremanetan jar zaitezke WhatsApp bidez edo telefonoz:'
+					: 'El formulario necesita JavaScript. Puedes contactar directamente por WhatsApp o por teléfono:'}
+			</p>
+			<div class="noscript-links">
+				<a
+					href={WhatsApp.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="noscript-link"
+				>
+					WhatsApp · {WhatsApp.name}
+				</a>
+				<a href={Phone.url} class="noscript-link">
+					{eu ? 'Deitu' : 'Llamar'} · {Phone.name}
+				</a>
+				<a href={WhatsApp.urlCall} class="noscript-link">
+					{eu ? 'Mugikorra' : 'Móvil'} · {WhatsApp.name}
+				</a>
+			</div>
+		</div>
 	</noscript>
 </laguntza-contact>
 <style>
@@ -224,6 +304,10 @@ const eu = lang === 'eu';
 	.privacy-summary {
 		margin: 0 0 10px;
 	}
+	.form-certificate {
+		margin: 0 0 12px;
+	}
+	.form-checkbox,
 	.privacy-acknowledgement {
 		display: flex;
 		align-items: flex-start;
@@ -236,6 +320,7 @@ const eu = lang === 'eu';
 		line-height: 1.6;
 		cursor: pointer;
 	}
+	.form-checkbox span,
 	.privacy-acknowledgement span {
 		color: var(--lf-ink);
 	}
@@ -324,6 +409,21 @@ const eu = lang === 'eu';
 		border-color: var(--lf-text-accent, #37697a);
 		outline: 2px solid var(--lf-text-accent, #37697a);
 		outline-offset: 2px;
+	}
+	input:not([type='file']):not([type='checkbox'])[aria-invalid='true'],
+	textarea[aria-invalid='true'] {
+		border-bottom: 2px solid var(--lf-error-border, #b85435);
+	}
+	.field-error {
+		margin: 8px 0 0;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1.5;
+		color: var(--lf-error-text, #9e452a);
+	}
+	.field-error[hidden],
+	.draft-status[hidden] {
+		display: none;
 	}
 	.attachment-options {
 		margin-block: 4px 30px;
@@ -506,24 +606,139 @@ const eu = lang === 'eu';
 		border-top: 1px solid var(--lf-line);
 		padding-top: 25px;
 	}
-	.form-bottom > small {
+	.form-bottom-meta {
+		display: grid;
+		gap: 4px;
+	}
+	.form-bottom-meta small {
 		font-size: 10px;
+		color: var(--lf-muted);
+	}
+	.draft-status {
+		margin: 0;
+		font-size: 12px;
+		line-height: 1.4;
 		color: var(--lf-muted);
 	}
 	.form-status {
 		font-size: 15px;
-		padding: 24px;
+		padding: 20px 24px;
 		background: var(--lf-success-surface, #e3ece7);
-		border-radius: 12px;
+		border: 1px solid var(--lf-line);
+		border-radius: 14px;
 		margin-top: 24px;
-		line-height: 1.8;
+		line-height: 1.65;
 	}
 	.form-status[data-error] {
-		background: var(--lf-error-surface, #f8e9df);
-		color: var(--lf-error-text, #733a24);
+		background: var(--lf-error-surface, #fdf2ee);
+		border-color: var(--lf-error-border-soft, #eed3c9);
+		color: var(--lf-error-text, #7c3721);
 	}
 	.form-status[hidden] {
 		display: none;
+	}
+	.form-status :global(.status-heading) {
+		margin: 0 0 6px;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.45;
+	}
+	.form-status :global(.status-copy) {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+	.form-status :global(.status-actions) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+		margin-top: 14px;
+	}
+	.form-status :global(.status-action) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 36px;
+		padding: 7px 14px;
+		border-radius: 999px;
+		border: 1px solid var(--lf-error-border-soft, #e2c2b6);
+		background: var(--lf-paper, #ffffff);
+		color: var(--lf-error-text, #5c2918);
+		font: inherit;
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			border-color 0.2s,
+			background 0.2s;
+	}
+	.form-status :global(.status-action:hover) {
+		border-color: var(--lf-error-border, #b85435);
+	}
+	.form-status :global(.status-action--primary) {
+		background: var(--lf-error-border, #b85435);
+		border-color: var(--lf-error-border, #b85435);
+		color: #ffffff;
+	}
+	.form-status :global(.status-action--primary:hover) {
+		background: #9e452a;
+		border-color: #9e452a;
+	}
+	.form-status :global(.status-summary) {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 6px 16px;
+		margin: 14px 0 0;
+		padding-top: 14px;
+		border-top: 1px solid var(--lf-line);
+		font-size: 13px;
+		line-height: 1.5;
+	}
+	.form-status :global(.status-summary dt) {
+		color: var(--lf-muted);
+		font-weight: 500;
+	}
+	.form-status :global(.status-summary dd) {
+		margin: 0;
+		color: var(--lf-ink);
+		overflow-wrap: anywhere;
+	}
+	.noscript-fallback {
+		margin-top: 24px;
+		padding: 20px 24px;
+		border-radius: 14px;
+		border: 1px solid var(--lf-line);
+		background: var(--lf-surface-soft, #eef1eb);
+		font-size: 14px;
+		line-height: 1.65;
+	}
+	.noscript-fallback p {
+		margin: 0 0 12px;
+	}
+	.noscript-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.noscript-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 36px;
+		padding: 7px 14px;
+		border-radius: 999px;
+		border: 1px solid var(--lf-border-strong, #a6b5ac);
+		background: var(--lf-paper, #fbfbf8);
+		color: var(--lf-ink);
+		font-size: 13px;
+		font-weight: 500;
+		text-decoration: none;
+	}
+	.noscript-link:hover {
+		border-color: var(--lf-teal);
+		color: var(--lf-teal);
 	}
 	button[aria-busy='true'] svg {
 		animation: busy 1.2s linear infinite;
