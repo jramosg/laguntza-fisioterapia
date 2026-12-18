@@ -314,6 +314,80 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('bilingual gift voucher pages render, preserve language switching, and are linked from services', async () => {
+	for (const [lang, altLang, heading] of [
+		['es', 'eu', 'Regala salud.'],
+		['eu', 'es', 'Oparitu osasuna.']
+	]) {
+		const servicesRes = await fetch(`${base}/${lang}/services/`);
+		assert.equal(servicesRes.status, 200);
+		const servicesHtml = await servicesRes.text();
+		assert.ok(
+			servicesHtml.includes(`href="/${lang}/bono-regalo/"`),
+			`Expected /${lang}/services/ to link to /${lang}/bono-regalo/`
+		);
+
+		const voucherRes = await fetch(`${base}/${lang}/bono-regalo/`);
+		assert.equal(voucherRes.status, 200);
+		const voucherHtml = await voucherRes.text();
+		assert.match(voucherHtml, new RegExp(`<html[^>]+lang="${lang}"`));
+		assert.ok(voucherHtml.includes(heading));
+		assert.ok(
+			voucherHtml.includes(`href="/${altLang}/bono-regalo/"`),
+			`Expected language switcher on /${lang}/bono-regalo/ to link to /${altLang}/bono-regalo/`
+		);
+		assert.ok(voucherHtml.includes('https://wa.me/34688734113?text='));
+	}
+});
+
+test('voucherRequest action validates valid submissions and rejects malformed, honeypot, or missing-privacy requests', async () => {
+	const validRes = await fetch(`${base}/_actions/voucherRequest/`, {
+		method: 'POST',
+		headers: { Origin: base },
+		body: makeVoucherForm()
+	});
+	assert.equal(validRes.status, 200);
+	const body = await validRes.text();
+	assert.match(body, /delivered/);
+	assert.match(body, /LAG-/);
+
+	for (const changes of [
+		{ name: '' },
+		{ email: 'bad' },
+		{ recipientName: '' },
+		{ tier: '99-sessions' },
+		{ website: 'spam-bot' },
+		{ privacyAcknowledged: 'on' }
+	]) {
+		const form = makeVoucherForm();
+		for (const [key, value] of Object.entries(changes)) form.set(key, value);
+		const res = await fetch(`${base}/_actions/voucherRequest/`, {
+			method: 'POST',
+			headers: { Origin: base },
+			body: form
+		});
+		assert.equal(res.status, 400);
+	}
+});
+
+function makeVoucherForm() {
+	const form = new FormData();
+	for (const [key, value] of Object.entries({
+		requestId: crypto.randomUUID(),
+		lang: 'es',
+		tier: '3-sessions',
+		name: 'Ane Etxebarria',
+		email: 'buyer@example.com',
+		phone: '688 111 222',
+		recipientName: 'Mikel Etxebarria',
+		dedication: 'Zorionak!',
+		privacyAcknowledged: 'informed',
+		website: ''
+	}))
+		form.set(key, value);
+	return form;
+}
+
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({
