@@ -314,6 +314,101 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('all eight bilingual municipality routes render statically with SEO, schemas, transit, services, and cross-links', async () => {
+	const { existsSync, readFileSync } = await import('node:fs');
+	const slugs = ['hernani', 'andoain', 'lasarte-oria', 'donostia'];
+	const serviceSlugs = [
+		'fisioterapia-gipuzkoa',
+		'terapia-manual-gipuzkoa',
+		'osteopatia-gipuzkoa',
+		'rehabilitacion-ejercicio-terapeutico-gipuzkoa',
+		'puncion-seca-gipuzkoa',
+		'fisioterapia-deportiva-gipuzkoa'
+	];
+	const sitemap = readFileSync('dist/client/sitemap-0.xml', 'utf8');
+
+	for (const lang of ['es', 'eu']) {
+		const homeRes = await fetch(`${base}/${lang}/`);
+		assert.equal(homeRes.status, 200);
+		const homeHtml = await homeRes.text();
+		for (const slug of slugs) {
+			assert.ok(
+				homeHtml.includes(`href="/${lang}/zona/${slug}/"`),
+				`Expected homepage /${lang}/ to link to /${lang}/zona/${slug}/`
+			);
+		}
+
+		for (const slug of slugs) {
+			assert.equal(
+				existsSync(`dist/client/${lang}/zona/${slug}/index.html`),
+				true,
+				`Expected static file for /${lang}/zona/${slug}/`
+			);
+			const response = await fetch(`${base}/${lang}/zona/${slug}/`);
+			assert.equal(response.status, 200);
+			const html = await response.text();
+
+			assert.match(html, new RegExp(`<html[^>]+lang="${lang}"`));
+			assert.ok(
+				html.includes(
+					`rel="canonical" href="https://laguntzafisioterapia.com/${lang}/zona/${slug}/"`
+				),
+				`Missing canonical URL on /${lang}/zona/${slug}/`
+			);
+			assert.ok(
+				html.includes(
+					`hreflang="es" href="https://laguntzafisioterapia.com/es/zona/${slug}/"`
+				) &&
+					html.includes(
+						`hreflang="eu" href="https://laguntzafisioterapia.com/eu/zona/${slug}/"`
+					),
+				`Missing reciprocal hreflang links on /${lang}/zona/${slug}/`
+			);
+
+			const expectedCrumb = lang === 'eu' ? 'Eremuak' : 'Zonas';
+			assert.match(
+				html,
+				new RegExp(
+					`href="/${lang}/#visit-title"[^>]*>\\s*${expectedCrumb}\\s*</a>`
+				),
+				`Expected zone breadcrumb on /${lang}/zona/${slug}/`
+			);
+			assert.ok(
+				html.includes('"@type":"BreadcrumbList"') &&
+					html.includes('"@type":"FAQPage"'),
+				`Expected BreadcrumbList and FAQPage JSON-LD on /${lang}/zona/${slug}/`
+			);
+			assert.ok(
+				html.includes('https://wa.me/34688734113') &&
+					html.includes('tel:+34688734113') &&
+					html.includes('tel:+34943036070') &&
+					html.includes('https://maps.app.goo.gl/ct7ZQvDpocAY3V5ZA'),
+				`Expected WhatsApp, phone, and Google Maps links on /${lang}/zona/${slug}/`
+			);
+
+			for (const serviceSlug of serviceSlugs) {
+				assert.ok(
+					html.includes(`href="/${lang}/services/${serviceSlug}/"`),
+					`Expected service link /${lang}/services/${serviceSlug}/ on /${lang}/zona/${slug}/`
+				);
+			}
+			for (const otherSlug of slugs.filter(s => s !== slug)) {
+				assert.ok(
+					html.includes(`href="/${lang}/zona/${otherSlug}/"`),
+					`Expected cross-town link /${lang}/zona/${otherSlug}/ on /${lang}/zona/${slug}/`
+				);
+			}
+
+			assert.ok(
+				sitemap.includes(
+					`<loc>https://laguntzafisioterapia.com/${lang}/zona/${slug}/</loc>`
+				),
+				`Expected sitemap entry for /${lang}/zona/${slug}/`
+			);
+		}
+	}
+});
+
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({

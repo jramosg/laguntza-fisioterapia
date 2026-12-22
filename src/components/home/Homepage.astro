@@ -360,9 +360,14 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 			</div>
 			<div>
 				<h3 class="eyebrow">{c.visitNearLabel}</h3>
-				<dl>
-					{c.visitNear.map(row => <div>
-						<dt>{row.town}</dt>
+				<dl class="visit-near-list">
+					{c.visitNear.map(row => <div class="visit-near-row">
+						<dt>
+							<a class="visit-near-link" href={`/${lang}/zona/${row.slug}/`}>
+								<span>{row.town}</span>
+								<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+							</a>
+						</dt>
 						<dd>{row.distance}</dd>
 					</div>)}
 				</dl>
@@ -599,6 +604,43 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 		text-align: right;
 		color: var(--lf-text-muted, #5c6b64);
 		font-variant-numeric: tabular-nums;
+	}
+	.visit-near-row {
+		position: relative;
+		align-items: center;
+		min-height: 44px;
+		transition: border-color 200ms;
+	}
+	.visit-near-row:hover {
+		border-bottom-color: var(--lf-text-accent, #37697a);
+	}
+	.visit-near-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: inherit;
+		text-decoration: none;
+		transition: color 200ms;
+	}
+	.visit-near-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.visit-near-link :global(svg) {
+		width: 14px;
+		height: 14px;
+		opacity: 0.55;
+		transition:
+			opacity 200ms,
+			transform 250ms var(--ease);
+	}
+	.visit-near-row:hover .visit-near-link {
+		color: var(--lf-text-accent, #37697a);
+	}
+	.visit-near-row:hover .visit-near-link :global(svg) {
+		opacity: 1;
+		transform: translate(2px, -2px);
 	}
 	.location-dot {
 		width: 6px;
