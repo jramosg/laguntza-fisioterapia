@@ -314,6 +314,35 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('SSR server chunks stay under 512 KiB and never bundle wildcard astro-icon includes', async () => {
+	const { readdirSync, readFileSync, statSync } = await import('node:fs');
+	const { join } = await import('node:path');
+	const chunksDir = 'dist/server/chunks';
+	const maxBytes = 512 * 1024;
+	const wildcardIncludeRe =
+		/["']?include["']?\s*:\s*\{[^}]*\[\s*["']\*["']\s*\]/;
+
+	const files = readdirSync(chunksDir);
+	assert.ok(
+		files.length > 0,
+		'Expected built server chunks in dist/server/chunks'
+	);
+
+	for (const file of files) {
+		const fullPath = join(chunksDir, file);
+		const size = statSync(fullPath).size;
+		assert.ok(
+			size <= maxBytes,
+			`Server chunk ${file} is ${(size / 1024).toFixed(1)} KiB (limit: 512 KiB)`
+		);
+		const content = readFileSync(fullPath, 'utf8');
+		assert.ok(
+			!wildcardIncludeRe.test(content),
+			`Server chunk ${file} contains a wildcard astro-icon include entry`
+		);
+	}
+});
+
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({
