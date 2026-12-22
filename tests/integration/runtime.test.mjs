@@ -201,10 +201,118 @@ test('accepts the validated HTTPS origin forwarded by Nginx', async () => {
 	});
 	assert.equal(response.status, 200);
 });
-test('missing pages return the bilingual custom 404', async () => {
-	const response = await fetch(`${base}/not-a-real-page/`);
-	assert.equal(response.status, 404);
-	assert.match(await response.text(), /missing-page/);
+test('missing pages return the bilingual custom 404 without hreflang links', async () => {
+	for (const missingPath of ['/not-a-real-page/', '/es/not-a-real-page/']) {
+		const response = await fetch(`${base}${missingPath}`);
+		assert.equal(response.status, 404);
+		const html = await response.text();
+		assert.match(html, /missing-page/);
+		assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+		assert.doesNotMatch(
+			html,
+			/<link[^>]+rel="alternate"[^>]+hreflang=/i,
+			`Did not expect hreflang links on 404 route ${missingPath}`
+		);
+	}
+});
+
+test('built sitemap excludes root and noindex privacy pages and reflects config lastmod dates', async () => {
+	const { execSync } = await import('node:child_process');
+	const { readFileSync } = await import('node:fs');
+	const sitemap = readFileSync('dist/client/sitemap-0.xml', 'utf8');
+
+	assert.doesNotMatch(
+		sitemap,
+		/<loc>https:\/\/laguntzafisioterapia\.com\/<\/loc>/
+	);
+	assert.doesNotMatch(sitemap, /\/privacy\/<\/loc>/);
+	assert.doesNotMatch(sitemap, /\/legal\/<\/loc>/);
+
+	const homeConfigCommit = execSync(
+		'git log -1 --format=%cI -- src/config/home.ts',
+		{ encoding: 'utf8' }
+	).trim();
+	const expectedHomeMs = Date.parse(homeConfigCommit);
+	assert.ok(
+		Number.isFinite(expectedHomeMs),
+		'Expected valid git commit timestamp for src/config/home.ts'
+	);
+
+	for (const url of [
+		'https://laguntzafisioterapia.com/es/',
+		'https://laguntzafisioterapia.com/eu/',
+		'https://laguntzafisioterapia.com/es/services/',
+		'https://laguntzafisioterapia.com/es/contact/'
+	]) {
+		const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		const match = sitemap.match(
+			new RegExp(`<url><loc>${escapedUrl}</loc><lastmod>([^<]+)</lastmod>`, 'i')
+		);
+		assert.ok(match, `Expected sitemap entry with lastmod for ${url}`);
+		assert.ok(
+			Date.parse(match[1]) >= expectedHomeMs,
+			`Expected lastmod for ${url} (${match[1]}) to be at least ${homeConfigCommit}`
+		);
+	}
+});
+
+test('localized pages emit practitioner author, valid hreflang and Twitter card tags without unverified handles', async () => {
+	for (const [path, subpath] of [
+		['/es/', '/'],
+		['/eu/', '/'],
+		['/es/services/', '/services/'],
+		['/eu/about/', '/about/']
+	]) {
+		const response = await fetch(`${base}${path}`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+		assert.match(
+			html,
+			/<meta name="author" content="Jokin Ramos González"/,
+			`Expected practitioner author meta tag on ${path}`
+		);
+		assert.doesNotMatch(
+			html,
+			/<meta name="author" content="Jon Ramos"/,
+			`Did not expect hardcoded developer author on ${path}`
+		);
+		assert.match(
+			html,
+			/<meta name="robots" content="index, follow/,
+			`Expected indexable robots directive on ${path}`
+		);
+		assert.ok(
+			html.includes(
+				`<link rel="alternate" hreflang="es" href="https://laguntzafisioterapia.com/es${subpath}">`
+			),
+			`Expected es hreflang link on ${path}`
+		);
+		assert.ok(
+			html.includes(
+				`<link rel="alternate" hreflang="eu" href="https://laguntzafisioterapia.com/eu${subpath}">`
+			),
+			`Expected eu hreflang link on ${path}`
+		);
+		assert.ok(
+			html.includes(
+				`<link rel="alternate" hreflang="x-default" href="https://laguntzafisioterapia.com/es${subpath}">`
+			),
+			`Expected x-default hreflang link on ${path}`
+		);
+		assert.match(
+			html,
+			/<meta name="twitter:card" content="summary_large_image"/
+		);
+		assert.match(html, /<meta name="twitter:title" content="[^"]+"/);
+		assert.match(html, /<meta name="twitter:description" content="[^"]+"/);
+		assert.match(html, /<meta name="twitter:image" content="https:\/\/[^"]+"/);
+		assert.doesNotMatch(
+			html,
+			/(?<![\w.+-])@laguntzafisio\b/,
+			`Did not expect unverified @laguntzafisio handle on ${path}`
+		);
+		assert.doesNotMatch(html, /<meta name="twitter:(creator|site)"/);
+	}
 });
 test('legal identifier is resolved only at runtime and legal pages are not generated as static files', async () => {
 	const { existsSync } = await import('node:fs');

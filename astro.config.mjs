@@ -84,7 +84,10 @@ export default defineConfig({
 				else item.priority = 0.7;
 				return item;
 			},
-			filter: page => page !== 'https://laguntzafisioterapia.com/',
+			filter: page => {
+				const pathname = new URL(page).pathname;
+				return pathname !== '/' && !/^\/(es|eu)\/privacy\/?$/.test(pathname);
+			},
 			i18n: {
 				defaultLocale: 'es',
 				// These are the hreflang codes the sitemap emits, and they have
@@ -109,12 +112,23 @@ export default defineConfig({
 	image: { layout: 'constrained' }
 });
 
+const routeConfigDeps = {
+	index: ['src/config/home.ts', 'src/config/company.ts'],
+	services: [
+		'src/config/home.ts',
+		'src/config/company.ts',
+		'src/config/faq.ts'
+	],
+	about: ['src/config/practitioner.ts'],
+	contact: ['src/config/home.ts', 'src/config/company.ts']
+};
+
 /**
  * Last commit date of the files behind a URL, as an ISO string.
  *
- * Both halves matter: the route file and the translation file, because the
- * prose for every page lives in src/i18n/ui.ts. Whichever changed last is
- * when the page really changed.
+ * Tracks the route file, shared translations, and any route-specific config
+ * files that provide content for the page. Whichever changed last is when the
+ * page really changed.
  */
 function lastModifiedFor(url) {
 	const path = new URL(url).pathname
@@ -125,7 +139,7 @@ function lastModifiedFor(url) {
 	// treatment route, whose prose lives in src/config/treatments.ts.
 	const routeFile = `src/pages/[lang]/${route}.astro`;
 	const candidates = existsSync(routeFile)
-		? [routeFile, 'src/i18n/ui.ts']
+		? [routeFile, 'src/i18n/ui.ts', ...(routeConfigDeps[route] ?? [])]
 		: [
 				'src/pages/[lang]/services/[treatment].astro',
 				'src/config/treatments.ts'
