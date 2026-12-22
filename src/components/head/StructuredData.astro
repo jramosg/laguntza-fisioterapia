@@ -186,6 +186,13 @@ const structuredData = {
 		},
 		{ name: 'Punción seca', slug: 'puncion-seca-gipuzkoa' },
 		{ name: 'Fisioterapia deportiva', slug: 'fisioterapia-deportiva-gipuzkoa' },
+		{
+			name:
+				lang === 'eu'
+					? 'Ekografia muskulueskeletikoa'
+					: 'Ecografía musculoesquelética',
+			slug: 'ecografia-musculoesqueletica-gipuzkoa'
+		},
 		{ name: 'Neuromodulación' }
 	].map(({ name, slug }) => ({
 		'@type': 'MedicalTherapy',
@@ -201,7 +208,10 @@ const structuredData = {
 		'Ejercicio terapéutico',
 		'Punción seca',
 		'Neuromodulación',
-		'Fisioterapia deportiva'
+		'Fisioterapia deportiva',
+		lang === 'eu'
+			? 'Ekografia muskulueskeletikoa'
+			: 'Ecografía musculoesquelética'
 	]
 };
 
@@ -223,7 +233,10 @@ const professionalData = {
 		'Punción Seca',
 		'Neuromodulación',
 		'Rehabilitación Deportiva',
-		'Terapia Manual'
+		'Terapia Manual',
+		lang === 'eu'
+			? 'Ekografia muskulueskeletikoa'
+			: 'Ecografía musculoesquelética'
 	],
 	alumniOf: {
 		'@type': 'CollegeOrUniversity',

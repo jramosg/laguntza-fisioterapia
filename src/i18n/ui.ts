@@ -264,7 +264,7 @@ export const ui = {
 			'Tecnología avanzada para el tratamiento del dolor y la modulación del sistema nervioso.',
 		'service.physio.service-6-title': 'Ecografía',
 		'service.physio.service-6-text':
-			'Diagnóstico por imagen para una valoración precisa de lesiones musculoesqueléticas.',
+			'Valoración fisioterapéutica por imagen en tiempo real para lesiones musculoesqueléticas y técnicas guiadas.',
 		'service.physio.why-title': '¿Por qué elegirnos?',
 		'service.physio.why-1': 'Atención personalizada y cercana',
 		'service.physio.why-2': 'Tratamiento basado en evidencia científica',
@@ -708,7 +708,7 @@ export const ui = {
 			'Minaren tratamendurako eta nerbio-sistemaren modulaziorako teknologia aurreratua.',
 		'service.physio.service-6-title': 'Ekografia',
 		'service.physio.service-6-text':
-			'Muskulu-eskeletiko lesioen balorazio zehatzerako irudiaren bidezko diagnostikoa.',
+			'Irudi bidezko balorazio fisioterapeutikoa denbora errealean, lesio muskulueskeletikoetarako eta teknika gidatuetarako.',
 		'service.physio.why-title': 'Zergatik aukeratu gu?',
 		'service.physio.why-1': 'Arreta pertsonalizatu eta gertukoa',
 		'service.physio.why-2': 'Ebidentzia zientifikoan oinarritutako tratamendua',
