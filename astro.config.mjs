@@ -80,7 +80,8 @@ export default defineConfig({
 				const depth = path.split('/').filter(Boolean).length;
 				if (depth <= 1) item.priority = 1;
 				else if (path.endsWith('/services')) item.priority = 0.9;
-				else if (path.includes('/services/')) item.priority = 0.8;
+				else if (path.includes('/services/') || path.includes('/zona/'))
+					item.priority = 0.8;
 				else item.priority = 0.7;
 				return item;
 			},
@@ -121,15 +122,21 @@ function lastModifiedFor(url) {
 		.replace(/^\/(es|eu)/, '')
 		.replace(/\/$/, '');
 	const route = path === '' ? 'index' : path.replace(/^\//, '');
-	// Pages without a route file of their own come from the dynamic
-	// treatment route, whose prose lives in src/config/treatments.ts.
+	// Pages without a route file of their own come from either the dynamic
+	// municipality route (src/config/locations.ts) or the dynamic treatment
+	// route (src/config/treatments.ts).
 	const routeFile = `src/pages/[lang]/${route}.astro`;
 	const candidates = existsSync(routeFile)
 		? [routeFile, 'src/i18n/ui.ts']
-		: [
-				'src/pages/[lang]/services/[treatment].astro',
-				'src/config/treatments.ts'
-			];
+		: path.startsWith('/zona/')
+			? [
+					'src/pages/[lang]/zona/[municipality].astro',
+					'src/config/locations.ts'
+				]
+			: [
+					'src/pages/[lang]/services/[treatment].astro',
+					'src/config/treatments.ts'
+				];
 	const dates = candidates
 		.map(file => {
 			try {

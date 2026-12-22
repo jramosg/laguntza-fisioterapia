@@ -55,10 +55,10 @@ export const home = {
 		],
 		visitNearLabel: 'Hemendik gertu',
 		visitNear: [
-			{ town: 'Hernani', distance: '3 km' },
-			{ town: 'Andoain', distance: '4 km' },
-			{ town: 'Lasarte-Oria', distance: '6 km' },
-			{ town: 'Donostia', distance: '10 km' }
+			{ town: 'Hernani', distance: '3 km', slug: 'hernani' },
+			{ town: 'Andoain', distance: '4 km', slug: 'andoain' },
+			{ town: 'Lasarte-Oria', distance: '6 km', slug: 'lasarte-oria' },
+			{ town: 'Donostia', distance: '10 km', slug: 'donostia' }
 		],
 		visitNote: 'Urnietako erdigunean, Zubitxo plazan.',
 		title: ['Mugitu berriro.', 'Izan zu berriro.'],
@@ -244,10 +244,10 @@ export const home = {
 		],
 		visitNearLabel: 'Cerca de',
 		visitNear: [
-			{ town: 'Hernani', distance: '3 km' },
-			{ town: 'Andoain', distance: '4 km' },
-			{ town: 'Lasarte-Oria', distance: '6 km' },
-			{ town: 'Donostia', distance: '10 km' }
+			{ town: 'Hernani', distance: '3 km', slug: 'hernani' },
+			{ town: 'Andoain', distance: '4 km', slug: 'andoain' },
+			{ town: 'Lasarte-Oria', distance: '6 km', slug: 'lasarte-oria' },
+			{ town: 'Donostia', distance: '10 km', slug: 'donostia' }
 		],
 		visitNote: 'En el centro de Urnieta, en la plaza Zubitxo.',
 		title: ['Vuelve a moverte.', 'Vuelve a ser tú.'],

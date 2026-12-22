@@ -1,0 +1,594 @@
+---
+import Layout from '@layouts/Page.astro';
+import SectionHero from '@components/SectionHero.astro';
+import { Icon } from 'astro-icon/components';
+import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
+import type { Langs } from '@i18n/ui';
+import {
+	MUNICIPALITIES,
+	CORE_LOCATION_SERVICES,
+	type Municipality
+} from '@config/locations';
+import { Address, Phone, WhatsApp } from '@config/company';
+import { buildWhatsAppUrl } from '@lib/whatsapp-booking';
+import ConsultaSala from '@images/consulta-sala.jpg';
+
+export function getStaticPaths() {
+	return getStaticLangPaths().flatMap(({ params }) =>
+		MUNICIPALITIES.map(municipality => ({
+			params: { lang: params.lang, municipality: municipality.slug },
+			props: { municipality }
+		}))
+	);
+}
+
+interface Props {
+	municipality: Municipality;
+}
+
+const lang: Langs = getLangFromUrl(Astro.url);
+const { municipality } = Astro.props;
+const c = municipality.copy[lang];
+const services = CORE_LOCATION_SERVICES[lang];
+const otherMunicipalities = MUNICIPALITIES.filter(
+	m => m.slug !== municipality.slug
+);
+const bookingUrl = buildWhatsAppUrl(WhatsApp.url, c.whatsappMessage);
+
+const seo = {
+	title: c.seoTitle,
+	description: c.seoDescription,
+	breadcrumb: [
+		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
+		{
+			name: lang === 'eu' ? 'Eremuak' : 'Zonas',
+			url: `/${lang}/#visit-title`
+		},
+		{ name: c.shortName, url: `/${lang}/zona/${municipality.slug}/` }
+	]
+};
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: c.faqs.map(({ q, a }) => ({
+		'@type': 'Question',
+		name: q,
+		acceptedAnswer: { '@type': 'Answer', text: a }
+	}))
+};
+---
+
+<Layout {seo}>
+	<script
+		slot="head"
+		type="application/ld+json"
+		set:html={JSON.stringify(faqSchema)}
+	/>
+	<SectionHero
+		id={`zona-${municipality.slug}-hero`}
+		image={ConsultaSala}
+		imageAlt={c.imageAlt}
+		imagePosition="center"
+		imageLayout="split"
+		showImageCaption={false}
+		eyebrow={c.shortName}
+		kicker={c.kicker}
+		bookLabel={
+			lang === 'eu'
+				? 'Hitzordua hartu WhatsApp bidez'
+				: 'Pedir cita por WhatsApp'
+		}
+		{bookingUrl}
+	>
+		<h1 slot="title">{c.heroTitle}</h1>
+		<Fragment slot="desc">{c.heroIntro}</Fragment>
+		<div slot="chips" class="zone-hero-call">
+			<span
+				>{lang === 'eu' ? 'Edo deitu zuzenean:' : 'O llama directamente:'}</span
+			>
+			<a href={WhatsApp.urlCall}>{WhatsApp.name}</a>
+			<span aria-hidden="true">·</span>
+			<a href={Phone.url}>{Phone.name}</a>
+		</div>
+	</SectionHero>
+
+	<div class="ed-shell zone-main">
+		<section
+			class="zone-section"
+			aria-labelledby={`access-${municipality.slug}-title`}
+		>
+			<div class="zone-section-head">
+				<p class="ed-kicker zone-kicker">{c.accessEyebrow}</p>
+				<h2 id={`access-${municipality.slug}-title`}>{c.accessTitle}</h2>
+			</div>
+			<div class="zone-access-grid">
+				<article class="zone-card">
+					<div>
+						<div class="zone-card-head">
+							<Icon name="mdi:car-outline" aria-hidden="true" />
+							<h3>{c.drivingTitle}</h3>
+						</div>
+						<p class="zone-card-body">{c.drivingText}</p>
+						<p class="zone-card-note">{c.parkingNote}</p>
+					</div>
+					<div class="zone-card-foot">
+						<a
+							class="zone-inline-link"
+							href={Address.url}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<span>
+								{lang === 'eu'
+									? 'Nola iritsi Google Maps-en'
+									: 'Cómo llegar en Google Maps'}
+							</span>
+							<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+						</a>
+					</div>
+				</article>
+
+				<article class="zone-card">
+					<div>
+						<div class="zone-card-head">
+							<Icon name="mdi:train" aria-hidden="true" />
+							<h3>{c.transitTitle}</h3>
+						</div>
+						<p class="zone-card-body">{c.transitText}</p>
+					</div>
+					<div class="zone-card-foot zone-schedule-foot">
+						<Icon name="mdi:clock-outline" aria-hidden="true" />
+						<span>{c.scheduleNote}</span>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<section
+			class="zone-section"
+			aria-labelledby={`services-${municipality.slug}-title`}
+		>
+			<div class="zone-section-head">
+				<p class="ed-kicker zone-kicker">{c.servicesEyebrow}</p>
+				<h2 id={`services-${municipality.slug}-title`}>{c.servicesTitle}</h2>
+			</div>
+			<div class="zone-services-grid">
+				{services.map(service => <a
+					class="zone-service-card"
+					href={`/${lang}/services/${service.slug}/`}
+				>
+					<div class="zone-service-head">
+						<h3>{service.title}</h3>
+						<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+					</div>
+					<p>{service.description}</p>
+				</a>)}
+			</div>
+		</section>
+
+		<section
+			class="zone-section"
+			aria-labelledby={`faq-${municipality.slug}-title`}
+		>
+			<div class="zone-faq-wrap">
+				<p class="ed-kicker zone-kicker">{c.faqEyebrow}</p>
+				<h2 id={`faq-${municipality.slug}-title`}>{c.faqTitle}</h2>
+				<div class="zone-faq-list">
+					{c.faqs.map((faq, index) => <details
+						class="zone-faq-item"
+						open={index === 0}
+					>
+						<summary class="zone-faq-q">
+							<span>{faq.q}</span>
+							<Icon
+								name="mdi:chevron-down"
+								class="zone-faq-chevron"
+								aria-hidden="true"
+							/>
+						</summary>
+						<p class="zone-faq-a">{faq.a}</p>
+					</details>)}
+				</div>
+			</div>
+
+			<div class="zone-cta-strip">
+				<div class="zone-cta-copy">
+					<p class="zone-cta-address">
+						<strong>Laguntza Fisioterapia</strong> · Zubitxo Plaza 3,{' '}
+						{lang === 'eu' ? '2. etxabea' : 'Bajo 2'}, 20130 Urnieta
+					</p>
+					<p class="zone-cta-sub">
+						{lang === 'eu'
+							? 'Aldez aurreko hitzorduarekin · Euskaraz eta gaztelaniaz'
+							: 'Atención con cita previa · En euskera y castellano'}
+					</p>
+				</div>
+				<div class="zone-cta-actions">
+					<a
+						class="ed-pill"
+						href={bookingUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{lang === 'eu'
+							? 'Idatzi WhatsApp bidez'
+							: 'Pedir cita por WhatsApp'}
+						<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+					</a>
+					<a class="zone-phone-pill" href={WhatsApp.urlCall}>
+						<Icon name="mdi:phone-outline" aria-hidden="true" />
+						<span>{WhatsApp.name}</span>
+					</a>
+				</div>
+			</div>
+
+			<nav
+				class="zone-nearby"
+				aria-label={
+					lang === 'eu' ? 'Inguruko beste herri batzuk' : 'Otras zonas cercanas'
+				}
+			>
+				<span class="zone-nearby-label">
+					{lang === 'eu'
+						? 'Inguruko beste herri batzuk:'
+						: 'Otras zonas cercanas:'}
+				</span>
+				{otherMunicipalities.map(other => <a
+					class="zone-nearby-pill"
+					href={`/${lang}/zona/${other.slug}/`}
+				>
+					{other.copy[lang].shortName}
+				</a>)}
+			</nav>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.zone-hero-call {
+		margin-top: 16px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px 10px;
+		font-size: 13px;
+		color: var(--lf-muted);
+	}
+	.zone-hero-call a {
+		color: var(--lf-ink);
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		min-height: 44px;
+		display: inline-flex;
+		align-items: center;
+	}
+	.zone-hero-call a:hover {
+		color: var(--lf-teal);
+	}
+	.zone-main {
+		padding-bottom: 84px;
+	}
+	.zone-section {
+		padding-block: 56px;
+		border-top: 1px solid var(--lf-line);
+	}
+	.zone-section-head {
+		margin-bottom: 36px;
+	}
+	.zone-kicker {
+		color: var(--lf-teal);
+		margin-bottom: 12px;
+	}
+	.zone-section h2 {
+		margin: 0;
+		font-size: clamp(26px, 2.8vw, 36px);
+		line-height: 1.15;
+		color: var(--lf-ink);
+	}
+	.zone-access-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 24px;
+	}
+	.zone-card {
+		border: 1px solid var(--lf-line);
+		border-radius: 24px;
+		background: var(--lf-surface-soft, #f4f6f2);
+		padding: 32px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 24px;
+	}
+	.zone-card-head {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-bottom: 16px;
+	}
+	.zone-card-head :global(svg) {
+		width: 22px;
+		height: 22px;
+		color: var(--lf-teal);
+		flex-shrink: 0;
+	}
+	.zone-card-head h3 {
+		margin: 0;
+		font-size: 20px;
+		line-height: 1.3;
+		color: var(--lf-ink);
+	}
+	.zone-card-body {
+		margin: 0 0 14px;
+		font-size: 15px;
+		line-height: 1.8;
+		color: var(--lf-muted);
+	}
+	.zone-card-note {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.75;
+		color: var(--lf-muted);
+	}
+	.zone-card-foot {
+		padding-top: 18px;
+		border-top: 1px solid var(--lf-line);
+	}
+	.zone-inline-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		font-size: 14px;
+		font-weight: 600;
+		color: var(--lf-teal);
+		text-decoration: none;
+	}
+	.zone-inline-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.zone-inline-link :global(svg) {
+		width: 17px;
+		height: 17px;
+	}
+	.zone-schedule-foot {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 14px;
+		line-height: 1.5;
+		color: var(--lf-muted);
+	}
+	.zone-schedule-foot :global(svg) {
+		width: 18px;
+		height: 18px;
+		color: var(--lf-teal);
+		flex-shrink: 0;
+	}
+	.zone-services-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+	}
+	.zone-service-card {
+		border: 1px solid var(--lf-line);
+		border-radius: 22px;
+		background: var(--lf-surface-soft, #f4f6f2);
+		padding: 26px;
+		text-decoration: none;
+		color: inherit;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 14px;
+		transition:
+			border-color 200ms,
+			transform 250ms var(--lf-ease);
+	}
+	.zone-service-card:hover {
+		border-color: var(--lf-teal);
+		transform: translateY(-2px);
+	}
+	.zone-service-head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 12px;
+	}
+	.zone-service-head h3 {
+		margin: 0;
+		font-size: 19px;
+		line-height: 1.3;
+		color: var(--lf-ink);
+		transition: color 200ms;
+	}
+	.zone-service-head :global(svg) {
+		width: 18px;
+		height: 18px;
+		color: var(--lf-muted);
+		flex-shrink: 0;
+		transition:
+			color 200ms,
+			transform 250ms var(--lf-ease);
+	}
+	.zone-service-card:hover .zone-service-head h3,
+	.zone-service-card:hover .zone-service-head :global(svg) {
+		color: var(--lf-teal);
+	}
+	.zone-service-card:hover .zone-service-head :global(svg) {
+		transform: translate(2px, -2px);
+	}
+	.zone-service-card p {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.7;
+		color: var(--lf-muted);
+	}
+	.zone-faq-wrap {
+		max-width: 780px;
+	}
+	.zone-faq-wrap h2 {
+		margin-bottom: 28px;
+	}
+	.zone-faq-list {
+		border-top: 1px solid var(--lf-line);
+	}
+	.zone-faq-item {
+		border-bottom: 1px solid var(--lf-line);
+	}
+	.zone-faq-q {
+		list-style: none;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		min-height: 60px;
+		padding-block: 18px;
+		font-size: 17px;
+		font-weight: 600;
+		line-height: 1.4;
+		color: var(--lf-ink);
+	}
+	.zone-faq-q::-webkit-details-marker {
+		display: none;
+	}
+	.zone-faq-chevron {
+		width: 20px;
+		height: 20px;
+		color: var(--lf-teal);
+		flex-shrink: 0;
+		transition: transform 250ms var(--lf-ease);
+	}
+	.zone-faq-item[open] .zone-faq-chevron {
+		transform: rotate(180deg);
+	}
+	.zone-faq-a {
+		margin: 0;
+		padding-bottom: 22px;
+		font-size: 15px;
+		line-height: 1.8;
+		color: var(--lf-muted);
+	}
+	.zone-cta-strip {
+		margin-top: 48px;
+		padding: 28px 32px;
+		border-radius: 24px;
+		border: 1px solid var(--lf-line);
+		background: var(--lf-surface-soft, #f4f6f2);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		flex-wrap: wrap;
+	}
+	.zone-cta-address {
+		margin: 0 0 4px;
+		font-size: 15px;
+		line-height: 1.5;
+		color: var(--lf-ink);
+	}
+	.zone-cta-sub {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--lf-muted);
+	}
+	.zone-cta-actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	.zone-phone-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 54px;
+		padding: 0 22px;
+		border-radius: 50px;
+		border: 1px solid var(--lf-line);
+		color: var(--lf-ink);
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 600;
+		transition:
+			border-color 200ms,
+			color 200ms;
+	}
+	.zone-phone-pill:hover {
+		border-color: var(--lf-teal);
+		color: var(--lf-teal);
+	}
+	.zone-phone-pill :global(svg) {
+		width: 18px;
+		height: 18px;
+	}
+	.zone-nearby {
+		margin-top: 40px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px 12px;
+	}
+	.zone-nearby-label {
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--lf-muted);
+		margin-right: 4px;
+	}
+	.zone-nearby-pill {
+		display: inline-flex;
+		align-items: center;
+		min-height: 40px;
+		padding: 6px 18px;
+		border-radius: 999px;
+		border: 1px solid var(--lf-line);
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--lf-ink);
+		text-decoration: none;
+		transition:
+			border-color 200ms,
+			color 200ms;
+	}
+	.zone-nearby-pill:hover {
+		border-color: var(--lf-teal);
+		color: var(--lf-teal);
+	}
+	@media (max-width: 1024px) {
+		.zone-services-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 760px) {
+		.zone-main {
+			padding-bottom: 56px;
+		}
+		.zone-section {
+			padding-block: 40px;
+		}
+		.zone-access-grid,
+		.zone-services-grid {
+			grid-template-columns: 1fr;
+		}
+		.zone-card,
+		.zone-service-card,
+		.zone-cta-strip {
+			padding: 24px;
+		}
+		.zone-faq-q {
+			font-size: 15px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.zone-service-card,
+		.zone-service-head :global(svg),
+		.zone-faq-chevron {
+			transition: none;
+		}
+	}
+</style>
