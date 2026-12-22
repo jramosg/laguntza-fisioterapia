@@ -4,6 +4,7 @@ import Taping from '@images/sports-taping.webp';
 import AnkleBand from '@images/ankle-resistance-band.webp';
 import Electro from '@images/puncture.webp';
 import type { Langs } from '@i18n/ui';
+import type { SocialImagePosition } from '@lib/social-image';
 
 // Service landing pages rendered by src/pages/[lang]/services/[treatment].astro.
 // Each entry is one page per language. Copy follows the same rule as the rest
@@ -45,6 +46,7 @@ export type Treatment = {
 	image: ImageMetadata;
 	imageLayout: 'wide' | 'portrait';
 	imagePosition: string;
+	socialImagePosition?: SocialImagePosition;
 	// A different photo for the intro, so the hero is not repeated below it.
 	introImage: ImageMetadata;
 	introPosition: string;
@@ -57,6 +59,7 @@ export const treatments: Treatment[] = [
 		image: DryNeedling,
 		imageLayout: 'portrait',
 		imagePosition: 'center 70%',
+		socialImagePosition: 'south',
 		introImage: Electro,
 		introPosition: 'center 40%',
 		copy: {
@@ -251,6 +254,7 @@ export const treatments: Treatment[] = [
 		image: Taping,
 		imageLayout: 'portrait',
 		imagePosition: 'center 45%',
+		socialImagePosition: 'centre',
 		introImage: AnkleBand,
 		introPosition: 'center 60%',
 		copy: {

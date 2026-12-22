@@ -20,6 +20,7 @@ import ConsultaEntrada from '@images/consulta-entrada.webp';
 import ConsultaEspera from '@images/consulta-espera.jpg';
 import KristalaFrentez from '@images/kristala-frentez.jpg';
 import KristalaLateralez from '@images/kristala-lateralez.jpg';
+import { getSocialImageUrl } from '@lib/social-image';
 
 export function getStaticPaths() {
 	return getStaticLangPaths();
@@ -27,6 +28,9 @@ export function getStaticPaths() {
 
 const lang: Langs = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const socialImage = await getSocialImageUrl(ConsultaSala, Astro.site, {
+	position: 'centre'
+});
 
 const seo = {
 	title:
@@ -37,6 +41,7 @@ const seo = {
 		lang === 'eu'
 			? 'Ezagutu Laguntza Fisioterapiaren kontsulta Urnietan: espazio argitsu eta irisgarria Zubitxo Plazan. Ibili eredu 3Dan etorri aurretik.'
 			: 'Conoce la consulta de Laguntza Fisioterapia en Urnieta: un espacio luminoso y accesible en Zubitxo Plaza. Recórrela en 3D antes de venir.',
+	image: socialImage,
 	breadcrumb: [
 		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
 		{

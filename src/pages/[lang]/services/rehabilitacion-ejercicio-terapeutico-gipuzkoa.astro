@@ -21,6 +21,7 @@ import FAQ from '@components/sections/FAQ.astro';
 import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
+import { getSocialImageUrl } from '@lib/social-image';
 
 export function getStaticPaths() {
 	return getStaticLangPaths();
@@ -28,10 +29,14 @@ export function getStaticPaths() {
 
 const lang: Langs = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const socialImage = await getSocialImageUrl(Prevention, Astro.site, {
+	position: 'north'
+});
 
 const seo = {
 	title: t('service.rehab.seo-title'),
 	description: t('service.rehab.seo-description'),
+	image: socialImage,
 	breadcrumb: [
 		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
 		{
@@ -98,6 +103,7 @@ const rehabFaq = [1, 2, 3, 4].map(item => ({
 		slot="head"
 		name={t('service.rehab.hero-title')}
 		description={t('service.rehab.seo-description')}
+		image={socialImage}
 	/>
 	<SectionHero
 		id="rehab-hero"

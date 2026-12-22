@@ -6,11 +6,13 @@ import { getLangFromUrl } from '@i18n/utils';
 type Props = {
 	name: string;
 	description: string;
+	image?: string;
 };
 
-const { name, description } = Astro.props;
+const { name, description, image } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const siteUrl = 'https://laguntzafisioterapia.com';
+const serviceImage = image ? new URL(image, Astro.site).toString() : undefined;
 
 const serviceData = {
 	'@context': 'https://schema.org',
@@ -19,6 +21,7 @@ const serviceData = {
 	serviceType: name,
 	name,
 	description,
+	...(serviceImage && { image: serviceImage }),
 	url: new URL(Astro.url.pathname, Astro.site).toString(),
 	inLanguage: lang,
 	provider: {

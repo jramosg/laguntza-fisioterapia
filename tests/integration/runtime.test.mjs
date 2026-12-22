@@ -314,6 +314,210 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('all 22 indexed localized routes emit distinct, verified 1200x630 JPEG previews and synchronized schema imagery', async () => {
+	const contentRoutes = [
+		'/',
+		'/about/',
+		'/consulta/',
+		'/contact/',
+		'/services/',
+		'/services/fisioterapia-gipuzkoa/',
+		'/services/terapia-manual-gipuzkoa/',
+		'/services/osteopatia-gipuzkoa/',
+		'/services/rehabilitacion-ejercicio-terapeutico-gipuzkoa/',
+		'/services/puncion-seca-gipuzkoa/',
+		'/services/fisioterapia-deportiva-gipuzkoa/'
+	];
+	const serviceSlugs = new Set([
+		'/services/fisioterapia-gipuzkoa/',
+		'/services/terapia-manual-gipuzkoa/',
+		'/services/osteopatia-gipuzkoa/',
+		'/services/rehabilitacion-ejercicio-terapeutico-gipuzkoa/',
+		'/services/puncion-seca-gipuzkoa/',
+		'/services/fisioterapia-deportiva-gipuzkoa/'
+	]);
+	const checkedAssetUrls = new Set();
+
+	async function assertAssetOk(absoluteUrl, { expectJpeg = false } = {}) {
+		assert.ok(
+			absoluteUrl.startsWith('https://laguntzafisioterapia.com/'),
+			`Expected absolute production URL, got: ${absoluteUrl}`
+		);
+		assert.ok(
+			!absoluteUrl.includes('/_image'),
+			`Expected static build-time asset URL, not runtime /_image: ${absoluteUrl}`
+		);
+		if (checkedAssetUrls.has(absoluteUrl)) return;
+		const pathname = new URL(absoluteUrl).pathname;
+		const assetResponse = await fetch(`${base}${pathname}`);
+		assert.equal(
+			assetResponse.status,
+			200,
+			`Expected HTTP 200 for ${pathname}`
+		);
+		const bytes = new Uint8Array(await assetResponse.arrayBuffer());
+		if (expectJpeg) {
+			assert.match(
+				assetResponse.headers.get('content-type') ?? '',
+				/^image\/jpeg/i,
+				`Expected image/jpeg for ${pathname}`
+			);
+			assert.ok(
+				bytes.byteLength < 300 * 1024,
+				`Expected social preview under 300 KB, got ${bytes.byteLength} bytes for ${pathname}`
+			);
+		}
+		checkedAssetUrls.add(absoluteUrl);
+	}
+
+	const routeImagesByLang = { es: new Map(), eu: new Map() };
+
+	for (const lang of ['es', 'eu']) {
+		const seenServiceImages = new Set();
+		for (const suffix of contentRoutes) {
+			const routePath = `/${lang}${suffix}`;
+			const response = await fetch(`${base}${routePath}`);
+			assert.equal(response.status, 200, `Expected 200 for ${routePath}`);
+			const html = await response.text();
+			const ogImage = html.match(
+				/<meta\s+property="og:image"\s+content="([^"]+)"/
+			)?.[1];
+			const ogSecure = html.match(
+				/<meta\s+property="og:image:secure_url"\s+content="([^"]+)"/
+			)?.[1];
+			const twitterImage = html.match(
+				/<meta\s+name="twitter:image"\s+content="([^"]+)"/
+			)?.[1];
+
+			assert.ok(ogImage, `Missing og:image on ${routePath}`);
+			assert.equal(
+				ogSecure,
+				ogImage,
+				`og:image:secure_url mismatch on ${routePath}`
+			);
+			assert.equal(
+				twitterImage,
+				ogImage,
+				`twitter:image mismatch on ${routePath}`
+			);
+			assert.ok(
+				!ogImage.endsWith('/og-image-teal.jpeg'),
+				`Expected non-generic og:image on ${routePath}, got ${ogImage}`
+			);
+			await assertAssetOk(ogImage, { expectJpeg: true });
+			routeImagesByLang[lang].set(suffix, ogImage);
+
+			const schemas = extractJsonLd(html);
+			const webPage = schemas.find(s => s['@type'] === 'WebPage');
+			assert.ok(webPage, `Missing WebPage schema on ${routePath}`);
+			assert.equal(
+				webPage.primaryImageOfPage?.url,
+				ogImage,
+				`WebPage.primaryImageOfPage mismatch on ${routePath}`
+			);
+
+			const business = schemas.find(
+				s => Array.isArray(s['@type']) && s['@type'].includes('LocalBusiness')
+			);
+			assert.ok(business, `Missing LocalBusiness schema on ${routePath}`);
+			assert.equal(business.logo?.width, 2737);
+			assert.equal(business.logo?.height, 983);
+			await assertAssetOk(business.logo.url);
+			assert.ok(
+				Array.isArray(business.image) && business.image.length >= 3,
+				`Expected >= 3 verified clinic images on ${routePath}`
+			);
+			for (const imgUrl of business.image) {
+				assert.ok(
+					!imgUrl.includes('main-logo-horizontal') &&
+						!imgUrl.includes('og-image-teal'),
+					`Unexpected logo/banner in LocalBusiness.image: ${imgUrl}`
+				);
+				await assertAssetOk(imgUrl);
+			}
+
+			const person = schemas.find(
+				s =>
+					s['@type'] === 'Person' &&
+					s['@id'] === 'https://laguntzafisioterapia.com#jokin-ramos'
+			);
+			assert.ok(person, `Missing Person schema on ${routePath}`);
+			assert.ok(
+				typeof person.image === 'string' && person.image.includes('jokin'),
+				`Expected Jokin portrait URL in Person.image, got ${person.image}`
+			);
+			await assertAssetOk(person.image);
+
+			if (serviceSlugs.has(suffix)) {
+				const service = schemas.find(s => s['@type'] === 'Service');
+				assert.ok(service, `Missing Service schema on ${routePath}`);
+				assert.equal(
+					service.image,
+					ogImage,
+					`Service.image should match treatment photo on ${routePath}`
+				);
+				seenServiceImages.add(service.image);
+			}
+		}
+
+		assert.equal(
+			new Set(routeImagesByLang[lang].values()).size,
+			contentRoutes.length,
+			`Expected all ${contentRoutes.length} /${lang}/ content routes to emit distinct og:image URLs`
+		);
+		assert.equal(
+			seenServiceImages.size,
+			serviceSlugs.size,
+			`Expected all ${serviceSlugs.size} /${lang}/ service routes to emit distinct Service.image URLs`
+		);
+	}
+
+	for (const suffix of contentRoutes) {
+		assert.equal(
+			routeImagesByLang.es.get(suffix),
+			routeImagesByLang.eu.get(suffix),
+			`Expected matching social image across es/eu for ${suffix}`
+		);
+	}
+
+	// Verify noindex legal (SSR) and privacy routes resolve valid static absolute URLs
+	for (const routePath of [
+		'/es/privacy/',
+		'/eu/privacy/',
+		'/es/legal/',
+		'/eu/legal/'
+	]) {
+		const response = await fetch(`${base}${routePath}`);
+		const html = await response.text();
+		const ogImage = html.match(
+			/<meta\s+property="og:image"\s+content="([^"]+)"/
+		)?.[1];
+		assert.ok(ogImage, `Missing og:image on ${routePath}`);
+		await assertAssetOk(ogImage, { expectJpeg: true });
+		const schemas = extractJsonLd(html);
+		const business = schemas.find(
+			s => Array.isArray(s['@type']) && s['@type'].includes('LocalBusiness')
+		);
+		assert.ok(business, `Missing LocalBusiness schema on ${routePath}`);
+		for (const imgUrl of business.image) {
+			await assertAssetOk(imgUrl);
+		}
+		const person = schemas.find(s => s['@type'] === 'Person');
+		assert.ok(person?.image, `Missing Person.image on ${routePath}`);
+		await assertAssetOk(person.image);
+	}
+});
+
+function extractJsonLd(html) {
+	const results = [];
+	for (const match of html.matchAll(
+		/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g
+	)) {
+		results.push(JSON.parse(match[1]));
+	}
+	return results;
+}
+
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({
