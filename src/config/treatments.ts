@@ -3,6 +3,8 @@ import DryNeedling from '@images/dry-needling.jpg';
 import Taping from '@images/sports-taping.webp';
 import AnkleBand from '@images/ankle-resistance-band.webp';
 import Electro from '@images/puncture.webp';
+import ConsultaSala2 from '@images/consulta-sala2.jpg';
+import Interview from '@images/interview.webp';
 import type { Langs } from '@i18n/ui';
 
 // Service landing pages rendered by src/pages/[lang]/services/[treatment].astro.
@@ -437,6 +439,204 @@ export const treatments: Treatment[] = [
 					}
 				],
 				card: 'Kirol-lesioak eta erreadaptazioa, konfiantzaz entrenatzera eta lehiatzera itzultzeko.'
+			}
+		}
+	},
+	{
+		slug: 'ecografia-musculoesqueletica-gipuzkoa',
+		image: ConsultaSala2,
+		imageLayout: 'portrait',
+		imagePosition: '32% 60%',
+		introImage: Interview,
+		introPosition: 'center center',
+		copy: {
+			es: {
+				seoTitle:
+					'Ecografía musculoesquelética en Urnieta, Gipuzkoa | Laguntza Fisioterapia',
+				seoDescription:
+					'Ecografía musculoesquelética en consulta en Urnieta para valoración fisioterapéutica de lesiones deportivas, tendinopatías y fisioterapia invasiva guiada. Cerca de Hernani, Andoain y Donostia.',
+				label: 'Ecografía musculoesquelética',
+				heroTitle: 'Ecografía musculoesquelética en Gipuzkoa',
+				heroSubtitle:
+					'Valoración por imagen en consulta para lesiones deportivas, tendinopatías y fisioterapia invasiva en Urnieta.',
+				imageAlt:
+					'Segunda sala de tratamiento de Laguntza Fisioterapia con ecógrafo en consulta, Urnieta',
+				introAlt:
+					'Valoración clínica y seguimiento en la consulta de Laguntza Fisioterapia en Urnieta',
+				whatIsTitle: '¿Qué es la ecografía musculoesquelética?',
+				whatIsText:
+					'La ecografía musculoesquelética es una herramienta de valoración por imagen en tiempo real, indolora y sin radiación, que permite observar músculos, tendones, ligamentos, bursas y articulaciones directamente en nuestra consulta de Urnieta.',
+				detailText:
+					'Integrar el ecógrafo en la sesión de fisioterapia complementa la exploración física, permite valorar el tejido en reposo y en movimiento, seguir la evolución de una lesión y aportar referencia visual en técnicas de fisioterapia invasiva cuando están indicadas. Es una herramienta de valoración funcional en fisioterapia y no sustituye a una prueba de radiología ni a un diagnóstico médico.',
+				sessionTitle: 'Cómo es una sesión con ecografía musculoesquelética',
+				session: [
+					{
+						title: 'Valoración clínica previa',
+						text: 'Hablamos de tus síntomas, cómo aparecieron y qué actividad realizas. Realizo la exploración física habitual para contextualizar lo que vamos a observar.'
+					},
+					{
+						title: 'Exploración ecográfica en consulta',
+						text: 'Aplico gel conductor y exploro la zona con la sonda en tiempo real, tanto en reposo como con pruebas dinámicas en movimiento si el caso lo requiere.'
+					},
+					{
+						title: 'Integración en el plan de fisioterapia',
+						text: 'Con la información de la exploración física y la imagen, acordamos el tratamiento más adecuado: terapia manual, ejercicio progresivo o técnicas invasivas guiadas cuando proceden.'
+					},
+					{
+						title: 'Seguimiento de la evolución',
+						text: 'En lesiones musculares o tendinopatías, la ecografía puede servir de apoyo en revisiones posteriores para valorar cómo responde el tejido junto con tus síntomas y tu capacidad de carga.'
+					}
+				],
+				forWhomTitle: '¿Cuándo suele aportar valor?',
+				forWhom: [
+					{
+						title: 'Lesiones musculares y deportivas',
+						text: 'Valoración fisioterapéutica y seguimiento de roturas de fibras, sobrecargas o molestias persistentes en isquiotibiales, gemelos, cuádriceps o aductores.'
+					},
+					{
+						title: 'Tendinopatías',
+						text: 'Exploración en consulta del tendón de Aquiles, rotuliano, manguito rotador del hombro o epicóndilo para orientar la progresión de carga.'
+					},
+					{
+						title: 'Ligamentos y articulaciones',
+						text: 'Apoyo en la valoración funcional tras esguinces de tobillo, molestias de rodilla, bursitis o sobrecargas articulares.'
+					},
+					{
+						title: 'Apoyo en fisioterapia invasiva',
+						text: 'Referencia anatómica en tiempo real cuando se plantean técnicas como la punción seca o la neuromodulación percutánea.'
+					}
+				],
+				goalsTitle: 'Qué buscamos',
+				goals: [
+					'Complementar la exploración física con imagen en tiempo real en consulta',
+					'Valorar músculos y tendones tanto en reposo como en movimiento',
+					'Orientar con más criterio la progresión de ejercicio y carga',
+					'Aportar referencia visual en técnicas de fisioterapia invasiva cuando están indicadas',
+					'Seguir la evolución funcional a lo largo de la recuperación'
+				],
+				safetyTitle: 'Seguridad y alcance en fisioterapia',
+				safety: [
+					'Soy fisioterapeuta colegiado (COFPV 3618), graduado en Fisioterapia por la UPNA, con máster en fisioterapia invasiva y máster en readaptación deportiva. La ecografía musculoesquelética funciona mediante ultrasonidos: no emite radiación, no duele y no tiene contraindicaciones generales.',
+					'En Laguntza Fisioterapia utilizamos el ecógrafo exclusivamente como apoyo a la valoración funcional fisioterapéutica y como guía en técnicas de fisioterapia. No emitimos informes radiológicos ni sustituimos el diagnóstico médico; si durante la exploración aparece algún hallazgo que conviene que valore un médico o traumatólogo, te lo indicaré.'
+				],
+				faqTitle: 'Preguntas frecuentes sobre ecografía musculoesquelética',
+				faq: [
+					{
+						q: '¿La ecografía musculoesquelética duele o tiene radiación?',
+						a: 'No. Utiliza ultrasonidos, por lo que no emite radiación y es una exploración indolora. Solo notarás el contacto del gel y una ligera presión de la sonda sobre la piel.'
+					},
+					{
+						q: '¿Es lo mismo que una ecografía médica o radiológica?',
+						a: 'No. En fisioterapia la ecografía es una herramienta de valoración funcional y de guía para el tratamiento, no una prueba diagnóstica médica ni un informe radiológico. Si necesitas un diagnóstico médico o una prueba reglada, te orientaré para que consultes con tu médico.'
+					},
+					{
+						q: '¿Se realiza dentro de la sesión de fisioterapia?',
+						a: 'Sí. El ecógrafo está disponible en la sala 2 de nuestra consulta de Urnieta y lo integramos dentro de la valoración o del seguimiento fisioterapéutico cuando aporta información útil para tu caso.'
+					},
+					{
+						q: '¿Qué lesiones se valoran habitualmente con ecografía?',
+						a: 'Sobre todo lesiones musculares deportivas, tendinopatías de hombro, codo, rodilla o Aquiles, esguinces de ligamentos y molestias en tejidos blandos donde interesa observar la estructura en movimiento.'
+					},
+					{
+						q: '¿Dónde se realiza la valoración con ecografía?',
+						a: 'En la consulta de Laguntza Fisioterapia, en Zubitxo Plaza 3, Urnieta (Gipuzkoa), cerca de Hernani, Andoain, Lasarte-Oria y Donostia. Se atiende con cita previa por WhatsApp o teléfono.'
+					}
+				],
+				card: 'Valoración fisioterapéutica por imagen en consulta para lesiones deportivas, tendinopatías y técnicas guiadas.'
+			},
+			eu: {
+				seoTitle:
+					'Ekografia muskulueskeletikoa Urnietan, Gipuzkoa | Laguntza Fisioterapia',
+				seoDescription:
+					'Ekografia muskulueskeletikoa Urnietako kontsultan, kirol-lesioen, tendinopatien eta fisioterapia inbaditzaile gidatuaren balorazio fisioterapeutikorako. Hernani, Andoain eta Donostiatik gertu.',
+				label: 'Ekografia muskulueskeletikoa',
+				heroTitle: 'Ekografia muskulueskeletikoa Gipuzkoan',
+				heroSubtitle:
+					'Irudi bidezko balorazioa kontsultan kirol-lesioetarako, tendinopatietarako eta fisioterapia inbaditzailerako, Urnietan.',
+				imageAlt:
+					'Laguntza Fisioterapiaren bigarren tratamendu gela, ekografoarekin kontsultan, Urnietan',
+				introAlt:
+					'Balorazio klinikoa eta jarraipena Urnietako Laguntza Fisioterapiako kontsultan',
+				whatIsTitle: 'Zer da ekografia muskulueskeletikoa?',
+				whatIsText:
+					'Ekografia muskulueskeletikoa denbora errealeko irudi bidezko balorazio-tresna da, minik eta erradiaziorik gabekoa, muskuluak, tendoiak, lotailuak, boltsak eta artikulazioak gure Urnietako kontsultan bertan ikusteko aukera ematen duena.',
+				detailText:
+					'Ekografoa fisioterapia-saioan txertatzeak azterketa fisikoa osatzen du, ehuna atsedenaldian zein mugimenduan baloratzeko aukera ematen du, lesio baten bilakaera jarraitzen laguntzen du eta erreferentzia bisuala eskaintzen du fisioterapia inbaditzaileko tekniketan egokiak direnean. Fisioterapiako balorazio funtzionalerako tresna da, eta ez du erradiologia-proba edo mediku-diagnostiko bat ordezkatzen.',
+				sessionTitle: 'Nolakoa da ekografia muskulueskeletikoko saio bat',
+				session: [
+					{
+						title: 'Aurretiko balorazio klinikoa',
+						text: 'Zure sintomez, nola agertu ziren eta zer jarduera egiten duzun hitz egingo dugu. Ohiko azterketa fisikoa egingo dut, ikusiko dugunari testuingurua emateko.'
+					},
+					{
+						title: 'Azterketa ekografikoa kontsultan',
+						text: 'Gel eroalea aplikatu eta gunea zundarekin aztertuko dut denbora errealean, atsedenaldian zein mugimenduko proba dinamikoekin kasuak eskatzen badu.'
+					},
+					{
+						title: 'Fisioterapia-planean txertatzea',
+						text: 'Azterketa fisikoaren eta irudiaren informazioarekin, tratamendu egokiena adostuko dugu: terapia manuala, ariketa progresiboa edo teknika inbaditzaile gidatuak egokiak direnean.'
+					},
+					{
+						title: 'Bilakaeraren jarraipena',
+						text: 'Muskulu-lesioetan edo tendinopatietan, ekografia lagungarria izan daiteke ondorengo berrikuspenetan, ehunaren erantzuna zure sintomekin eta karga-gaitasunarekin batera baloratzeko.'
+					}
+				],
+				forWhomTitle: 'Noiz izan ohi da lagungarria?',
+				forWhom: [
+					{
+						title: 'Muskulu-lesioak eta kirol-lesioak',
+						text: 'Zuntz-hausturen, gainkargen edo iskiotibial, biki, kuadrizeps eta aduktoreetako ondoez iraunkorren balorazio fisioterapeutikoa eta jarraipena.'
+					},
+					{
+						title: 'Tendinopatiak',
+						text: 'Akilesen tendoiaren, tendoi errotulianoaren, sorbaldako mahuka birakariaren edo ukondoaren azterketa kontsultan, karga-progresioa bideratzeko.'
+					},
+					{
+						title: 'Lotailuak eta artikulazioak',
+						text: 'Balorazio funtzionalerako laguntza orkatilako bihurrituen, belauneko ondoezen, bursitien edo artikulazioetako gainkargen ondoren.'
+					},
+					{
+						title: 'Fisioterapia inbaditzailean laguntza',
+						text: 'Denbora errealeko erreferentzia anatomikoa puntzio lehorra edo neuromodulazio perkutaneoa bezalako teknikak planteatzen direnean.'
+					}
+				],
+				goalsTitle: 'Zer bilatzen dugu',
+				goals: [
+					'Azterketa fisikoa kontsultan bertan denbora errealeko irudiarekin osatzea',
+					'Muskuluak eta tendoiak atsedenaldian zein mugimenduan baloratzea',
+					'Ariketaren eta kargaren progresioa irizpide gehiagorekin bideratzea',
+					'Fisioterapia inbaditzaileko tekniketan erreferentzia bisuala ematea egokiak direnean',
+					'Errekuperazioan zehar bilakaera funtzionalaren jarraipena egitea'
+				],
+				safetyTitle: 'Segurtasuna eta irismena fisioterapian',
+				safety: [
+					'Fisioterapeuta elkargokidea naiz (COFPV 3618), Nafarroako Unibertsitate Publikoan (UPNA) Fisioterapian graduatua, eta fisioterapia inbaditzaileko masterra eta kirol-erreadaptazioko masterra ditut. Ekografia muskulueskeletikoak ultrasoinuen bidez funtzionatzen du: ez du erradiaziorik ematen, ez du minik ematen eta ez du kontraindikazio orokorrik.',
+					'Laguntza Fisioterapian ekografoa fisioterapiako balorazio funtzionalerako eta fisioterapia-tekniketarako gida gisa soilik erabiltzen dugu. Ez dugu erradiologia-txostenik egiten eta ez dugu mediku-diagnostikoa ordezkatzen; azterketan mediku edo traumatologo batek baloratzea komeni den zerbait agertzen bada, esango dizut.'
+				],
+				faqTitle: 'Ekografia muskulueskeletikoari buruzko ohiko galderak',
+				faq: [
+					{
+						q: 'Ekografia muskulueskeletikoak min ematen du edo erradiaziorik du?',
+						a: 'Ez. Ultrasoinuak erabiltzen dituenez, ez du erradiaziorik ematen eta minik gabeko azterketa da. Gelaren kontaktua eta zundaren presio arin bat bakarrik nabarituko dituzu azalean.'
+					},
+					{
+						q: 'Mediku-ekografia edo erradiologia-proba baten berdina da?',
+						a: 'Ez. Fisioterapian ekografia balorazio funtzionalerako eta tratamendua gidatzeko tresna bat da, ez mediku-diagnostiko proba edo erradiologia-txosten bat. Mediku-diagnostiko bat edo proba arautu bat behar baduzu, zure medikuarengana jotzea gomendatuko dizut.'
+					},
+					{
+						q: 'Fisioterapia-saioaren barruan egiten da?',
+						a: 'Bai. Ekografoa Urnietako gure kontsultako 2. gelan dago eskuragarri, eta balorazioaren edo jarraipen fisioterapeutikoaren barruan txertatzen dugu zure kasurako informazio erabilgarria ematen duenean.'
+					},
+					{
+						q: 'Zer lesio baloratzen dira normalean ekografiarekin?',
+						a: 'Batez ere kirol-lesio muskularrak, sorbaldako, ukondoko, belauneko edo Akilesen tendoiko tendinopatiak, lotailuetako bihurrituak eta mugimenduan ikustea interesatzen den ehun bigunetako ondoezak.'
+					},
+					{
+						q: 'Non egiten da ekografia bidezko balorazioa?',
+						a: 'Laguntza Fisioterapiako kontsultan, Urnietako Zubitxo Plaza 3an (Gipuzkoa), Hernani, Andoain, Lasarte-Oria eta Donostiatik gertu. Aldez aurreko hitzorduarekin artatzen da, WhatsApp edo telefono bidez.'
+					}
+				],
+				card: 'Irudi bidezko balorazio fisioterapeutikoa kontsultan, kirol-lesioetarako, tendinopatietarako eta teknika gidatuetarako.'
 			}
 		}
 	}

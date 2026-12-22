@@ -243,6 +243,11 @@ test('all twelve bilingual service routes include localized treatment context in
 			'fisioterapia-deportiva-gipuzkoa',
 			'Kirol-fisioterapia',
 			'Fisioterapia deportiva'
+		],
+		[
+			'ecografia-musculoesqueletica-gipuzkoa',
+			'Ekografia muskulueskeletikoa',
+			'Ecografía musculoesquelética'
 		]
 	];
 
@@ -310,6 +315,103 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 		assert.ok(
 			html.includes(`data-fallback="${genericMessage}"`),
 			`Expected generic AskBar fallback on ${path}`
+		);
+	}
+});
+
+test('musculoskeletal ultrasound pages, cross-links, Room 2 copy, and structured data are published in both languages', async () => {
+	const slug = 'ecografia-musculoesqueletica-gipuzkoa';
+
+	for (const [lang, expectedLabel, expectedRoomCaption] of [
+		['es', 'Ecografía musculoesquelética', 'Sala 2 · Ecógrafo en consulta'],
+		['eu', 'Ekografia muskulueskeletikoa', '2. gela · Ekografoa kontsultan']
+	]) {
+		const serviceUrl = `/${lang}/services/${slug}/`;
+
+		// 1. Dedicated landing page with Service + FAQPage + MedicalBusiness/Person JSON-LD
+		const pageRes = await fetch(`${base}${serviceUrl}`);
+		assert.equal(pageRes.status, 200);
+		const pageHtml = await pageRes.text();
+		assert.ok(pageHtml.includes(expectedLabel));
+
+		const jsonLdMatches = [
+			...pageHtml.matchAll(
+				/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g
+			)
+		];
+		const schemas = jsonLdMatches.map(m => JSON.parse(m[1]));
+
+		const serviceSchema = schemas.find(s => s['@type'] === 'Service');
+		assert.ok(serviceSchema, `Expected Service JSON-LD on ${serviceUrl}`);
+
+		const faqSchema = schemas.find(s => s['@type'] === 'FAQPage');
+		assert.ok(
+			faqSchema && faqSchema.mainEntity.length >= 4,
+			`Expected FAQPage JSON-LD with questions on ${serviceUrl}`
+		);
+
+		const businessSchema = schemas.find(
+			s => Array.isArray(s['@type']) && s['@type'].includes('Physiotherapy')
+		);
+		assert.ok(businessSchema, `Expected business JSON-LD on ${serviceUrl}`);
+		assert.ok(
+			businessSchema.availableService.some(
+				s =>
+					s.name === expectedLabel &&
+					s.url === `https://laguntzafisioterapia.com${serviceUrl}`
+			),
+			`Expected ${expectedLabel} with localized URL in availableService`
+		);
+		assert.ok(
+			businessSchema.knowsAbout.includes(expectedLabel),
+			`Expected ${expectedLabel} in business knowsAbout`
+		);
+
+		const personSchema = schemas.find(s => s['@type'] === 'Person');
+		assert.ok(
+			personSchema && personSchema.knowsAbout.includes(expectedLabel),
+			`Expected ${expectedLabel} in Person knowsAbout`
+		);
+
+		// RelatedServices excludes current page
+		assert.ok(
+			!pageHtml.includes(`href="${serviceUrl}" class="item-card`),
+			`Expected RelatedServices to exclude ${serviceUrl} on itself`
+		);
+
+		// 2. Another treatment page's RelatedServices includes ultrasound
+		const otherRes = await fetch(
+			`${base}/${lang}/services/puncion-seca-gipuzkoa/`
+		);
+		assert.equal(otherRes.status, 200);
+		const otherHtml = await otherRes.text();
+		assert.ok(
+			otherHtml.includes(`href="${serviceUrl}"`),
+			`Expected RelatedServices on puncion-seca to link to ${serviceUrl}`
+		);
+
+		// 3. Homepage, services hub, and fisioterapia page link to ultrasound
+		for (const route of [
+			`/${lang}/`,
+			`/${lang}/services/`,
+			`/${lang}/services/fisioterapia-gipuzkoa/`
+		]) {
+			const res = await fetch(`${base}${route}`);
+			assert.equal(res.status, 200);
+			const html = await res.text();
+			assert.ok(
+				html.includes(`href="${serviceUrl}"`),
+				`Expected ${route} to link to ${serviceUrl}`
+			);
+		}
+
+		// 4. Consulta page shows visible Room 2 ultrasound caption on initial load
+		const consultaRes = await fetch(`${base}/${lang}/consulta/`);
+		assert.equal(consultaRes.status, 200);
+		const consultaHtml = await consultaRes.text();
+		assert.ok(
+			consultaHtml.includes(expectedRoomCaption),
+			`Expected visible Room 2 caption "${expectedRoomCaption}" on /${lang}/consulta/`
 		);
 	}
 });

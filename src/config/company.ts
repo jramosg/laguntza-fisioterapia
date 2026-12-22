@@ -92,6 +92,11 @@ export const SERVICES = {
 						title: 'Kirol-fisioterapia',
 						desc: 'Kirol-lesioen tratamendua eta erreadaptazioa, entrenatzera eta lehiatzera itzultzeko. Deusto FCko senior taldearekin lan egiteak ematen duen esperientziarekin.',
 						href: 'fisioterapia-deportiva-gipuzkoa'
+					},
+					{
+						title: 'Ekografia muskulueskeletikoa',
+						desc: 'Irudi bidezko balorazio fisioterapeutikoa denbora errealean kontsultan bertan, kirol-lesioak, tendinopatiak eta fisioterapia inbaditzaileko teknikak baloratu eta gidatzeko Urnietan.',
+						href: 'ecografia-musculoesqueletica-gipuzkoa'
 					}
 				],
 				href: 'terapia-manual-gipuzkoa'
@@ -159,6 +164,11 @@ export const SERVICES = {
 						title: 'Fisioterapia deportiva',
 						desc: 'Tratamiento de lesiones deportivas y readaptación para volver a entrenar y competir. Con la experiencia de trabajar con el equipo sénior del Deusto FC.',
 						href: 'fisioterapia-deportiva-gipuzkoa'
+					},
+					{
+						title: 'Ecografía musculoesquelética',
+						desc: 'Valoración fisioterapéutica por imagen en tiempo real en consulta para lesiones deportivas, tendinopatías y apoyo guiado en técnicas de fisioterapia invasiva en Urnieta.',
+						href: 'ecografia-musculoesqueletica-gipuzkoa'
 					}
 				],
 				href: 'terapia-manual-gipuzkoa'

@@ -39,6 +39,10 @@ export const home = {
 			{
 				title: 'Adinekoentzako ariketa',
 				slug: 'rehabilitacion-ejercicio-terapeutico-gipuzkoa'
+			},
+			{
+				title: 'Ekografia muskulueskeletikoa',
+				slug: 'ecografia-musculoesqueletica-gipuzkoa'
 			}
 		],
 		visitLabel: 'NOLA ETORRI',
@@ -108,7 +112,7 @@ export const home = {
 		aboutTitle: ['Kaixo,', 'Jokin naiz.'],
 		aboutLead: 'Laguntza nire herrian, Urnietan, zaintzeko modu bat da.',
 		aboutBody:
-			'Fisioterapeuta naiz, Nafarroako Unibertsitate Publikoan graduatua. Terapia manuala, ariketa eta teknika espezifikoak uztartzen ditut, zure egoeraren arabera. Baina lehenengo, entzun egiten dizut.',
+			'Fisioterapeuta naiz, Nafarroako Unibertsitate Publikoan graduatua. Terapia manuala, ariketa, ekografia muskulueskeletikoa eta teknika espezifikoak uztartzen ditut, zure egoeraren arabera. Baina lehenengo, entzun egiten dizut.',
 		aboutLink: 'Ezagutu nire ibilbidea',
 		credentials: [
 			'COFPV · 3618',
@@ -137,7 +141,7 @@ export const home = {
 		spaceLabel: '04 / ZURE TOKIA URNIETAN',
 		spaceTitle: ['Hurbil.', 'Patxadaz. Zuretzat.'],
 		spaceText:
-			'Entzuteko eta zurekin lan egiteko espazio bat. Urnietan, Hernani, Andoain, Lasarte-Oria eta Donostiatik gertu.',
+			'Entzuteko eta zurekin lan egiteko espazio bat, balorazio fisioterapeutikorako ekografoarekin kontsultan bertan. Urnietan, Hernani, Andoain, Lasarte-Oria eta Donostiatik gertu.',
 		spaceLink: 'Ezagutu kontsulta',
 		spaceAlt: 'Laguntza Fisioterapiako itxarongela, argi naturalarekin',
 		roomAlt: 'Laguntza Fisioterapiako tratamendu gela Urnietan',
@@ -231,6 +235,10 @@ export const home = {
 			{
 				title: 'Ejercicio para personas mayores',
 				slug: 'rehabilitacion-ejercicio-terapeutico-gipuzkoa'
+			},
+			{
+				title: 'Ecografía musculoesquelética',
+				slug: 'ecografia-musculoesqueletica-gipuzkoa'
 			}
 		],
 		visitLabel: 'CÓMO LLEGAR',
@@ -299,7 +307,7 @@ export const home = {
 		aboutLead:
 			'Laguntza es mi manera de cuidar en el lugar al que pertenezco: Urnieta.',
 		aboutBody:
-			'Soy fisioterapeuta, graduado por la Universidad Pública de Navarra. Combino terapia manual, ejercicio y técnicas específicas según lo que necesites. Pero antes de todo eso, te escucho.',
+			'Soy fisioterapeuta, graduado por la Universidad Pública de Navarra. Combino terapia manual, ejercicio, ecografía musculoesquelética y técnicas específicas según lo que necesites. Pero antes de todo eso, te escucho.',
 		aboutLink: 'Conoce mi trayectoria',
 		credentials: [
 			'Colegiado COFPV · 3618',
@@ -328,7 +336,7 @@ export const home = {
 		spaceLabel: '04 / TU ESPACIO EN URNIETA',
 		spaceTitle: ['Cerca.', 'Sin prisa. Para ti.'],
 		spaceText:
-			'Un espacio para escucharte y trabajar contigo. En Urnieta, cerca de Hernani, Andoain, Lasarte-Oria y Donostia.',
+			'Un espacio para escucharte y trabajar contigo, equipado con ecógrafo en consulta para la valoración fisioterapéutica. En Urnieta, cerca de Hernani, Andoain, Lasarte-Oria y Donostia.',
 		spaceLink: 'Conoce la consulta',
 		spaceAlt: 'Sala de espera de Laguntza Fisioterapia con luz natural',
 		roomAlt: 'Sala de tratamiento de Laguntza Fisioterapia en Urnieta',

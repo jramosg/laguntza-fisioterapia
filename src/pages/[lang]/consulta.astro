@@ -76,6 +76,10 @@ const galleryImages = [
 			lang === 'eu'
 				? 'Laguntza Fisioterapiaren bigarren tratamendu gela, ekografo eta harraskarekin, Urnietan'
 				: 'Segunda sala de tratamiento de Laguntza Fisioterapia con ecógrafo y lavabo, Urnieta',
+		caption:
+			lang === 'eu'
+				? '2. gela · Ekografoa kontsultan'
+				: 'Sala 2 · Ecógrafo en consulta',
 		widths: [480, 640, 800, 1200],
 		sizes:
 			'(max-width: 700px) 76vw, (max-width: 980px) 72vw, (max-width: 1440px) calc((100vw - 3rem) * 0.42), 588px'
@@ -172,8 +176,19 @@ const lightboxImages = await Promise.all(
 				</div>
 				<p>
 					{lang === 'eu'
-						? 'Ezagutu espazioa etorri aurretik. Argazki bakoitza ireki dezakezu xehetasunak ikusteko.'
-						: 'Conoce el espacio antes de venir. Abre cada fotografía para ver los detalles.'}
+						? 'Ezagutu espazioa etorri aurretik. 2. gelan ekografoa dugu kontsultan bertan, balorazio fisioterapeutikoak eta teknika gidatuak egiteko. Argazki bakoitza ireki dezakezu xehetasunak ikusteko.'
+						: 'Conoce el espacio antes de venir. La sala 2 cuenta con ecógrafo en consulta para valoración fisioterapéutica y técnicas guiadas. Abre cada fotografía para ver los detalles.'}{
+						' '
+					}
+					<a
+						class="ed-link consulta__ultrasound-link"
+						href={`/${lang}/services/ecografia-musculoesqueletica-gipuzkoa/`}
+					>
+						{lang === 'eu'
+							? 'Ekografia muskulueskeletikoa'
+							: 'Ecografía musculoesquelética'}
+						<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+					</a>
 				</p>
 			</div>
 
@@ -200,6 +215,10 @@ const lightboxImages = await Promise.all(
 						sizes={image.sizes}
 						loading="lazy"
 					/>
+					{'caption' in image && image.caption && <span
+						class="consulta__photo-caption"
+						>{image.caption}</span
+					>}
 					<span class="consulta__photo-overlay" aria-hidden="true">
 						<Icon name="mdi:magnify-plus-outline" />
 					</span>
@@ -379,6 +398,28 @@ const lightboxImages = await Promise.all(
 			rgb(69 130 149 / 0.18);
 		opacity: 0;
 		transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.consulta__photo-caption {
+		position: absolute;
+		inset-inline: 0;
+		bottom: 0;
+		z-index: 1;
+		padding: 2rem 1.25rem 1rem;
+		text-align: left;
+		font-size: 0.85rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		color: #fff;
+		background: linear-gradient(
+			180deg,
+			rgb(10 14 16 / 0) 0%,
+			rgb(10 14 16 / 0.72) 100%
+		);
+		pointer-events: none;
+	}
+	.consulta__ultrasound-link {
+		display: inline-flex;
+		margin-top: 0.5rem;
 	}
 	.consulta__photo-overlay :global(svg) {
 		width: 2.75rem;
