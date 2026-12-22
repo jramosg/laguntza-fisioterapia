@@ -16,6 +16,7 @@ import FAQ from '@components/sections/FAQ.astro';
 import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
+import { getSocialImageUrl } from '@lib/social-image';
 
 // One page per entry in src/config/treatments.ts, in both languages. The
 // hand-written service pages next to this file take priority over this route.
@@ -35,10 +36,14 @@ interface Props {
 const lang: Langs = getLangFromUrl(Astro.url);
 const { treatment } = Astro.props;
 const c = treatment.copy[lang];
+const socialImage = await getSocialImageUrl(treatment.image, Astro.site, {
+	position: treatment.socialImagePosition
+});
 
 const seo = {
 	title: c.seoTitle,
 	description: c.seoDescription,
+	image: socialImage,
 	breadcrumb: [
 		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
 		{
@@ -65,6 +70,7 @@ const faqSchema = {
 		slot="head"
 		name={c.heroTitle}
 		description={c.seoDescription}
+		image={socialImage}
 	/>
 	<script
 		slot="head"

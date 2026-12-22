@@ -11,6 +11,7 @@ import NextStep from '@components/editorial/NextStep.astro';
 import AboutSection from '@components/sections/AboutSection.astro';
 import JokinImage from '@images/jokin.webp';
 import { Practitioner } from '@config/practitioner';
+import { getSocialImageUrl } from '@lib/social-image';
 
 export function getStaticPaths() {
 	return getStaticLangPaths();
@@ -18,6 +19,9 @@ export function getStaticPaths() {
 
 const lang: Langs = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const socialImage = await getSocialImageUrl(JokinImage, Astro.site, {
+	position: 'north'
+});
 
 // SEO data for about page - optimized for Gipuzkoa keywords
 const seo = {
@@ -29,6 +33,7 @@ const seo = {
 		lang === 'eu'
 			? `Ezagutu ${Practitioner.name}, COFPVko ${Practitioner.registrationNumber} zenbakiko Urnietako fisioterapeuta kolegiatua. UPNAko gradua, fisioterapia inbaditzaileko, kirol erreadaptazioko eta egiturazko osteopatiako masterrak.`
 			: `Conoce a ${Practitioner.name}, fisioterapeuta en Urnieta, colegiado COFPV n.º ${Practitioner.registrationNumber}. Graduado en la UPNA, con másteres en Fisioterapia Invasiva, Readaptación Deportiva y Osteopatía Estructural.`,
+	image: socialImage,
 	breadcrumb: [
 		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
 		{

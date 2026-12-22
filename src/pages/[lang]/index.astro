@@ -5,11 +5,16 @@ import EditorialFooter from '@components/core/EditorialFooter.astro';
 import Homepage from '@components/home/Homepage.astro';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import { home } from '@config/home';
+import { getSocialImageUrl } from '@lib/social-image';
+import Rehab from '@images/rehab.webp';
 
 export function getStaticPaths() {
 	return getStaticLangPaths();
 }
 const lang = getLangFromUrl(Astro.url);
+const socialImage = await getSocialImageUrl(Rehab, Astro.site, {
+	position: 'centre'
+});
 const seo = {
 	title:
 		lang === 'eu'
@@ -18,7 +23,8 @@ const seo = {
 	description:
 		lang === 'eu'
 			? 'Fisioterapia, osteopatia eta puntzio lehorra Urnietan, Jokin Ramos fisioterapeuta elkargokidearekin. Hernani, Andoain eta Donostiatik gertu. Hartu hitzordua WhatsApp bidez.'
-			: 'Fisioterapia, osteopatía y punción seca en Urnieta con Jokin Ramos, fisioterapeuta colegiado. Cerca de Hernani, Andoain y Donostia. Pide cita por WhatsApp.'
+			: 'Fisioterapia, osteopatía y punción seca en Urnieta con Jokin Ramos, fisioterapeuta colegiado. Cerca de Hernani, Andoain y Donostia. Pide cita por WhatsApp.',
+	image: socialImage
 };
 ---
 
