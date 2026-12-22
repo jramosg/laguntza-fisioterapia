@@ -314,6 +314,186 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('Basque pages emit localized JSON-LD and Open Graph metadata while Spanish pages stay unchanged', async () => {
+	const extractJsonLd = html =>
+		[
+			...html.matchAll(
+				/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g
+			)
+		].map(match => JSON.parse(match[1]));
+
+	const euRoutes = [
+		'/eu/',
+		'/eu/services/',
+		'/eu/services/fisioterapia-gipuzkoa/',
+		'/eu/services/puncion-seca-gipuzkoa/',
+		'/eu/services/fisioterapia-deportiva-gipuzkoa/',
+		'/eu/about/',
+		'/eu/consulta/',
+		'/eu/contact/'
+	];
+
+	for (const route of euRoutes) {
+		const response = await fetch(`${base}${route}`);
+		assert.equal(response.status, 200, `Expected 200 for ${route}`);
+		const html = await response.text();
+		const schemas = extractJsonLd(html);
+		const business = schemas.find(
+			node => node['@id'] === 'https://laguntzafisioterapia.com#business'
+		);
+		const practitioner = schemas.find(
+			node => node['@id'] === 'https://laguntzafisioterapia.com#jokin-ramos'
+		);
+		const website = schemas.find(
+			node => node['@id'] === 'https://laguntzafisioterapia.com#website'
+		);
+
+		assert.ok(business, `Expected #business JSON-LD on ${route}`);
+		assert.ok(practitioner, `Expected #jokin-ramos JSON-LD on ${route}`);
+		assert.ok(website, `Expected #website JSON-LD on ${route}`);
+
+		assert.deepEqual(business.alternateName, [
+			'Laguntza Fisio',
+			'Laguntza Fisioterapia Zentroa'
+		]);
+		const gipuzkoaArea = business.areaServed.find(
+			area => area.name === 'Gipuzkoa'
+		);
+		assert.equal(gipuzkoaArea?.containedInPlace?.name, 'Espainia');
+		assert.deepEqual(
+			business.availableService.map(service => service.name),
+			[
+				'Fisioterapia',
+				'Osteopatia',
+				'Terapia manuala',
+				'Errehabilitazioa eta ariketa terapeutikoa',
+				'Puntzio lehorra',
+				'Kirol-fisioterapia',
+				'Neuromodulazioa'
+			]
+		);
+		assert.deepEqual(business.knowsAbout, [
+			'Fisioterapia',
+			'Osteopatia',
+			'Terapia manuala',
+			'Errehabilitazioa',
+			'Ariketa terapeutikoa',
+			'Puntzio lehorra',
+			'Neuromodulazioa',
+			'Kirol-fisioterapia'
+		]);
+		assert.deepEqual(practitioner.knowsAbout, [
+			'Fisioterapia',
+			'Osteopatia',
+			'Puntzio lehorra',
+			'Neuromodulazioa',
+			'Kirol-errehabilitazioa',
+			'Terapia manuala'
+		]);
+
+		assert.ok(
+			html.includes(
+				'<meta property="og:image:alt" content="Laguntza Fisioterapia - Fisioterapia Zentroa Urnietan, Gipuzkoan">'
+			),
+			`Expected Basque og:image:alt on ${route}`
+		);
+		assert.ok(
+			html.includes(
+				'<meta name="twitter:image:alt" content="Laguntza Fisioterapia - Fisioterapia Zentroa Urnietan, Gipuzkoan">'
+			),
+			`Expected Basque twitter:image:alt on ${route}`
+		);
+		assert.ok(
+			html.includes(
+				'<meta property="business:contact_data:country_name" content="Espainia">'
+			),
+			`Expected Basque country_name on ${route}`
+		);
+		assert.ok(
+			html.includes('<meta property="og:image:type" content="image/jpeg">'),
+			`Expected image/jpeg og:image:type on ${route}`
+		);
+		assert.ok(
+			html.includes(
+				`<link rel="canonical" href="https://laguntzafisioterapia.com${route}">`
+			),
+			`Expected unchanged canonical URL on ${route}`
+		);
+		assert.ok(
+			html.includes(
+				`<link rel="alternate" hreflang="es" href="https://laguntzafisioterapia.com${route.replace('/eu', '/es')}">`
+			),
+			`Expected unchanged es hreflang on ${route}`
+		);
+	}
+
+	const esResponse = await fetch(`${base}/es/services/puncion-seca-gipuzkoa/`);
+	assert.equal(esResponse.status, 200);
+	const esHtml = await esResponse.text();
+	const esSchemas = extractJsonLd(esHtml);
+	const esBusiness = esSchemas.find(
+		node => node['@id'] === 'https://laguntzafisioterapia.com#business'
+	);
+	const esPractitioner = esSchemas.find(
+		node => node['@id'] === 'https://laguntzafisioterapia.com#jokin-ramos'
+	);
+
+	assert.deepEqual(esBusiness.alternateName, [
+		'Laguntza Fisio',
+		'Centro de Fisioterapia Laguntza'
+	]);
+	assert.equal(
+		esBusiness.areaServed.find(area => area.name === 'Gipuzkoa')
+			?.containedInPlace?.name,
+		'España'
+	);
+	assert.deepEqual(
+		esBusiness.availableService.map(service => service.name),
+		[
+			'Fisioterapia',
+			'Osteopatía',
+			'Terapia manual',
+			'Rehabilitación y ejercicio terapéutico',
+			'Punción seca',
+			'Fisioterapia deportiva',
+			'Neuromodulación'
+		]
+	);
+	assert.deepEqual(esBusiness.knowsAbout, [
+		'Fisioterapia',
+		'Osteopatía',
+		'Terapia manual',
+		'Rehabilitación',
+		'Ejercicio terapéutico',
+		'Punción seca',
+		'Neuromodulación',
+		'Fisioterapia deportiva'
+	]);
+	assert.deepEqual(esPractitioner.knowsAbout, [
+		'Fisioterapia',
+		'Osteopatía',
+		'Punción Seca',
+		'Neuromodulación',
+		'Rehabilitación Deportiva',
+		'Terapia Manual'
+	]);
+	assert.ok(
+		esHtml.includes(
+			'<meta property="og:image:alt" content="Laguntza Fisioterapia - Centro de Fisioterapia en Urnieta, Gipuzkoa">'
+		)
+	);
+	assert.ok(
+		esHtml.includes(
+			'<meta name="twitter:image:alt" content="Laguntza Fisioterapia - Centro de Fisioterapia en Urnieta, Gipuzkoa">'
+		)
+	);
+	assert.ok(
+		esHtml.includes(
+			'<meta property="business:contact_data:country_name" content="España">'
+		)
+	);
+});
+
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({
