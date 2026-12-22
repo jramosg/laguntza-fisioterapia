@@ -2,6 +2,7 @@
 import { Address, Phone, Email, WhatsApp } from '@config/company';
 import { Practitioner } from '@config/practitioner';
 import { getLangFromUrl } from '@i18n/utils';
+import { getLocalizedSeoMetadata } from '@lib/seo-metadata';
 
 interface Props {
 	title: string;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const lang = getLangFromUrl(Astro.url);
+const seoMetadata = getLocalizedSeoMetadata(lang);
 const { title, description, image } = Astro.props;
 const siteUrl = 'https://laguntzafisioterapia.com';
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -30,7 +32,7 @@ const structuredData = {
 	'@type': ['Physiotherapy', 'MedicalClinic', 'LocalBusiness'],
 	'@id': businessId,
 	name: 'Laguntza Fisioterapia',
-	alternateName: ['Laguntza Fisio', 'Centro de Fisioterapia Laguntza'],
+	alternateName: seoMetadata.alternateName,
 	description:
 		lang === 'eu'
 			? 'Fisioterapia, osteopatia eta terapia manuala Gipuzkoan. Errehabilitazioan eta ariketa terapeutikoetan espezializatutako zentroa Urnietan.'
@@ -171,38 +173,18 @@ const structuredData = {
 			name: 'Gipuzkoa',
 			containedInPlace: {
 				'@type': 'Country',
-				name: 'España'
+				name: seoMetadata.countryName
 			}
 		}
 	],
 	medicalSpecialty: 'Physiotherapy',
-	availableService: [
-		{ name: 'Fisioterapia', slug: 'fisioterapia-gipuzkoa' },
-		{ name: 'Osteopatía', slug: 'osteopatia-gipuzkoa' },
-		{ name: 'Terapia manual', slug: 'terapia-manual-gipuzkoa' },
-		{
-			name: 'Rehabilitación y ejercicio terapéutico',
-			slug: 'rehabilitacion-ejercicio-terapeutico-gipuzkoa'
-		},
-		{ name: 'Punción seca', slug: 'puncion-seca-gipuzkoa' },
-		{ name: 'Fisioterapia deportiva', slug: 'fisioterapia-deportiva-gipuzkoa' },
-		{ name: 'Neuromodulación' }
-	].map(({ name, slug }) => ({
+	availableService: seoMetadata.availableServices.map(({ name, slug }) => ({
 		'@type': 'MedicalTherapy',
 		name,
 		...(slug && { url: serviceUrl(slug) })
 	})),
 	hasMap: Address.url,
-	knowsAbout: [
-		'Fisioterapia',
-		'Osteopatía',
-		'Terapia manual',
-		'Rehabilitación',
-		'Ejercicio terapéutico',
-		'Punción seca',
-		'Neuromodulación',
-		'Fisioterapia deportiva'
-	]
+	knowsAbout: seoMetadata.clinicKnowsAbout
 };
 
 // Professional/Person structured data
@@ -217,14 +199,7 @@ const professionalData = {
 	worksFor: {
 		'@id': businessId
 	},
-	knowsAbout: [
-		'Fisioterapia',
-		'Osteopatía',
-		'Punción Seca',
-		'Neuromodulación',
-		'Rehabilitación Deportiva',
-		'Terapia Manual'
-	],
+	knowsAbout: seoMetadata.practitionerKnowsAbout,
 	alumniOf: {
 		'@type': 'CollegeOrUniversity',
 		name: 'Universidad Pública de Navarra'
