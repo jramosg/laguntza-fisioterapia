@@ -99,7 +99,31 @@ export default defineConfig({
 				}
 			}
 		}),
-		icon()
+		icon({
+			include: {
+				ic: ['round-access-time', 'round-calendar-today'],
+				mdi: [
+					'arrow-down',
+					'arrow-top-right',
+					'chevron-left',
+					'chevron-right',
+					'close',
+					'email-outline',
+					'file-document-outline',
+					'instagram',
+					'laptop',
+					'linkedin',
+					'magnify-plus-outline',
+					'map-marker-outline',
+					'phone-outline',
+					'plus',
+					'tray-arrow-up',
+					'weather-night',
+					'whatsapp',
+					'white-balance-sunny'
+				]
+			}
+		})
 	],
 	i18n: {
 		locales: ['es', 'eu'],
