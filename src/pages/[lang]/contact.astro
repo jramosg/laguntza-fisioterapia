@@ -7,7 +7,13 @@ import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import { home } from '@config/home';
-import { Address, Email, Phone, WhatsApp } from '@config/company';
+import {
+	Address,
+	Email,
+	Phone,
+	WhatsApp,
+	getLocalizedAddressLine
+} from '@config/company';
 import Entrance from '@images/consulta-entrada.webp';
 export function getStaticPaths() {
 	return getStaticLangPaths();
@@ -105,7 +111,7 @@ const schedule = [
 			<p class="ed-kicker">{eu ? 'ZUBITXO PLAZAN' : 'EN ZUBITXO PLAZA'}</p>
 			<h2>{eu ? 'Hemen aurkituko nauzu.' : 'Aquí me encontrarás.'}</h2>
 			<address>
-				Zubitxo Plaza, 3 · {eu ? '2. etxabea' : 'Bajo 2'}
+				{getLocalizedAddressLine(lang)}
 				<br />
 				20130 Urnieta, Gipuzkoa
 			</address>
