@@ -3,19 +3,16 @@ export interface Props {
 	latitude: number;
 	longitude: number;
 	zoom: number;
-	/** URL del tileLayer, ver: https://leafletjs.com/reference.html#tilelayer */
-	tileLayer?: string;
 }
 
-const { latitude, longitude, zoom, tileLayer } = Astro.props;
+const { latitude, longitude, zoom } = Astro.props;
 ---
 
 <leaflet-map
-	class="trukun-leaflet-map"
+	class="laguntza-leaflet-map"
 	data-latitude={latitude}
 	data-longitude={longitude}
 	data-zoom={zoom}
-	data-tiles={tileLayer}
 ></leaflet-map>
 <div class="leaflet-attribution">
 	&copy;{' '}
@@ -142,9 +139,7 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 				});
 
 				L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-					maxZoom: 19,
-					attribution:
-						'&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+					maxZoom: 19
 				}).addTo(map);
 
 				// Definir icono personalizado
@@ -184,7 +179,7 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 </script>
 
 <style>
-	.trukun-leaflet-map {
+	.laguntza-leaflet-map {
 		display: block;
 		height: 100%;
 		width: 100%;
@@ -195,7 +190,6 @@ const { latitude, longitude, zoom, tileLayer } = Astro.props;
 		text-align: right;
 		font-size: var(--font-size-sm);
 		color: var(--theme-text-secondary);
-		margin-top: 0.25rem;
 		position: absolute;
 		background-color: var(--theme-bg);
 		margin-top: -1rem;

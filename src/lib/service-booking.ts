@@ -14,20 +14,10 @@ export function resolveServiceTreatment(
 	return resolveTreatmentName(lang, serviceOrPath, treatments);
 }
 
-export function getServiceBookingMessage(
-	lang: BookingLang,
-	serviceOrPath?: string | URL
-): string {
-	const treatment = resolveServiceTreatment(lang, serviceOrPath);
-	return formatBookingMessage(lang, treatment);
-}
-
 export function getServiceBookingUrl(
 	lang: BookingLang,
 	serviceOrPath?: string | URL
 ): string {
-	return buildWhatsAppUrl(
-		WhatsApp.url,
-		getServiceBookingMessage(lang, serviceOrPath)
-	);
+	const treatment = resolveServiceTreatment(lang, serviceOrPath);
+	return buildWhatsAppUrl(WhatsApp.url, formatBookingMessage(lang, treatment));
 }

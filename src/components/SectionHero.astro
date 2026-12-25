@@ -61,21 +61,15 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 			<span>/</span>
 			{isService && (
 				<>
-					<>
-						<a href={`/${lang}/services/`}>{c.nav[0]}</a>
-						<span>/</span>
-					</>
+					<a href={`/${lang}/services/`}>{c.nav[0]}</a>
+					<span>/</span>
 				</>
 			)}
 			<span>{eyebrow || pageLabel}</span>
 		</nav>
 		<div class="hero-type">
 			<div>
-				<p class="ed-kicker">
-					{lang === 'eu'
-						? 'FISIOTERAPIA · URNIETA, GIPUZKOA'
-						: 'FISIOTERAPIA · URNIETA, GIPUZKOA'}
-				</p>
+				<p class="ed-kicker">FISIOTERAPIA · URNIETA, GIPUZKOA</p>
 				<slot name="title" />
 			</div>
 			<div class="hero-aside">
@@ -91,7 +85,6 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 					{c.book}
 					<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 				</a>}
-				<slot name="chips" />
 			</div>
 		</div>
 		{image && <figure
@@ -175,9 +168,6 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 		color: var(--lf-text-muted, #5c6b64);
 		font-size: 16px;
 		line-height: 1.85;
-	}
-	.hero-aside :global(.chip) {
-		margin: 8px 8px 0 0;
 	}
 	.hero-photo {
 		position: relative;

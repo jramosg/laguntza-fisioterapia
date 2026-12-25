@@ -13,10 +13,8 @@ export interface Props {
 	description?: string;
 	canonicalURL?: URL | string;
 	image?: string;
-	alternateLanguages?: { hreflang: string; href: string }[];
 	noindex?: boolean;
 	breadcrumb?: { name: string; url: string }[];
-	articleDates?: { published: string; modified?: string };
 }
 
 const lang = getLangFromUrl(Astro.url);
@@ -28,7 +26,7 @@ const canonicalURL =
 
 // Generate alternate language URLs
 const currentPath = Astro.url.pathname.replace(`/${lang}`, '');
-const alternateLanguages = Astro.props.alternateLanguages || [
+const alternateLanguages = [
 	{ hreflang: 'es', href: new URL(`/es${currentPath}`, Astro.site).toString() },
 	{ hreflang: 'eu', href: new URL(`/eu${currentPath}`, Astro.site).toString() },
 	{
@@ -102,47 +100,9 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 	/>
 )}
 
-{Astro.props.articleDates && (
-	<>
-		<meta
-			property="article:published_time"
-			content={Astro.props.articleDates.published}
-		/>
-		<meta
-			property="article:modified_time"
-			content={
-				Astro.props.articleDates.modified || Astro.props.articleDates.published
-			}
-		/>
-	</>
-)}
-
 <ThemeProvider />
 
 <ClientRouter />
-
-<!-- Google Tag Manager -->
-<!-- <script>
-	document.addEventListener('astro:page-load', () => {
-		var host = window.location.hostname;
-		if (host != 'localhost') {
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != 'dataLayer' ? '&l=' + l : '';
-				j.async = true;
-				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, 'script', 'dataLayer', 'GTM-N42TGP72');
-		}
-	});
-</script> -->
-<!-- End Google Tag Manager -->
-
-<!-- Google Search Console verification -->
-<!-- <meta name="google-site-verification" content="your-verification-code" /> -->
 
 <!-- Additional performance hints -->
 <meta name="theme-color" content="#458295" />
