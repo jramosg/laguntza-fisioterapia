@@ -31,12 +31,12 @@ const t = useTranslations(lang);
 const seo = {
 	title:
 		lang === 'eu'
-			? 'Kontsulta | Laguntza Fisioterapia Urnieta - Zubitxo Plaza 3, Gipuzkoa'
-			: 'La consulta | Laguntza Fisioterapia Urnieta - Zubitxo Plaza 3, Gipuzkoa',
+			? 'Kontsulta | Laguntza Fisioterapia Urnieta, Zubitxo Plaza 3, Gipuzkoa'
+			: 'La consulta | Laguntza Fisioterapia Urnieta, Zubitxo Plaza 3, Gipuzkoa',
 	description:
 		lang === 'eu'
-			? 'Ezagutu Laguntza Fisioterapiaren kontsulta Urnietan: espazio argitsu eta irisgarria Zubitxo Plazan. Ibili eredu 3Dan etorri aurretik.'
-			: 'Conoce la consulta de Laguntza Fisioterapia en Urnieta: un espacio luminoso y accesible en Zubitxo Plaza. Recórrela en 3D antes de venir.',
+			? 'Ezagutu Laguntza Fisioterapiaren kontsulta Urnietan, Zubitxo Plazako espazio argitsu eta irisgarrian. Ibili eredu 3Dan etorri aurretik.'
+			: 'Conoce la consulta de Laguntza Fisioterapia en Urnieta, un espacio luminoso y accesible en Zubitxo Plaza. Recórrela en 3D antes de venir.',
 	breadcrumb: [
 		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
 		{
@@ -155,8 +155,8 @@ const lightboxImages = await Promise.all(
 		<h1 slot="title">{lang === 'eu' ? 'Kontsulta' : 'La consulta'}</h1>
 		<Fragment slot="desc">
 			{lang === 'eu'
-				? 'Espazio argitsu eta irisgarria Zubitxo Plazan, Urnietan (Gipuzkoa): sarrera, bi gela, komuna eta korridorea, kristalez betetako fatxada batekin soportaletara. Ibili eredu 3Dan etorri aurretik.'
-				: 'Un espacio luminoso y accesible en Zubitxo Plaza, Urnieta (Gipuzkoa): entrada, dos salas, baño y pasillo, con una fachada acristalada a los soportales. Recórrelo en 3D antes de venir.'}
+				? 'Espazio argitsu eta irisgarria dugu Urnietako Zubitxo Plazan, Gipuzkoan. Sarrera, bi tratamendu gela, komuna eta korridorea ditu, eta kristalezko fatxada soportaletara. Ibili eredu 3Dan etorri aurretik.'
+				: 'Es un espacio luminoso y accesible en Zubitxo Plaza, en Urnieta, Gipuzkoa. Cuenta con entrada, dos salas, baño, pasillo y una fachada acristalada a los soportales. Recórrelo en 3D antes de venir.'}
 		</Fragment>
 	</SectionHero>
 	<Container>
@@ -167,7 +167,9 @@ const lightboxImages = await Promise.all(
 						{lang === 'eu' ? 'ZURE TOKIA URNIETAN' : 'TU ESPACIO EN URNIETA'}
 					</p>
 					<h2>
-						{lang === 'eu' ? 'Sartu. Eroso zaude.' : 'Pasa. Estás en tu sitio.'}
+						{lang === 'eu'
+							? 'Zubitxo Plazako kontsultaren argazkiak.'
+							: 'Fotografías de la consulta en Zubitxo Plaza.'}
 					</h2>
 				</div>
 				<p>

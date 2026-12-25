@@ -61,9 +61,9 @@ export const home = {
 			{ town: 'Donostia', distance: '10 km' }
 		],
 		visitNote: 'Urnietako erdigunean, Zubitxo plazan.',
-		title: ['Mugitu berriro.', 'Izan zu berriro.'],
+		title: ['Fisioterapia Urnietan,', 'Jokin Ramosekin.'],
 		intro:
-			'Zure gorputzak badu zer kontatu. Entzun diezaiogun. Fisioterapia pertsonala eta hurbila, gustuko duzun horretara itzul zaitezen.',
+			'Mina eta lesioak tratatzen ditut Zubitxo Plazako kontsultan, Urnietan. Banakako balorazioa egiten dut eta terapia manuala ariketa terapeutikoarekin uztartzen dut.',
 		book: 'Hitzordua hartu',
 		call: 'Deitu',
 		discover: 'Ezagutu Laguntza',
@@ -72,14 +72,14 @@ export const home = {
 		portraitDetail: 'Zure fisioterapeuta · COFPV 3618',
 		location: 'Gipuzkoan, zugandik gertu.',
 		languages: 'Euskaraz eta gaztelaniaz',
-		principles: ['Entzun.', 'Ulertu.', 'Lagundu.'],
+		principles: ['Banakako saioak', 'Zubitxo Plaza 3'],
 		servicesLabel: '01 / ZURETZAKO ARRETA',
-		servicesTitle: ['Gorputz bakoitzak,', 'bere historia.'],
+		servicesTitle: ['Kontsultan egiten', 'ditudan tratamenduak.'],
 		servicesIntro:
 			'Mina duzunean, lesio baten ondoren edo hobeto mugitu nahi duzunean. Abiapuntua zu zara beti.',
 		allServices: 'Zerbitzu guztiak',
 		serviceImageAlt: 'Jokin, eskuzko tratamendu batean Laguntza Fisioterapian',
-		serviceImageCaption: 'Esku onetan. Zure erritmoan.',
+		serviceImageCaption: 'Terapia manuala Urnietako kontsultan',
 		services: [
 			{
 				title: 'Fisioterapia',
@@ -135,7 +135,7 @@ export const home = {
 			}
 		],
 		spaceLabel: '04 / ZURE TOKIA URNIETAN',
-		spaceTitle: ['Hurbil.', 'Patxadaz. Zuretzat.'],
+		spaceTitle: ['Zubitxo Plazan,', 'Urnietako erdigunean.'],
 		spaceText:
 			'Entzuteko eta zurekin lan egiteko espazio bat. Urnietan, Hernani, Andoain, Lasarte-Oria eta Donostiatik gertu.',
 		spaceLink: 'Ezagutu kontsulta',
@@ -177,7 +177,8 @@ export const home = {
 		],
 		contactLabel: 'HEMENDIK HASTEN DA',
 		contactTitle: ['Zer moduz', 'zaude?'],
-		contactText: 'Kontaidazu. Lehen urratsa elkarrekin emango dugu.',
+		contactText:
+			'Idatzi WhatsApp bidez edo deitu hitzordua adosteko Urnietako kontsultan.',
 		contactWhatsapp: 'Idatzi WhatsApp bidez',
 		contactCall: 'Telefonoz ere dei diezadakezu',
 		contactNote: 'Aldez aurreko hitzorduarekin · Urnieta, Gipuzkoa',
@@ -250,9 +251,9 @@ export const home = {
 			{ town: 'Donostia', distance: '10 km' }
 		],
 		visitNote: 'En el centro de Urnieta, en la plaza Zubitxo.',
-		title: ['Vuelve a moverte.', 'Vuelve a ser tú.'],
+		title: ['Fisioterapia en Urnieta,', 'con Jokin Ramos.'],
 		intro:
-			'Tu cuerpo tiene algo que contar, vamos a escucharlo. Fisioterapia personal y cercana para volver a poder hacer lo que te gusta.',
+			'Trato lesiones y dolor musculoesquelético en Zubitxo Plaza, en Urnieta. Hago una valoración individual y combino terapia manual con ejercicio terapéutico.',
 		book: 'Pedir cita',
 		call: 'Llamar',
 		discover: 'Descubre Laguntza',
@@ -262,15 +263,15 @@ export const home = {
 		portraitDetail: 'Tu fisioterapeuta · COFPV 3618',
 		location: 'En Gipuzkoa, cerca de ti.',
 		languages: 'Euskaraz y en castellano',
-		principles: ['Escuchar.', 'Entender.', 'Acompañar.'],
+		principles: ['Sesión individual', 'Zubitxo Plaza 3'],
 		servicesLabel: '01 / CUIDARTE A TU MANERA',
-		servicesTitle: ['Cada cuerpo,', 'una historia.'],
+		servicesTitle: ['Tratamientos en', 'la consulta de Urnieta.'],
 		servicesIntro:
 			'Cuando hay dolor, después de una lesión o si quieres moverte mejor. El punto de partida siempre eres tú.',
 		allServices: 'Todos los servicios',
 		serviceImageAlt:
 			'Jokin realizando un tratamiento manual en Laguntza Fisioterapia',
-		serviceImageCaption: 'En buenas manos. A tu ritmo.',
+		serviceImageCaption: 'Terapia manual en la consulta de Urnieta',
 		services: [
 			{
 				title: 'Fisioterapia',
@@ -296,8 +297,7 @@ export const home = {
 		],
 		aboutLabel: '02 / UNA PERSONA, CONTIGO',
 		aboutTitle: ['Kaixo,', 'soy Jokin.'],
-		aboutLead:
-			'Laguntza es mi manera de cuidar en el lugar al que pertenezco: Urnieta.',
+		aboutLead: 'Laguntza es mi manera de cuidar en mi pueblo, Urnieta.',
 		aboutBody:
 			'Soy fisioterapeuta, graduado por la Universidad Pública de Navarra. Combino terapia manual, ejercicio y técnicas específicas según lo que necesites. Pero antes de todo eso, te escucho.',
 		aboutLink: 'Conoce mi trayectoria',
@@ -326,7 +326,7 @@ export const home = {
 			}
 		],
 		spaceLabel: '04 / TU ESPACIO EN URNIETA',
-		spaceTitle: ['Cerca.', 'Sin prisa. Para ti.'],
+		spaceTitle: ['En Zubitxo Plaza,', 'en el centro de Urnieta.'],
 		spaceText:
 			'Un espacio para escucharte y trabajar contigo. En Urnieta, cerca de Hernani, Andoain, Lasarte-Oria y Donostia.',
 		spaceLink: 'Conoce la consulta',
@@ -368,7 +368,8 @@ export const home = {
 		],
 		contactLabel: 'EMPEZAMOS POR AQUÍ',
 		contactTitle: ['¿Cómo', 'estás?'],
-		contactText: 'Cuéntame. El primer paso lo damos juntos.',
+		contactText:
+			'Escríbeme por WhatsApp o llámame para concertar una cita en la consulta de Urnieta.',
 		contactWhatsapp: 'Escríbeme por WhatsApp',
 		contactCall: 'También puedes llamarme',
 		contactNote: 'Atención con cita previa · Urnieta, Gipuzkoa',
