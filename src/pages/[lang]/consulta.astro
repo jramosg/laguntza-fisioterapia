@@ -276,6 +276,7 @@ const lightboxImages = await Promise.all(
 <style>
 	.consulta {
 		padding-block: 80px;
+		margin-bottom: 0;
 	}
 	.consulta-tour {
 		margin-top: 56px;
@@ -315,11 +316,6 @@ const lightboxImages = await Promise.all(
 	}
 	.consulta-tour :global(.consulta3d) {
 		margin-top: 30px;
-	}
-
-	.consulta {
-		padding-block: 80px;
-		margin-bottom: 0;
 	}
 
 	.consulta__photos {
@@ -563,30 +559,6 @@ const lightboxImages = await Promise.all(
 	}
 	.consulta-lightbox__next {
 		right: clamp(1rem, 3vw, 2rem);
-	}
-
-	.consulta__cta {
-		margin-top: var(--s4, 2rem);
-		padding: clamp(1.75rem, 4vw, 3rem) 1.5rem;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		text-align: center;
-		gap: var(--s2, 1rem);
-		background: var(--theme-surface-1, #f2f2f2);
-		border-radius: var(--theme-shape-radius);
-	}
-	.consulta__cta-text {
-		margin: 0;
-		max-width: 40ch;
-		font-size: var(--font-size-lg, 1.25rem);
-		font-weight: 600;
-		line-height: 1.3;
-	}
-	.consulta__cta :global(.btn) {
-		padding: 0.72rem 1.7rem;
-		font-size: 1rem;
-		min-height: 44px;
 	}
 
 	@media (max-width: 980px) {
