@@ -6,6 +6,5 @@ pnpm-lock.yaml
 *.md
 *.min.css
 
-design-system/
 booking-api/
 deliverables/
