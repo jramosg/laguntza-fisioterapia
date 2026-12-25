@@ -328,7 +328,6 @@ export const ui = {
 		'footer.call': 'Llamar a',
 		'footer.go-to': 'Ir a',
 		'footer.scroll-down': 'Desplazarse hacia abajo',
-		// --- Service depth: shared across the four service pages ----------
 		'service.common.sessions-title': '¿Cuántas sesiones voy a necesitar?',
 		'service.common.safety-title': 'Cuándo conviene pasar antes por el médico',
 		'service.common.local-title': 'Dónde estamos y cómo llegar',
@@ -345,7 +344,6 @@ export const ui = {
 		'service.common.insurance-a':
 			'Atiendo de forma privada, con factura. Muchas pólizas de reembolso cubren parte del importe si presentas la factura, así que merece la pena preguntar en tu seguro antes de empezar.',
 
-		// --- Physiotherapy page depth -------------------------------------
 		'service.physio.deep-text':
 			'En la práctica, eso significa que la primera sesión es sobre todo escuchar y explorar. Me interesa saber cuándo empezó, qué lo empeora, qué lo alivia, cómo duermes y qué es lo que no puedes hacer y te importa. A partir de ahí exploro movimiento, fuerza y sensibilidad de la zona, y te explico qué creo que está pasando con palabras normales. Salir de la consulta entendiendo tu problema forma parte del tratamiento: es lo que te permite tomar decisiones el resto de la semana, cuando no estás aquí.',
 		'service.physio.session-title': 'Cómo es una primera sesión',
@@ -375,7 +373,6 @@ export const ui = {
 		'service.physio.faq-3-a':
 			'Al principio suele ser una vez por semana. En cuanto la cosa se estabiliza espaciamos las citas, porque el objetivo es que dejes de necesitarlas, no que vengas indefinidamente.',
 
-		// --- Osteopathy page depth ----------------------------------------
 		'service.osteopathy.deep-text':
 			'La osteopatía no es una alternativa a la fisioterapia: es una forma de mirar y de tratar que uso dentro de ella cuando el caso lo pide. Me sirve especialmente cuando el dolor no se explica del todo por la zona donde aparece, cuando hay restricciones de movilidad que se repiten siempre en el mismo sitio, o cuando alguien lleva tiempo tratándose solo el punto que duele sin mirar lo que hay alrededor. El razonamiento sigue siendo clínico y las expectativas, realistas: trabajo sobre movilidad, dolor y función, no sobre supuestos desajustes que habría que corregir de por vida.',
 		'service.osteopathy.session-title': 'Cómo es una sesión de osteopatía',
@@ -405,7 +402,6 @@ export const ui = {
 		'service.osteopathy.faq-3-a':
 			'No. Ese sonido no mide si la técnica ha funcionado, y hay muchas formas de mejorar la movilidad sin manipular. Si prefieres que no lo haga, se hace de otra manera.',
 
-		// --- Manual therapy page depth ------------------------------------
 		'service.manual-therapy.deep-text':
 			'En Laguntza Fisioterapia, en Urnieta, parto de lo que te cuesta hacer: girar el cuello, levantar el brazo o moverte en el trabajo. No elijo una técnica solo porque una zona esté dolorida. La valoración, tus preferencias y tu respuesta al tratamiento orientan qué herramienta puede encajar en tu caso.',
 		'service.manual-therapy.session-title':
@@ -437,7 +433,6 @@ export const ui = {
 		'service.manual-therapy.faq-3-a':
 			'Sí. Son herramientas que pueden complementarse dentro del mismo plan. El ejercicio se adapta a tu capacidad y a tus objetivos, sin una rutina idéntica para todas las personas.',
 
-		// --- Rehabilitation page depth ------------------------------------
 		'service.rehab.deep-text':
 			'En mi consulta de Urnieta, Gipuzkoa, el objetivo se concreta contigo: volver a caminar, retomar tu deporte o manejar mejor las tareas cotidianas. El punto de partida puede ser una lesión, una cirugía o una dificultad para moverte. No necesitas experiencia deportiva para plantear un programa adaptado.',
 		'service.rehab.sessions-text':

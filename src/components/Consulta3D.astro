@@ -115,7 +115,6 @@ const { lang = 'es' }: Props = Astro.props;
 		pointer-events: none;
 	}
 
-	/* room labels (created in JS, styled global) */
 	.consulta3d :global(.c3d-label) {
 		position: absolute;
 		z-index: 3;
@@ -210,7 +209,6 @@ const { lang = 'es' }: Props = Astro.props;
 		private lifecycle?: AbortController;
 		connectedCallback() {
 			this.lifecycle = new AbortController();
-			// avoid double init
 			if ((this as any)._init) return;
 			(this as any)._init = true;
 			const lang: Lang = this.dataset.lang === 'eu' ? 'eu' : 'es';
@@ -322,12 +320,9 @@ const { lang = 'es' }: Props = Astro.props;
 					})
 				};
 
-				/* ============================================================
-			   PLAN (m). x→este, z→sur (entrada). z=0 fachada; x=0 cristal oeste.
-			   Sala1 z0..3.6 · Sala2 z3.6..6.4 · Entrada z6.4..9.4   (x0..3.2)
-			   Pasillo x3.2..4.5 (fondo ciego al norte)
-			   Baño x4.5..6.7, z0.8..3.2 (cuadrado, asoma al este). SIN portal.
-			   ============================================================ */
+				// Plan (m): x→este, z→sur (entrada); z=0 fachada, x=0 cristal oeste.
+				// Sala1 z0..3.6, Sala2 z3.6..6.4, Entrada z6.4..9.4 (x0..3.2);
+				// Pasillo x3.2..4.5; Baño x4.5..6.7, z0.8..3.2.
 				const WALL_H = 2.8,
 					WALL_T = 0.16;
 				const clinic = new THREE.Group();
@@ -423,7 +418,6 @@ const { lang = 'es' }: Props = Astro.props;
 					posts.forEach(z => box(0.26, WALL_H, 0.26, M.wall, x, WALL_H / 2, z));
 				};
 
-				// floors
 				box(6.6, 0.04, 10.2, M.floorWarm, 2.95, 0, 4.8).receiveShadow = true;
 				const patch = (
 					x0: number,
@@ -471,7 +465,6 @@ const { lang = 'es' }: Props = Astro.props;
 				box(1.17, 0.07, 0.09, M.woodDark, 1.3, 2.2, 0.01);
 				box(1.17, 0.07, 0.09, M.woodDark, 1.3, 0.9, 0.01);
 
-				// ---- furniture helpers ----
 				const grp = (x: number, z: number, rot = 0) => {
 					const g = new THREE.Group();
 					g.position.set(x, 0, z);
@@ -671,7 +664,6 @@ const { lang = 'es' }: Props = Astro.props;
 					markers.push({ x, z, label });
 				};
 
-				// ---- place ----
 				// Sala 1
 				camilla(1.0, 1.6, 0);
 				stool(2.1, 1.1);
@@ -721,7 +713,6 @@ const { lang = 'es' }: Props = Astro.props;
 				// paso cubierto (exterior)
 				patch(0.0, 9.6, 3.7, 11.2, mat(0xbfc3c4, { roughness: 0.9 }), 0.006);
 
-				// ---- labels ----
 				const OFF = clinic.position;
 				const labelPos = [
 					[1.3, 2.0, 1.6],
@@ -747,7 +738,6 @@ const { lang = 'es' }: Props = Astro.props;
 					return el;
 				});
 
-				// ---- views ----
 				const VIEWS: Record<
 					string,
 					{ pos: THREE.Vector3; tgt: THREE.Vector3 }
@@ -781,7 +771,6 @@ const { lang = 'es' }: Props = Astro.props;
 						});
 					});
 
-				// ---- sizing ----
 				const resize = () => {
 					const w = host.clientWidth || 1,
 						h = host.clientHeight || 1;
@@ -795,7 +784,6 @@ const { lang = 'es' }: Props = Astro.props;
 
 				host.classList.add('is-ready');
 
-				// ---- loop ----
 				const v = new THREE.Vector3();
 				const project = (world: THREE.Vector3, el: HTMLElement) => {
 					v.copy(world).project(camera);

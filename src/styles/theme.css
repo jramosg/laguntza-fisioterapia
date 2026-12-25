@@ -1,5 +1,4 @@
 :root {
-	/* Theme Primary Colors */
 	--theme-primary: #458295;
 	--theme-primary-100: #e3eef2;
 	--theme-primary-200: #cbe0e8;
@@ -36,7 +35,6 @@
 	--theme-on-container-gradient: hsl(0, 0%, 100%);
 	--theme-outline: hsl(240 5.9% 90%);
 
-	/* Theme Secondary Colors */
 	--theme-secondary: #e8944a;
 	--theme-secondary-100: #fbeee3;
 	--theme-secondary-200: #f7dcc2;
@@ -68,15 +66,12 @@
 	--theme-surface-2: #458295;
 	--theme-on-surface-2: #000;
 
-	/* Theme Shapes */
 	/* Set this to 0 if you want all of the rounded cards, images, etc to be straight edges */
 	--theme-shape-radius: clamp(1rem, 2rem, 3rem);
 	--theme-button-border-radius: 3rem;
 
-	/* Theme Transition */
 	--theme-transition: 0.2s ease-in-out;
 
-	/* Theme Layout */
 	--section-margin: 3rem;
 	--theme-grid-gap: 1rem;
 	--container-max-width: 1440px;
@@ -85,13 +80,11 @@
 
 	--theme-blog-post-header-width: 1200px;
 
-	/* Theme Fonts */
 	--theme-font-family:
 		'Inter Variable', sans-serif, -apple-system, BlinkMacSystemFont;
 
 	--header-height: 5.8rem;
 
-	/* Spacing Scale */
 	--s: 0.25rem;
 	--s2: 0.5rem;
 	--s3: 0.75rem;
@@ -106,7 +99,6 @@
 	--s12: 16rem;
 	--s13: 24rem;
 
-	/* Text Colors */
 	--theme-text-secondary: #6f6f70;
 
 	/* Figma-based Grey Scale */
@@ -121,7 +113,6 @@
 	--grey-800: #3d4045;
 	--grey-900: #232427;
 
-	/* Theme Shadows */
 	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 	--shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px 0 rgb(0 0 0 / 0.06);
 	--shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -159,7 +150,6 @@
 
 	--form-field-input-color: var(--theme-on-bg);
 
-	/* Primary Colors (Dark) */
 	--theme-primary-container: var(--theme-primary-800);
 	--theme-primary-container-alt: var(--theme-primary-900);
 	--theme-on-primary-container: #fff;
@@ -168,16 +158,12 @@
 	--theme-link-on-surface-hover: var(--theme-primary-200);
 	--lf-focus-ring: var(--lf-focus-ring-on-dark);
 
-	/* Secondary Colors (Dark) */
-	--theme-secondary-container: var(--theme-secondary-dark);
 	--theme-on-secondary-container: #fff;
 
-	/* Accent Orange Palette (Dark) */
 	--theme-secondary-container: var(--theme-secondary-800);
 	--theme-secondary-container-alt: var(--theme-secondary-900);
 	--theme-on-accent-container: #fff;
 
-	/* Text Colors (Dark) */
 	--theme-text-secondary: #b3b3b4;
 
 	--theme-container-gradient: linear-gradient(
