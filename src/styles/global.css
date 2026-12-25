@@ -20,7 +20,6 @@ pre .language-id {
 	display: none;
 }
 
-/* Base card style */
 .card {
 	box-shadow: var(--ring-offset-shadow), var(--ring-shadow), var(--shadow-md);
 	background-color: var(--theme-surface-1);
@@ -32,7 +31,6 @@ pre .language-id {
 		box-shadow 0.3s ease;
 }
 
-/* Elevated card (default) */
 .card--elevated {
 	box-shadow: var(--ring-offset-shadow), var(--ring-shadow), var(--shadow-md);
 }
@@ -44,7 +42,6 @@ pre .language-id {
 	background-color: var(--theme-bg);
 }
 
-/* Outlined card */
 .card--outlined {
 	box-shadow: none;
 	border: 1px solid var(--theme-outline);
@@ -56,7 +53,6 @@ pre .language-id {
 	background-color: var(--theme-surface-1);
 }
 
-/* Flat card */
 .card--flat {
 	box-shadow: none;
 	background-color: var(--theme-surface-1);
@@ -73,14 +69,12 @@ pre .language-id {
 	box-shadow: var(--ring-offset-shadow), var(--ring-shadow), var(--shadow-md);
 }
 
-/* Enhanced Focus States for Accessibility */
 *:focus-visible {
 	outline: 2px solid var(--lf-focus-ring);
 	outline-offset: 2px;
 	border-radius: 4px;
 }
 
-/* Button Focus States */
 button:focus-visible,
 .button:focus-visible {
 	outline: 2px solid var(--lf-focus-ring);
@@ -88,14 +82,12 @@ button:focus-visible,
 	box-shadow: 0 0 0 4px rgba(69, 130, 149, 0.2);
 }
 
-/* Link Focus States */
 a:focus-visible {
 	outline: 2px solid var(--lf-focus-ring);
 	outline-offset: 2px;
 	text-decoration: underline;
 }
 
-/* Interactive Elements Minimum Touch Target */
 button,
 .button,
 a[role='button'],

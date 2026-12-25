@@ -26,7 +26,6 @@ const description = Astro.props.description || t(settings.description);
 const canonicalURL =
 	Astro.props.canonicalURL || new URL(Astro.url.pathname, Astro.site);
 
-// Generate alternate language URLs
 const currentPath = Astro.url.pathname.replace(`/${lang}`, '');
 const alternateLanguages = Astro.props.alternateLanguages || [
 	{ hreflang: 'es', href: new URL(`/es${currentPath}`, Astro.site).toString() },
@@ -38,7 +37,6 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 ];
 ---
 
-<!-- Global Metadata -->
 <meta charset="UTF-8" />
 <meta http-equiv="Content-Language" content={lang} />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,22 +48,18 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 
-<!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
 
-<!-- Alternate Languages -->
 {alternateLanguages.map(({ hreflang, href }) => (
 	<link rel="alternate" hreflang={hreflang} href={href} />
 ))}
 
-<!-- Author and Business Info -->
 <meta name="author" content="Jon Ramos" />
 <meta name="publisher" content="Laguntza Fisioterapia" />
 
-<!-- Robots and indexing directives -->
 {Astro.props.noindex ? (
 	<meta name="robots" content="noindex, nofollow" />
 ) : (
@@ -75,7 +69,6 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 	/>
 )}
 
-<!-- Security headers -->
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 
 <OpenGraph title={title} desc={description} image={Astro.props.image} />
@@ -85,7 +78,6 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 	image={Astro.props.image}
 />
 
-<!-- Breadcrumb structured data -->
 {Astro.props.breadcrumb && Astro.props.breadcrumb.length > 0 && (
 	<script
 		type="application/ld+json"
@@ -121,37 +113,11 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 
 <ClientRouter />
 
-<!-- Google Tag Manager -->
-<!-- <script>
-	document.addEventListener('astro:page-load', () => {
-		var host = window.location.hostname;
-		if (host != 'localhost') {
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != 'dataLayer' ? '&l=' + l : '';
-				j.async = true;
-				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, 'script', 'dataLayer', 'GTM-N42TGP72');
-		}
-	});
-</script> -->
-<!-- End Google Tag Manager -->
-
-<!-- Google Search Console verification -->
-<!-- <meta name="google-site-verification" content="your-verification-code" /> -->
-
-<!-- Additional performance hints -->
 <meta name="theme-color" content="#458295" />
 <meta name="color-scheme" content="light dark" />
 
-<!-- Social media optimization -->
 <meta name="twitter:dnt" content="on" />
 
-<!-- Additional meta for mobile optimization -->
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
