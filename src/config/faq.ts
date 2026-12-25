@@ -12,18 +12,18 @@ type FaqSource = { q: Bilingual; a: Bilingual };
 const faq: FaqSource[] = [
 	{
 		q: {
-			eu: 'Non dago kokatuta Laguntza Fisioterapia zentroa?',
-			es: '¿Dónde estáis y qué zonas de Gipuzkoa atendéis?'
+			eu: 'Non dago Laguntza Fisioterapia kontsulta eta Gipuzkoako zein eremutako pazienteak artatzen dituzu?',
+			es: '¿Dónde está la consulta y qué zonas de Gipuzkoa atiendes?'
 		},
 		a: {
 			eu: 'Zubitxo Plaza 3, 2. etxabea, 20130 Urnieta (Gipuzkoa). Donostia, Hernani, Andoain, Lasarte-Oria eta Astigarragatik oso gertu, aparkaleku erosoarekin eta garraio publikoa inguruan.',
-			es: 'Estamos en Zubitxo Plaza 3, bajo 2, 20130 Urnieta (Gipuzkoa), muy cerca de Donostia, Hernani, Andoain, Lasarte-Oria y Astigarraga. Hay aparcamiento cómodo y transporte público en los alrededores.'
+			es: 'La consulta está en Zubitxo Plaza 3, bajo 2, 20130 Urnieta (Gipuzkoa), muy cerca de Donostia, Hernani, Andoain, Lasarte-Oria y Astigarraga. Hay aparcamiento cómodo y transporte público en los alrededores.'
 		}
 	},
 	{
 		q: {
-			eu: 'Zer zerbitzu eskaintzen dituzue?',
-			es: '¿Qué servicios ofrecéis?'
+			eu: 'Zer zerbitzu eskaintzen dituzu?',
+			es: '¿Qué servicios ofreces?'
 		},
 		a: {
 			eu: 'Fisioterapia orokorra, osteopatia, terapia manuala, puntzio lehorra, neuromodulazioa, errehabilitazioa eta ariketa terapeutikoak.',
