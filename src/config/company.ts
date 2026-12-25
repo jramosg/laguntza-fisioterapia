@@ -71,22 +71,22 @@ export const SERVICES = {
 				bullets: [
 					{
 						title: 'Terapia manuala',
-						desc: 'Terapia manuala Gipuzkoan. Eskuzko teknika espezializatuak, artikulazio, muskulu eta nerbio sistemaren funtzionamendua hobetzeko, mina arintzeko eta mugimendua berreskuratzeko. Terapia manual zerbitzua gure Urnietako zentroan, Guipuzcoan.',
+						desc: 'Eskuzko teknikak artikulazio, muskulu eta nerbio-sistemaren funtzionamendua hobetzeko, mina arintzeko eta mugimendua berreskuratzeko.',
 						href: 'terapia-manual-gipuzkoa'
 					},
 					{
 						title: 'Osteopatia',
-						desc: 'Osteopatia zerbitzua Gipuzkoan. Gorputzaren oreka eta funtzio egokia berreskuratzeko esku bidezko tratamendu integrala, ikuspegi holistikoarekin eta pertsonalizazio osoz. Osteopata profesionala Urnietan, Donostia eta Hernanitik gertu, Guipuzcoan.',
+						desc: 'Eskuzko tratamendua, gorputzaren mugikortasuna, oreka eta funtzioa balorazioaren arabera lantzeko.',
 						href: 'osteopatia-gipuzkoa'
 					},
 					{
 						title: 'Puntzio lehorra',
-						desc: 'Puntzio lehor teknika Gipuzkoan muskuluetako tentsio eta min puntuak tratatzeko. Orratz finak erabiliz puntu miofaszialak askatzeko eta mina arintzeko. Puntzio lehorra beti balorazio pertsonalizatuaren arabera aplikatzen da gure Urnietako zentroan.',
+						desc: 'Orratz finekin egiten den teknika inbaditzailea, gatillo-puntu miofaszialak eta muskulu-mina lantzeko. Beti banakako balorazioaren ondoren aplikatzen da.',
 						href: 'puncion-seca-gipuzkoa'
 					},
 					{
 						title: 'Neuromodulazioa',
-						desc: 'Sistema nerbiosoaren jarduera erregulatzeko teknika aurreratuak, mina eta disfuntzio neurologikoak arintzeko. Neuromodulazio perkutaneoa, besteak beste, elektroestimulazioa erabiliz egiten da, eta mugimenduaren eta funtzioaren hobekuntza bilatzen du, pazientearen egoerara egokituta.'
+						desc: 'Nerbio-sistemaren jarduera erregulatzeko teknikak, mina eta disfuntzio neurologikoak lantzeko. Neuromodulazio perkutaneoan elektroestimulazioa erabiltzen da mugimendua eta funtzioa hobetzeko.'
 					},
 					{
 						title: 'Kirol-fisioterapia',
@@ -138,22 +138,22 @@ export const SERVICES = {
 				bullets: [
 					{
 						title: 'Terapia Manual',
-						desc: 'Servicio de terapia manual en Gipuzkoa. Técnicas especializadas de fisioterapia manual para mejorar el funcionamiento de las articulaciones, músculos y sistema nervioso. Tratamiento de terapia manual para aliviar el dolor y recuperar el movimiento en nuestra clínica de Urnieta, Guipúzcoa.',
+						desc: 'Técnicas manuales para mejorar el funcionamiento de articulaciones, músculos y sistema nervioso, aliviar el dolor y recuperar el movimiento.',
 						href: 'terapia-manual-gipuzkoa'
 					},
 					{
 						title: 'Osteopatía',
-						desc: 'Servicio de osteopatía en Gipuzkoa con enfoque holístico. Tratamiento de osteopatía para recuperar el equilibrio y la función corporal mediante técnicas manuales especializadas. Osteópata profesional en Urnieta, cerca de Donostia y Hernani en Guipúzcoa.',
+						desc: 'Tratamiento manual orientado a recuperar la movilidad, el equilibrio y la función corporal a partir de la exploración clínica.',
 						href: 'osteopatia-gipuzkoa'
 					},
 					{
 						title: 'Punción Seca',
-						desc: 'Técnica invasiva de fisioterapia en Gipuzkoa para tratar puntos de tensión y dolor muscular. Utilizamos agujas finas para liberar puntos miofasciales y aliviar el dolor. Punción seca siempre aplicada según una valoración personalizada en nuestra clínica de Urnieta.',
+						desc: 'Técnica invasiva con agujas finas para tratar puntos gatillo miofasciales y dolor muscular. Se aplica siempre tras una valoración individual.',
 						href: 'puncion-seca-gipuzkoa'
 					},
 					{
 						title: 'Neuromodulación',
-						desc: 'Técnicas avanzadas para regular la actividad del sistema nervioso, aliviar el dolor y tratar disfunciones neurológicas. La neuromodulación percutanea, entre otras, se realiza mediante electroestimulación y busca mejorar el movimiento y la función, adaptándose a la situación del paciente.'
+						desc: 'Técnicas para regular la actividad del sistema nervioso, aliviar el dolor y tratar disfunciones neurológicas. La neuromodulación percutánea emplea electroestimulación para mejorar el movimiento y la función.'
 					},
 					{
 						title: 'Fisioterapia deportiva',
