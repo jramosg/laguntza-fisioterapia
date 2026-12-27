@@ -170,7 +170,7 @@ export const home = {
 					'Lehen saioak 60 minutu inguru irauten du, balorazioak denbora behar baitu. Hurrengoek 45 eta 50 minutu artean irauten dute, egun horretan tokatzen denaren arabera.'
 			},
 			{
-				question: 'Mutuekin lan egiten duzue?',
+				question: 'Mutuekin lan egiten duzu?',
 				answer:
 					'Modu pribatuan artatzen dut, fakturarekin. Itzulketa-poliza askok zenbatekoaren zati bat estaltzen dute faktura aurkezten baduzu; beraz, merezi du hasi aurretik zure aseguruan galdetzea.'
 			},
@@ -371,7 +371,7 @@ export const home = {
 					'La primera sesión dura unos 60 minutos, porque la valoración necesita tiempo. Las siguientes duran entre 45 y 50 minutos, según lo que toque ese día.'
 			},
 			{
-				question: '¿Trabajáis con mutuas?',
+				question: '¿Trabajas con mutuas?',
 				answer:
 					'Atiendo de forma privada, con factura. Muchas pólizas de reembolso cubren parte del importe si presentas la factura, así que merece la pena preguntar en tu seguro antes de empezar.'
 			},

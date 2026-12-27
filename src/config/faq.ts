@@ -72,8 +72,8 @@ const faq: FaqSource[] = [
 	},
 	{
 		q: {
-			eu: 'Mutuekin lan egiten duzue?',
-			es: '¿Trabajáis con mutuas?'
+			eu: 'Mutuekin lan egiten duzu?',
+			es: '¿Trabajas con mutuas?'
 		},
 		a: {
 			eu: 'Modu pribatuan artatzen dut, fakturarekin. Itzulketa-poliza askok zenbatekoaren zati bat estaltzen dute faktura aurkezten baduzu; beraz, merezi du hasi aurretik zure aseguruan galdetzea.',

@@ -18,6 +18,7 @@ import ServiceCTA from '@components/services/ServiceCTA.astro';
 import ServiceStepper from '@components/services/ServiceStepper.astro';
 import ServiceTextSection from '@components/services/ServiceTextSection.astro';
 import FAQ from '@components/sections/FAQ.astro';
+import FAQSchema from '@components/head/FAQSchema.astro';
 import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
@@ -115,6 +116,7 @@ const physioFaq = [
 		name={t('service.physio.hero-title')}
 		description={t('service.physio.seo-description')}
 	/>
+	<FAQSchema slot="head" items={physioFaq} />
 	<SectionHero
 		id="physio-hero"
 		image={Interview}
