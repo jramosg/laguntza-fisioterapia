@@ -73,13 +73,13 @@ export const treatments: Treatment[] = [
 				label: 'Fisioterapia',
 				heroTitle: 'Fisioterapia en Gipuzkoa',
 				heroSubtitle:
-					'Tratamiento profesional y personalizado para tu bienestar',
+					'Valoración individual y tratamiento adaptado a tu lesión o dolor',
 				imageAlt:
 					'Valoración de fisioterapia en Laguntza Fisioterapia, Urnieta',
 				introAlt: 'Fisioterapia en Gipuzkoa',
-				whatIsTitle: 'Tu centro de Fisioterapia en Urnieta',
+				whatIsTitle: 'Fisioterapia en Urnieta',
 				whatIsText:
-					'En Laguntza Fisioterapia ofrecemos un servicio completo de fisioterapia en Gipuzkoa. Combinamos diferentes técnicas y enfoques para ofrecer el tratamiento más adecuado a cada paciente.',
+					'En Laguntza Fisioterapia atiendo dolores musculoesqueléticos, lesiones y procesos de rehabilitación en Urnieta. Combino terapia manual, ejercicio terapéutico y técnicas invasivas según lo que muestra tu valoración.',
 				detailText:
 					'En la práctica, eso significa que la primera sesión es sobre todo escuchar y explorar. Me interesa saber cuándo empezó, qué lo empeora, qué lo alivia, cómo duermes y qué es lo que no puedes hacer y te importa. A partir de ahí exploro movimiento, fuerza y sensibilidad de la zona, y te explico qué creo que está pasando con palabras normales. Salir de la consulta entendiendo tu problema forma parte del tratamiento: es lo que te permite tomar decisiones el resto de la semana, cuando no estás aquí.',
 				sessionTitle: 'Cómo es una primera sesión',
@@ -101,26 +101,26 @@ export const treatments: Treatment[] = [
 						text: 'Tratamiento en la misma sesión y dos o tres cosas concretas para hacer en casa. Pocas y bien hechas antes que una lista que nadie cumple.'
 					}
 				],
-				forWhomTitle: 'Nuestros servicios de fisioterapia',
+				forWhomTitle: 'Tratamientos de fisioterapia',
 				forWhom: [
 					{
 						title: 'Terapia Manual',
-						text: 'Técnicas manuales especializadas para el tratamiento del dolor y las disfunciones musculoesqueléticas.',
+						text: 'Técnicas manuales para aliviar el dolor y mejorar la movilidad articular y muscular.',
 						href: '/es/services/terapia-manual-gipuzkoa/'
 					},
 					{
 						title: 'Osteopatía',
-						text: 'Enfoque global del cuerpo para restaurar el equilibrio y la función de todos los sistemas.',
+						text: 'Valoración y tratamiento manual de la movilidad articular y de los tejidos.',
 						href: '/es/services/osteopatia-gipuzkoa/'
 					},
 					{
 						title: 'Ejercicio Terapéutico',
-						text: 'Programas de ejercicios personalizados para la rehabilitación y prevención de lesiones.',
+						text: 'Programas de ejercicio adaptados a tu capacidad para rehabilitar lesiones y evitar recaídas.',
 						href: '/es/services/rehabilitacion-ejercicio-terapeutico-gipuzkoa/'
 					},
 					{
 						title: 'Punción Seca',
-						text: 'Técnica invasiva efectiva para el tratamiento de puntos gatillo y dolor miofascial.',
+						text: 'Técnica invasiva con aguja fina para tratar puntos gatillo y dolor miofascial.',
 						href: '/es/services/'
 					}
 				],
@@ -161,12 +161,12 @@ export const treatments: Treatment[] = [
 				label: 'Fisioterapia',
 				heroTitle: 'Fisioterapia Gipuzkoan',
 				heroSubtitle:
-					'Zure ongizaterako tratamendu profesional eta pertsonalizatua',
+					'Banakako balorazioa eta zure lesiora edo minera egokitutako tratamendua',
 				imageAlt: 'Fisioterapia balorazioa Laguntza Fisioterapian, Urnietan',
 				introAlt: 'Fisioterapia Gipuzkoan',
-				whatIsTitle: 'Zure Fisioterapia Zentroa Urnietan',
+				whatIsTitle: 'Fisioterapia Urnietan',
 				whatIsText:
-					'Laguntza Fisioterapian fisioterapia zerbitzu oso bat eskaintzen dugu Gipuzkoan. Teknika eta ikuspegi desberdinak konbinatzen ditugu paziente bakoitzari tratamendu egokiena eskaintzeko.',
+					'Laguntza Fisioterapian min muskuloeskeletikoak, lesioak eta errehabilitazio-prozesuak artatzen ditut Urnietan. Terapia manuala, ariketa terapeutikoa eta teknika inbaditzaileak konbinatzen ditut zure balorazioak erakusten duenaren arabera.',
 				detailText:
 					'Praktikan, lehen saioa batez ere entzutea eta aztertzea da. Noiz hasi zen, zerk okertzen duen, zerk arintzen duen, nola egiten duzun lo eta zer ezin duzun egin jakin nahi dut. Hortik aurrera, eremuaren mugimendua, indarra eta sentikortasuna aztertzen ditut, eta gertatzen ari dena hitz arruntekin azaltzen dizut. Kontsultatik zure arazoa ulertuta ateratzea tratamenduaren zati da.',
 				sessionTitle: 'Nolakoa da lehen saio bat',
@@ -188,26 +188,26 @@ export const treatments: Treatment[] = [
 						text: 'Saio berean tratamendua eta etxean egiteko bi edo hiru gauza zehatz. Gutxi eta ondo eginak, inork betetzen ez duen zerrenda luze bat baino.'
 					}
 				],
-				forWhomTitle: 'Gure fisioterapia zerbitzuak',
+				forWhomTitle: 'Fisioterapia tratamenduak',
 				forWhom: [
 					{
 						title: 'Terapia Manuala',
-						text: 'Minaren eta muskulu-eskeletiko disfuntzioen tratamendurako eskuzko teknika espezializatuak.',
+						text: 'Mina arintzeko eta artikulazio zein giharren mugikortasuna hobetzeko eskuzko teknikak.',
 						href: '/eu/services/terapia-manual-gipuzkoa/'
 					},
 					{
 						title: 'Osteopatia',
-						text: 'Gorputzaren ikuspegi globala sistema guztien oreka eta funtzioa berreskuratzeko.',
+						text: 'Artikulazioen eta ehunen mugikortasunaren balorazioa eta eskuzko tratamendua.',
 						href: '/eu/services/osteopatia-gipuzkoa/'
 					},
 					{
 						title: 'Ariketa Terapeutikoak',
-						text: 'Errehabilitaziorako eta lesioen prebentziorako ariketa programa pertsonalizatuak.',
+						text: 'Lesioak errehabilitatzeko eta berriro min hartzea saihesteko zure gaitasunera egokitutako ariketa-programak.',
 						href: '/eu/services/rehabilitacion-ejercicio-terapeutico-gipuzkoa/'
 					},
 					{
 						title: 'Puntzio Lehorra',
-						text: 'Trigger puntuen eta min miofaszialaren tratamendurako teknika inbaditzaile eraginkorra.',
+						text: 'Orratz finarekin egindako teknika inbaditzailea, puntu gatilloak eta min miofasziala tratatzeko.',
 						href: '/eu/services/'
 					}
 				],
@@ -442,12 +442,12 @@ export const treatments: Treatment[] = [
 				label: 'Osteopatía',
 				heroTitle: 'Osteopatía en Gipuzkoa',
 				heroSubtitle:
-					'Tratamiento integral del cuerpo para restaurar tu equilibrio y bienestar',
+					'Tratamiento manual para mejorar la movilidad y aliviar el dolor musculoesquelético',
 				imageAlt: 'Apoyo manual de la cabeza durante un tratamiento',
 				introAlt: 'Osteopatía en Gipuzkoa',
 				whatIsTitle: '¿Qué es la Osteopatía?',
 				whatIsText:
-					'La osteopatía es una disciplina terapéutica manual que considera el cuerpo como una unidad funcional. Mediante técnicas específicas, el osteópata evalúa, diagnostica y trata las disfunciones de movilidad de los tejidos del cuerpo que pueden alterar el estado de salud.',
+					'La osteopatía estructural es un enfoque de terapia manual centrado en valorar cómo se mueven las articulaciones y los tejidos. En consulta identifico el origen de la restricción o el dolor y aplico técnicas manuales específicas dentro de un plan adaptado a tu caso.',
 				detailText:
 					'La osteopatía no es una alternativa a la fisioterapia: es una forma de mirar y de tratar que uso dentro de ella cuando el caso lo pide. Me sirve especialmente cuando el dolor no se explica del todo por la zona donde aparece, cuando hay restricciones de movilidad que se repiten siempre en el mismo sitio, o cuando alguien lleva tiempo tratándose solo el punto que duele sin mirar lo que hay alrededor. El razonamiento sigue siendo clínico y las expectativas, realistas: trabajo sobre movilidad, dolor y función, no sobre supuestos desajustes que habría que corregir de por vida.',
 				sessionTitle: 'Cómo es una sesión de osteopatía',
@@ -469,11 +469,11 @@ export const treatments: Treatment[] = [
 						text: 'Te digo qué es normal notar las siguientes cuarenta y ocho horas y qué haríamos en la próxima cita.'
 					}
 				],
-				forWhomTitle: '¿Qué patologías tratamos?',
+				forWhomTitle: 'Qué problemas trato en consulta',
 				forWhom: [
 					{
 						title: 'Hernias discales',
-						text: 'Tratamiento de hernias y protusiones discales.'
+						text: 'Tratamiento de hernias y protrusiones discales.'
 					},
 					{
 						title: 'Ciática',
@@ -524,12 +524,12 @@ export const treatments: Treatment[] = [
 				label: 'Osteopatia',
 				heroTitle: 'Osteopatia Gipuzkoan',
 				heroSubtitle:
-					'Gorputzaren tratamendu integrala zure oreka eta ongizatea berreskuratzeko',
+					'Eskuzko tratamendua mugikortasuna hobetzeko eta min muskuloeskeletikoa arintzeko',
 				imageAlt: 'Burua eskuekin eutsita eskuzko tratamendu batean',
 				introAlt: 'Osteopatia Gipuzkoan',
 				whatIsTitle: 'Zer da Osteopatia?',
 				whatIsText:
-					'Osteopatia gorputza unitate funtzional gisa kontsideratzen duen eskuzko disziplina terapeutikoa da. Teknika espezifikoen bidez, osteopatak gorputzeko ehunen mugikortasun disfuntzioak diagnostikatu eta tratatzen ditu, osasun egoera alda dezaketenak.',
+					'Egiturazko osteopatia artikulazioen eta ehunen mugimendua baloratzen duen eskuzko terapia da. Kontsultan mugimendu-murrizketaren edo minaren jatorria identifikatzen dut, eta zure kasura egokitutako eskuzko teknikak aplikatzen ditut.',
 				detailText:
 					'Osteopatia ez da fisioterapiaren ordezkoa: kasuak hala eskatzen duenean horren barruan erabiltzen dudan begiratzeko eta tratatzeko modu bat da. Bereziki baliagarria da mina agertzen den eremuak bakarrik erabat azaltzen ez duenean edo mugikortasun-murrizketak leku berean errepikatzen direnean. Arrazoiketa klinikoa eta itxaropen errealistak mantentzen ditut: mugikortasuna, mina eta funtzioa lantzen ditut.',
 				sessionTitle: 'Nolakoa da osteopatia saio bat',
@@ -551,18 +551,18 @@ export const treatments: Treatment[] = [
 						text: 'Hurrengo berrogeita zortzi orduetan zer nabaritzea den normala eta hurrengo hitzorduan zer egingo genukeen azaltzen dizut.'
 					}
 				],
-				forWhomTitle: 'Zein patologia tratatzen ditugu?',
+				forWhomTitle: 'Zein arazo tratatzen ditut kontsultan?',
 				forWhom: [
 					{
 						title: 'Disko herniak',
-						text: 'Disko herniak eta protusioen tratamendua.'
+						text: 'Disko-hernien eta protrusioen tratamendua.'
 					},
 					{
 						title: 'Ziatika',
 						text: 'Min irradiatua eta ziatika arazoen arintzea.'
 					},
 					{
-						title: 'Zerbikoalgiak',
+						title: 'Zerbikalgiak',
 						text: 'Tortikolis eta zerbikaletako minen tratamendua.'
 					},
 					{
