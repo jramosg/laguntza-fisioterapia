@@ -61,7 +61,7 @@ export const home = {
 			{ town: 'Donostia', distance: '10 km' }
 		],
 		visitNote: 'Urnietako erdigunean, Zubitxo plazan.',
-		title: ['Fisioterapia Urnietan,', 'Jokin Ramosekin.'],
+		title: ['Fisioterapia Urnietan,', 'Jokinekin.'],
 		intro:
 			'Mina eta lesioak tratatzen ditut Zubitxo Plazako kontsultan, Urnietan. Banakako balorazioa egiten dut eta terapia manuala ariketa terapeutikoarekin uztartzen dut.',
 		book: 'Hitzordua hartu',
