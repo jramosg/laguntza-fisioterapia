@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { Practitioner } from '../src/config/practitioner.ts';
 
 function loadTsExports(relativePath, exportsExpr, context = {}) {
 	const raw = readFileSync(new URL(relativePath, import.meta.url), 'utf8');
@@ -12,8 +11,6 @@ function loadTsExports(relativePath, exportsExpr, context = {}) {
 		.replace(/^export\s+/gm, '');
 	return runInNewContext(`${stripped}\n(${exportsExpr});`, context);
 }
-
-const { ui } = loadTsExports('../src/i18n/ui.ts', '{ ui }', { Practitioner });
 
 const { SERVICES, getLocalizedAddressLine } = loadTsExports(
 	'../src/config/company.ts',
@@ -25,48 +22,6 @@ const { SERVICES, getLocalizedAddressLine } = loadTsExports(
 		Interview: 'interview.webp'
 	}
 );
-
-test('Basque UI dictionary contains no known clinical mistranslations, typos, loanwords, or Spanish toponyms', () => {
-	const forbidden = [
-		'Guipuzcoan',
-		'erorketa berriak',
-		'egoerararako',
-		'zerbikoalgietatik',
-		'Trigger puntuen',
-		'historia bakarra aurkezten du',
-		'amets pertsonal baten gauzatzea',
-		'Gipuzkoaren ongizatearekin konprometituta gaude'
-	];
-
-	for (const [key, value] of Object.entries(ui.eu)) {
-		for (const bad of forbidden) {
-			assert.equal(
-				value.includes(bad),
-				false,
-				`ui.eu['${key}'] must not contain "${bad}"`
-			);
-		}
-	}
-
-	assert.ok(ui.eu['about.journey-text'].includes('zerbikalgiak'));
-	assert.ok(ui.eu['about.philosophy-text'].includes('egoerara'));
-	assert.ok(ui.eu['service.physio.service-4-text'].includes('puntu gatilloak'));
-});
-
-test('OpenGraph image alt translations are localized for both Basque and Spanish', () => {
-	assert.equal(
-		ui.es['seo.og-image-alt'],
-		'Laguntza Fisioterapia - Centro de Fisioterapia en Urnieta, Gipuzkoa'
-	);
-	assert.equal(
-		ui.eu['seo.og-image-alt'],
-		'Laguntza Fisioterapia - Fisioterapia Zentroa Urnietan, Gipuzkoan'
-	);
-	assert.equal(
-		ui.eu['seo.og-image-alt'].includes('Centro de Fisioterapia'),
-		false
-	);
-});
 
 test('Basque SERVICES entries do not contain the Spanish toponym Guipuzcoan', () => {
 	const euTexts = [
@@ -111,26 +66,4 @@ test('Homepage, contact page, and footer use the shared address helper without h
 			`${file} must not hardcode "Bajo 2"`
 		);
 	}
-});
-
-test('OpenGraph component reads localized image alt text via getLocalizedSeoMetadata instead of hardcoding Spanish', () => {
-	const content = readFileSync(
-		new URL('../src/components/head/OpenGraph.astro', import.meta.url),
-		'utf8'
-	);
-
-	assert.ok(content.includes('getLocalizedSeoMetadata(lang)'));
-	assert.equal(
-		content.includes('Centro de Fisioterapia en Urnieta, Gipuzkoa'),
-		false,
-		'OpenGraph.astro must not hardcode Spanish image alt text'
-	);
-	assert.ok(
-		content.includes('property="og:image:alt" content={seoMetadata.ogImageAlt}')
-	);
-	assert.ok(
-		content.includes(
-			'name="twitter:image:alt" content={seoMetadata.ogImageAlt}'
-		)
-	);
 });

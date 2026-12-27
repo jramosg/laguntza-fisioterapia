@@ -17,8 +17,6 @@ export const ui = {
 		'Itxi menua': 'Cerrar menú',
 		'seo.main-description':
 			'Fisioterapia, osteopatía y terapia manual en Gipuzkoa. Centro especializado en rehabilitación y ejercicio terapéutico en Urnieta, Guipúzcoa. Tratamiento del dolor, punción seca y neuromodulación. Fisioterapeuta profesional cerca de Donostia, San Sebastián, Hernani y Andoain. Atención personalizada Gipuzkoa.',
-		'seo.og-image-alt':
-			'Laguntza Fisioterapia - Centro de Fisioterapia en Urnieta, Gipuzkoa',
 		'Menua ireki': 'Abrir menú',
 		'Menua itxi': 'Cerrar menú',
 		'contact-jarri': 'Ponte en',
@@ -478,8 +476,6 @@ export const ui = {
 		'nav.contact': 'Kontaktua',
 		'seo.main-description':
 			'Fisioterapia eta osteopatia Urnietan, Gipuzkoan. Errehabilitazioa, terapia manuala, ariketa terapeutikoa eta minaren tratamendua Donostiatik gertu.',
-		'seo.og-image-alt':
-			'Laguntza Fisioterapia - Fisioterapia Zentroa Urnietan, Gipuzkoan',
 
 		'contact-jarri': 'Jarri',
 		'contact-kontaktuan': 'kontaktuan',
