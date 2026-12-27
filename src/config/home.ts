@@ -251,7 +251,7 @@ export const home = {
 			{ town: 'Donostia', distance: '10 km' }
 		],
 		visitNote: 'En el centro de Urnieta, en la plaza Zubitxo.',
-		title: ['Fisioterapia en Urnieta,', 'con Jokin Ramos.'],
+		title: ['Fisioterapia en Urnieta,', 'con Jokin.'],
 		intro:
 			'Trato lesiones y dolor musculoesquelético en Zubitxo Plaza, en Urnieta. Hago una valoración individual y combino terapia manual con ejercicio terapéutico.',
 		book: 'Pedir cita',
