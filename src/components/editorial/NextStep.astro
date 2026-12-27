@@ -9,7 +9,6 @@ import {
 } from '@config/company';
 import { getLangFromUrl } from '@i18n/utils';
 import { getServiceBookingUrl } from '@lib/service-booking';
-import { extractServiceSlug } from '@lib/whatsapp-booking';
 interface Props {
 	contained?: boolean;
 	title?: string;
@@ -20,10 +19,6 @@ const { contained = false, title, text, service } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
 const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
-const serviceSlug = extractServiceSlug(service ?? Astro.url);
-const contactFormUrl = serviceSlug
-	? `/${lang}/contact/?service=${encodeURIComponent(serviceSlug)}#contacto-form`
-	: `/${lang}/contact/#contacto-form`;
 const schedule = ClinicSchedule[lang];
 const scheduleNote = ClinicScheduleNote[lang];
 ---
@@ -66,12 +61,6 @@ const scheduleNote = ClinicScheduleNote[lang];
 			</a>
 			<a class="next-phone" href={WhatsApp.urlCall}>
 				{WhatsApp.name}
-				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
-			</a>
-			<a class="next-form-link" href={contactFormUrl}>
-				{lang === 'eu'
-					? 'Edo eskatu hitzordua formulario bidez'
-					: 'O solicita cita desde el formulario'}
 				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 			</a>
 			<small>{c.contactNote}</small>
@@ -127,23 +116,6 @@ const scheduleNote = ClinicScheduleNote[lang];
 	.next-phone svg {
 		width: 19px;
 		height: 19px;
-	}
-	.next-form-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		min-height: 44px;
-		margin-top: 8px;
-		font-size: 13px;
-		font-weight: 500;
-		color: var(--lf-text-accent, #37697a);
-		text-decoration: underline;
-		text-underline-offset: 4px;
-	}
-	.next-form-link svg {
-		width: 15px;
-		height: 15px;
-		flex-shrink: 0;
 	}
 	.next-hours {
 		margin-top: 28px;

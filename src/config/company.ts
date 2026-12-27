@@ -27,16 +27,8 @@ export const WhatsApp = {
 export {
 	ClinicSchedule,
 	ClinicScheduleNote,
-	ConsultationServices,
-	PreferredTimeWindows,
-	consultationServiceSlugs,
 	formatClinicScheduleText,
-	getConsultationServiceLabel,
-	getPreferredTimeWindowLabel,
-	preferredTimeWindowIds,
 	type ClinicScheduleRow,
-	type ConsultationServiceSlug,
-	type PreferredTimeWindowId,
 	type ScheduleLang
 } from './schedule';
 
