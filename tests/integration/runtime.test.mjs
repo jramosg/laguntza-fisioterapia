@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { setTimeout as delay } from 'node:timers/promises';
 
@@ -349,6 +351,12 @@ test('all 22 indexed localized routes emit distinct, verified 1200x630 JPEG prev
 		);
 		if (checkedAssetUrls.has(absoluteUrl)) return;
 		const pathname = new URL(absoluteUrl).pathname;
+		const clientAssetPath = path.join('dist/client', pathname);
+		assert.equal(
+			existsSync(clientAssetPath),
+			true,
+			`Expected static file in dist/client for Nginx serving: ${clientAssetPath}`
+		);
 		const assetResponse = await fetch(`${base}${pathname}`);
 		assert.equal(
 			assetResponse.status,
@@ -492,19 +500,137 @@ test('all 22 indexed localized routes emit distinct, verified 1200x630 JPEG prev
 		const ogImage = html.match(
 			/<meta\s+property="og:image"\s+content="([^"]+)"/
 		)?.[1];
+		const ogSecure = html.match(
+			/<meta\s+property="og:image:secure_url"\s+content="([^"]+)"/
+		)?.[1];
+		const twitterImage = html.match(
+			/<meta\s+name="twitter:image"\s+content="([^"]+)"/
+		)?.[1];
 		assert.ok(ogImage, `Missing og:image on ${routePath}`);
+		assert.equal(
+			ogSecure,
+			ogImage,
+			`og:image:secure_url mismatch on ${routePath}`
+		);
+		assert.equal(
+			twitterImage,
+			ogImage,
+			`twitter:image mismatch on ${routePath}`
+		);
 		await assertAssetOk(ogImage, { expectJpeg: true });
 		const schemas = extractJsonLd(html);
+		const webPage = schemas.find(s => s['@type'] === 'WebPage');
+		assert.equal(
+			webPage?.primaryImageOfPage?.url,
+			ogImage,
+			`WebPage.primaryImageOfPage mismatch on ${routePath}`
+		);
 		const business = schemas.find(
 			s => Array.isArray(s['@type']) && s['@type'].includes('LocalBusiness')
 		);
 		assert.ok(business, `Missing LocalBusiness schema on ${routePath}`);
+		assert.equal(business.logo?.width, 2737);
+		assert.equal(business.logo?.height, 983);
+		await assertAssetOk(business.logo.url);
+		assert.ok(
+			Array.isArray(business.image) && business.image.length >= 3,
+			`Expected >= 3 verified clinic images on ${routePath}`
+		);
 		for (const imgUrl of business.image) {
 			await assertAssetOk(imgUrl);
 		}
 		const person = schemas.find(s => s['@type'] === 'Person');
 		assert.ok(person?.image, `Missing Person.image on ${routePath}`);
 		await assertAssetOk(person.image);
+	}
+});
+
+test('SSR legal routes return HTTP 200 with valid static image URLs when LEGAL_NIF is configured', async () => {
+	const legalPort = '4398';
+	const legalBase = `http://127.0.0.1:${legalPort}`;
+	const legalEnv = {
+		...process.env,
+		NODE_ENV: 'production',
+		HOST: '127.0.0.1',
+		PORT: legalPort,
+		EMAIL_ENABLED: 'false',
+		LEGAL_NIF: '00000000T',
+		RESEND_API_KEY: '',
+		FROM_EMAIL: '',
+		COMPANY_EMAIL: ''
+	};
+	delete legalEnv.NODE_TEST_CONTEXT;
+	const legalServer = spawn(process.execPath, ['dist/server/entry.mjs'], {
+		env: legalEnv,
+		stdio: 'ignore'
+	});
+	try {
+		for (let attempt = 0; attempt < 100; attempt++) {
+			if (legalServer.exitCode !== null) {
+				throw new Error(`Legal runtime exited with ${legalServer.exitCode}`);
+			}
+			try {
+				const health = await fetch(`${legalBase}/health/`, {
+					signal: AbortSignal.timeout(1000),
+					headers: { Connection: 'close' }
+				});
+				if (health.status === 200) break;
+			} catch {
+				// retry
+			}
+			await delay(100);
+		}
+		for (const routePath of ['/es/legal/', '/eu/legal/']) {
+			const response = await fetch(`${legalBase}${routePath}`);
+			assert.equal(response.status, 200, `Expected HTTP 200 for ${routePath}`);
+			const html = await response.text();
+			assert.ok(html.includes('<dt>NIF</dt>'), `Expected NIF on ${routePath}`);
+			const ogImage = html.match(
+				/<meta\s+property="og:image"\s+content="([^"]+)"/
+			)?.[1];
+			assert.equal(
+				ogImage,
+				'https://laguntzafisioterapia.com/og-image-teal.jpeg'
+			);
+			const schemas = extractJsonLd(html);
+			const business = schemas.find(
+				s => Array.isArray(s['@type']) && s['@type'].includes('LocalBusiness')
+			);
+			const person = schemas.find(s => s['@type'] === 'Person');
+			const allUrls = [
+				ogImage,
+				business.logo.url,
+				...business.image,
+				person.image
+			];
+			for (const absoluteUrl of allUrls) {
+				assert.ok(
+					absoluteUrl.startsWith('https://laguntzafisioterapia.com/'),
+					`Expected absolute production URL on ${routePath}, got ${absoluteUrl}`
+				);
+				assert.ok(
+					!absoluteUrl.includes('/_image'),
+					`Unexpected runtime /_image URL on ${routePath}: ${absoluteUrl}`
+				);
+				const pathname = new URL(absoluteUrl).pathname;
+				assert.equal(
+					existsSync(path.join('dist/client', pathname)),
+					true,
+					`Missing dist/client asset ${pathname} referenced by ${routePath}`
+				);
+				const assetRes = await fetch(`${legalBase}${pathname}`);
+				assert.equal(
+					assetRes.status,
+					200,
+					`Expected HTTP 200 for ${pathname} referenced by ${routePath}`
+				);
+			}
+		}
+	} finally {
+		if (legalServer.exitCode === null) {
+			legalServer.kill('SIGTERM');
+			await once(legalServer, 'exit');
+		}
 	}
 });
 
