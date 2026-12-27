@@ -63,7 +63,7 @@ const FALLBACK_MESSAGES: Record<'eu' | 'es', ContactFormMessages> = {
 			'Ezin izan da formularioa baliozkotu. Berrikusi datuak eta saiatu berriro.',
 		rateLimit: 'Eskaera gehiegi. Saiatu berriro minutu batzuk barru.',
 		deliveryPrefix:
-			'Ezin izan da bidalketa baieztatu. Zure testua mantendu dugu; saiatu berriro edo',
+			'Ezin izan da bidalketa baieztatu. Zure testua hemen dago oraindik; saiatu berriro edo',
 		deliveryWhatsapp: 'idatzi WhatsApp bidez ({phone}) ↗',
 		sending: 'Bidaltzen…',
 		delivered:
@@ -134,6 +134,7 @@ class LaguntzaContact extends HTMLElement {
 		const label = this.querySelector<HTMLElement>('[data-submit-label]');
 		const status = this.querySelector<HTMLElement>('.form-status');
 		if (!form || !button || !label || !status) return;
+		form.noValidate = true;
 		const eu = this.dataset.lang === 'eu';
 		const messages = parseMessages(this.dataset.messages, eu ? 'eu' : 'es');
 		const whatsappUrl = this.dataset.whatsappUrl || 'https://wa.me/34688734113';

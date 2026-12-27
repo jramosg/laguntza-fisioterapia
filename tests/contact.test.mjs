@@ -273,7 +273,7 @@ const euMessages = {
 		'Ezin izan da formularioa baliozkotu. Berrikusi datuak eta saiatu berriro.',
 	rateLimit: 'Eskaera gehiegi. Saiatu berriro minutu batzuk barru.',
 	deliveryPrefix:
-		'Ezin izan da bidalketa baieztatu. Zure testua mantendu dugu; saiatu berriro edo',
+		'Ezin izan da bidalketa baieztatu. Zure testua hemen dago oraindik; saiatu berriro edo',
 	deliveryWhatsapp: 'idatzi WhatsApp bidez ({phone}) ↗',
 	sending: 'Bidaltzen…',
 	delivered:
@@ -445,4 +445,18 @@ test('defines all contact form validation keys in src/i18n/ui.ts for both locale
 		euBlock,
 		/'contact\.form\.error\.attachment-submit':[\s\S]*?JPG, PNG, PDF, DOC, DOCX edo TXT/
 	);
+});
+
+test('applies novalidate only when the contact custom element runs so no-JS users keep native validation', () => {
+	const formMarkup = readFileSync(
+		new URL('../src/components/forms/ContactForm.astro', import.meta.url),
+		'utf8'
+	);
+	const formScript = readFileSync(
+		new URL('../src/components/forms/contact-form.ts', import.meta.url),
+		'utf8'
+	);
+	assert.match(formMarkup, /<form id="contactForm">/);
+	assert.doesNotMatch(formMarkup, /<form[^>]*\bnovalidate\b/i);
+	assert.match(formScript, /form\.noValidate\s*=\s*true;/);
 });

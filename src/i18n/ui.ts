@@ -907,7 +907,7 @@ export const ui = {
 		'contact.form.error.rate-limit':
 			'Eskaera gehiegi. Saiatu berriro minutu batzuk barru.',
 		'contact.form.error.delivery-prefix':
-			'Ezin izan da bidalketa baieztatu. Zure testua mantendu dugu; saiatu berriro edo',
+			'Ezin izan da bidalketa baieztatu. Zure testua hemen dago oraindik; saiatu berriro edo',
 		'contact.form.error.delivery-whatsapp': 'idatzi WhatsApp bidez ({phone}) ↗',
 		'contact.form.status.sending': 'Bidaltzen…',
 		'contact.form.status.delivered':
