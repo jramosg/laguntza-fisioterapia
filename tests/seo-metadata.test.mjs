@@ -89,8 +89,7 @@ test('getLocalizedSeoMetadata returns Basque clinic, service, practitioner, and 
 		'Puntzio lehorra',
 		'Neuromodulazioa',
 		'Kirol-errehabilitazioa',
-		'Terapia manuala',
-		'Ekografia muskulueskeletikoa'
+		'Terapia manuala'
 	]);
 	assert.equal(
 		eu.ogImageAlt,
@@ -135,8 +134,7 @@ test('getLocalizedSeoMetadata preserves Spanish clinic, service, practitioner, a
 		'Punción Seca',
 		'Neuromodulación',
 		'Rehabilitación Deportiva',
-		'Terapia Manual',
-		'Ecografía musculoesquelética'
+		'Terapia Manual'
 	]);
 	assert.equal(
 		es.ogImageAlt,

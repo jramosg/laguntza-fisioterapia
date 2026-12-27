@@ -82,8 +82,7 @@ const SEO_METADATA: Record<SeoLang, LocalizedSeoMetadata> = {
 			'Punción Seca',
 			'Neuromodulación',
 			'Rehabilitación Deportiva',
-			'Terapia Manual',
-			'Ecografía musculoesquelética'
+			'Terapia Manual'
 		],
 		ogImageAlt:
 			'Laguntza Fisioterapia - Centro de Fisioterapia en Urnieta, Gipuzkoa'
@@ -124,8 +123,7 @@ const SEO_METADATA: Record<SeoLang, LocalizedSeoMetadata> = {
 			'Puntzio lehorra',
 			'Neuromodulazioa',
 			'Kirol-errehabilitazioa',
-			'Terapia manuala',
-			'Ekografia muskulueskeletikoa'
+			'Terapia manuala'
 		],
 		ogImageAlt:
 			'Laguntza Fisioterapia - Fisioterapia Zentroa Urnietan, Gipuzkoan'

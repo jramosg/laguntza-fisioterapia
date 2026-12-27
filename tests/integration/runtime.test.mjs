@@ -369,8 +369,8 @@ test('musculoskeletal ultrasound pages, cross-links, Room 2 copy, and structured
 
 		const personSchema = schemas.find(s => s['@type'] === 'Person');
 		assert.ok(
-			personSchema && personSchema.knowsAbout.includes(expectedLabel),
-			`Expected ${expectedLabel} in Person knowsAbout`
+			personSchema && !personSchema.knowsAbout.includes(expectedLabel),
+			`Expected ${expectedLabel} not to be added to Person knowsAbout without a listed qualification`
 		);
 
 		// RelatedServices excludes current page
@@ -493,8 +493,7 @@ test('Basque pages emit localized JSON-LD and Open Graph metadata while Spanish 
 			'Puntzio lehorra',
 			'Neuromodulazioa',
 			'Kirol-errehabilitazioa',
-			'Terapia manuala',
-			'Ekografia muskulueskeletikoa'
+			'Terapia manuala'
 		]);
 
 		assert.ok(
@@ -583,8 +582,7 @@ test('Basque pages emit localized JSON-LD and Open Graph metadata while Spanish 
 		'Punción Seca',
 		'Neuromodulación',
 		'Rehabilitación Deportiva',
-		'Terapia Manual',
-		'Ecografía musculoesquelética'
+		'Terapia Manual'
 	]);
 	assert.ok(
 		esHtml.includes(
