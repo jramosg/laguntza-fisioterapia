@@ -15,6 +15,9 @@ from pathlib import Path, PurePosixPath
 ROLES = {"laguntza-test-deploy": {"test"}, "laguntza-production-deploy": {"production"}}
 MAX_UPLOAD = 512 * 1024 * 1024
 MAX_IMAGE = 1024 * 1024 * 1024
+# Worst case: upload + both extracted members (3 x MAX_UPLOAD) plus the loaded
+# image layers (MAX_IMAGE) is 2.5 GiB; keep 0.5 GiB headroom for other services.
+MIN_FREE = 3 * 1024 * 1024 * 1024
 SERVER_MODULE = Path("/usr/local/lib/laguntza/release.py")
 WORK = Path("/var/lib/laguntza/incoming")
 
@@ -95,7 +98,7 @@ def main():
     WORK.mkdir(parents=True, mode=0o700, exist_ok=True)
     with (WORK.parent / "publish.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if shutil.disk_usage(WORK).free < 5 * 1024 * 1024 * 1024:
+        if shutil.disk_usage(WORK).free < MIN_FREE:
             raise ValueError("Insufficient free space for a safe release")
         with tempfile.TemporaryDirectory(prefix="release-", dir=WORK) as directory:
             directory = Path(directory)
