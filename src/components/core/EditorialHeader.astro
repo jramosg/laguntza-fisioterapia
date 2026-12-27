@@ -5,11 +5,12 @@ import { Icon } from 'astro-icon/components';
 import ThemeSwitcher from '@components/theme-switcher/ThemeSwitcher.astro';
 import { getLangFromUrl, switchLanguage } from '@i18n/utils';
 import { home } from '@config/home';
+import { WhatsApp } from '@config/company';
 
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
 const paths = ['services/', 'about/', 'consulta/', 'contact/'];
-const bookingUrl = `/${lang}/contact/`;
+const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
 const eu = lang === 'eu';
 ---
 
@@ -44,7 +45,12 @@ const eu = lang === 'eu';
 					{code.toUpperCase()}
 				</a>)}
 			</nav>
-			<a class="header-book" href={bookingUrl}>
+			<a
+				class="header-book"
+				href={bookingUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
 				{c.book}
 				<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 			</a>
@@ -88,7 +94,13 @@ const eu = lang === 'eu';
 							<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 						</a>)}
 					</nav>
-					<a class="mobile-book" href={bookingUrl} data-reveal>
+					<a
+						class="mobile-book"
+						href={bookingUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						data-reveal
+					>
 						{c.book}
 						<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 					</a>
