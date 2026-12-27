@@ -71,12 +71,12 @@ export const SERVICES = {
 				bullets: [
 					{
 						title: 'Puntzio lehorra',
-						desc: 'Puntzio lehor teknika Gipuzkoan muskuluetako tentsio eta min puntuak tratatzeko. Orratz finak erabiliz puntu miofaszialak askatzeko eta mina arintzeko. Puntzio lehorra beti balorazio pertsonalizatuaren arabera aplikatzen da gure Urnietako zentroan.',
+						desc: 'Orratz finekin egiten den teknika inbaditzailea, gatillo-puntu miofaszialak eta muskulu-mina lantzeko. Beti banakako balorazioaren ondoren aplikatzen da.',
 						href: 'puncion-seca-gipuzkoa'
 					},
 					{
 						title: 'Neuromodulazioa',
-						desc: 'Sistema nerbiosoaren jarduera erregulatzeko teknika aurreratuak, mina eta disfuntzio neurologikoak arintzeko. Neuromodulazio perkutaneoa, besteak beste, elektroestimulazioa erabiliz egiten da, eta mugimenduaren eta funtzioaren hobekuntza bilatzen du, pazientearen egoerara egokituta.',
+						desc: 'Nerbio-sistemaren jarduera erregulatzeko teknikak, mina eta disfuntzio neurologikoak lantzeko. Neuromodulazio perkutaneoan elektroestimulazioa erabiltzen da mugimendua eta funtzioa hobetzeko.',
 						href: 'neuromodulacion-gipuzkoa'
 					},
 					{
@@ -129,12 +129,12 @@ export const SERVICES = {
 				bullets: [
 					{
 						title: 'Punción Seca',
-						desc: 'Técnica invasiva de fisioterapia en Gipuzkoa para tratar puntos de tensión y dolor muscular. Utilizamos agujas finas para liberar puntos miofasciales y aliviar el dolor. Punción seca siempre aplicada según una valoración personalizada en nuestra clínica de Urnieta.',
+						desc: 'Técnica invasiva con agujas finas para tratar puntos gatillo miofasciales y dolor muscular. Se aplica siempre tras una valoración individual.',
 						href: 'puncion-seca-gipuzkoa'
 					},
 					{
 						title: 'Neuromodulación',
-						desc: 'Técnicas avanzadas para regular la actividad del sistema nervioso, aliviar el dolor y tratar disfunciones neurológicas. La neuromodulación percutanea, entre otras, se realiza mediante electroestimulación y busca mejorar el movimiento y la función, adaptándose a la situación del paciente.',
+						desc: 'Técnicas para regular la actividad del sistema nervioso, aliviar el dolor y tratar disfunciones neurológicas. La neuromodulación percutánea emplea electroestimulación para mejorar el movimiento y la función.',
 						href: 'neuromodulacion-gipuzkoa'
 					},
 					{
