@@ -28,6 +28,7 @@ const documents = [
 					{documents.map(document => <a
 						href={`/${lang}/${document.id}/`}
 						aria-current={kind === document.id ? 'page' : undefined}
+						data-astro-prefetch={document.id === 'legal' ? 'false' : undefined}
 					>
 						{document.label}
 					</a>)}

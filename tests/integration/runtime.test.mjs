@@ -217,6 +217,35 @@ test('legal identifier is resolved only at runtime and legal pages are not gener
 	assert.equal((await fetch(`${base}/es/privacy/`)).status, 200);
 });
 
+test('rendered HTML disables prefetch on SSR legal links', async () => {
+	for (const [route, expectedStatus] of [
+		['/es/', 200],
+		['/eu/', 200],
+		['/es/privacy/', 200],
+		['/eu/privacy/', 200],
+		['/es/legal/', 503],
+		['/eu/legal/', 503]
+	]) {
+		const response = await fetch(`${base}${route}`);
+		assert.equal(response.status, expectedStatus);
+		const html = await response.text();
+		const legalAnchors = [
+			...html.matchAll(/<a\b[^>]*href="\/(?:es|eu)\/legal\/?"[^>]*>/g)
+		].map(match => match[0]);
+		assert.ok(
+			legalAnchors.length > 0,
+			`Expected at least one legal link on ${route}`
+		);
+		for (const anchor of legalAnchors) {
+			assert.match(
+				anchor,
+				/\bdata-astro-prefetch="false"/,
+				`Missing data-astro-prefetch="false" on ${route}: ${anchor}`
+			);
+		}
+	}
+});
+
 test('the Astro runtime does not expose the retired compatibility endpoint', async () => {
 	for (const method of ['GET', 'POST', 'OPTIONS']) {
 		const response = await fetch(`${base}/api/contact-form/`, {
