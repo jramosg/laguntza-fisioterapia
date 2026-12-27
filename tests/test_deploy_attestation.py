@@ -48,7 +48,7 @@ def extract_verify_attestation_script(deploy_section: str) -> str:
     return textwrap.dedent(match.group(1))
 
 
-class DeployWorkflowTests(unittest.TestCase):
+class DeployAttestationTests(unittest.TestCase):
     def setUp(self) -> None:
         self.workflow = WORKFLOW_PATH.read_text(encoding='utf-8')
         self.top_level, self.build_job, self.deploy_job = split_workflow_sections(self.workflow)
