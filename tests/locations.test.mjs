@@ -31,13 +31,30 @@ test('every municipality page has unique SEO metadata, honest Urnieta address, a
 		for (const m of MUNICIPALITIES) {
 			const c = m.copy[lang];
 			assert.ok(c.seoTitle.includes(c.shortName), `${lang}/${m.slug} title`);
+			assert.ok(
+				c.seoTitle.includes('Urnieta'),
+				`${lang}/${m.slug} title must mention Urnieta`
+			);
 			assert.ok(c.heroTitle.includes(c.shortName), `${lang}/${m.slug} h1`);
+			assert.ok(
+				c.heroTitle.includes('Urnieta'),
+				`${lang}/${m.slug} h1 must mention Urnieta`
+			);
+			assert.ok(
+				c.kicker.includes('URNIETA'),
+				`${lang}/${m.slug} kicker must mention URNIETA`
+			);
 			assert.ok(
 				c.heroIntro.includes('Zubitxo Plaza 3') &&
 					c.heroIntro.includes('Urnieta'),
 				`${lang}/${m.slug} intro must state honest Urnieta address`
 			);
 			assert.ok(c.faqs.length >= 3, `${lang}/${m.slug} should have >=3 FAQs`);
+			assert.ok(
+				c.faqs[0].a.includes('Zubitxo Plaza 3') &&
+					c.faqs[0].a.includes('20130 Urnieta'),
+				`${lang}/${m.slug} first FAQ must state exact Zubitxo Plaza 3, 20130 Urnieta address`
+			);
 
 			titles.add(c.seoTitle);
 			descriptions.add(c.seoDescription);
@@ -66,6 +83,12 @@ test('every municipality page has unique SEO metadata, honest Urnieta address, a
 					EMOJI_RE.test(str),
 					false,
 					`Emoji found in ${lang}/${m.slug}: ${str}`
+				);
+				const withoutTimes = str.replace(/\b\d{1,2}:\d{2}\b/g, '');
+				assert.equal(
+					/:\s+\S/.test(withoutTimes),
+					false,
+					`Mid-sentence colon found in ${lang}/${m.slug}: ${str}`
 				);
 			}
 		}

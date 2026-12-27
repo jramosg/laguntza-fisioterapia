@@ -1,6 +1,7 @@
 ---
 import Layout from '@layouts/Page.astro';
 import SectionHero from '@components/SectionHero.astro';
+import FAQSchema from '@components/head/FAQSchema.astro';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import type { Langs } from '@i18n/ui';
@@ -47,24 +48,10 @@ const seo = {
 		{ name: c.shortName, url: `/${lang}/zona/${municipality.slug}/` }
 	]
 };
-
-const faqSchema = {
-	'@context': 'https://schema.org',
-	'@type': 'FAQPage',
-	mainEntity: c.faqs.map(({ q, a }) => ({
-		'@type': 'Question',
-		name: q,
-		acceptedAnswer: { '@type': 'Answer', text: a }
-	}))
-};
 ---
 
 <Layout {seo}>
-	<script
-		slot="head"
-		type="application/ld+json"
-		set:html={JSON.stringify(faqSchema)}
-	/>
+	<FAQSchema slot="head" items={c.faqs} />
 	<SectionHero
 		id={`zona-${municipality.slug}-hero`}
 		image={ConsultaSala}

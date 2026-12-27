@@ -53,7 +53,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					'Fisioterapia cerca de Hernani, en Urnieta | Laguntza Fisioterapia',
 				seoDescription:
 					'Consulta de fisioterapia, terapia manual y osteopatía en Zubitxo Plaza 3, Urnieta, a 5 minutos de Hernani. Aparcamiento sin OTA, Lurraldebus y Cercanías.',
-				kicker: 'FISIOTERAPIA · A 3 KM DE HERNANI',
+				kicker: 'CONSULTA EN URNIETA · A 3 KM DE HERNANI',
 				heroTitle: 'Fisioterapia cerca de Hernani, en Urnieta',
 				heroIntro:
 					'Soy Jokin Ramos y te atiendo de forma individual en mi consulta de Zubitxo Plaza 3, Bajo 2, en Urnieta. Si vives o trabajas en Hernani, estás a solo 5 minutos en coche o una parada de tren, en un espacio tranquilo y sin prisas.',
@@ -70,7 +70,7 @@ export const MUNICIPALITIES: Municipality[] = [
 				transitText:
 					'Las líneas BU12 y BU13 de Lurraldebus conectan Hernani con el centro de Urnieta con gran frecuencia. Si prefieres tren, la línea C1 de Renfe Cercanías tarda apenas unos minutos desde Hernani Centro hasta la estación de Urnieta, a menos de 10 minutos a pie de la consulta.',
 				scheduleNote:
-					'Horario: lunes a viernes con cita previa (mañanas y tardes según día)',
+					'De lunes a viernes con cita previa (mañanas y tardes según día)',
 				servicesEyebrow: 'SERVICIOS',
 				servicesTitle: 'Tratamientos habituales en consulta',
 				faqEyebrow: 'DUDAS FRECUENTES',
@@ -99,7 +99,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					'Fisioterapia Hernanitik gertu, Urnietan | Laguntza Fisioterapia',
 				seoDescription:
 					'Fisioterapia, terapia manuala eta osteopatia kontsulta Urnietako Zubitxo Plaza 3an, Hernanitik 5 minutura. Doako aparkalekua, Lurraldebus eta Renfe C1.',
-				kicker: 'FISIOTERAPIA · HERNANITIK 3 KM-RA',
+				kicker: 'KONTSULTA URNIETAN · HERNANITIK 3 KM-RA',
 				heroTitle: 'Fisioterapia Hernanitik gertu, Urnietan',
 				heroIntro:
 					'Jokin Ramos naiz, eta banakako arreta eskaintzen dut nire Urnietako kontsultan, Zubitxo Plaza 3an (2. etxabea). Hernanin bizi edo lan egiten baduzu, 5 minutura zaude autoz edo geltoki bakarrera trenez, presarik gabeko espazio lasai batean.',
@@ -115,8 +115,7 @@ export const MUNICIPALITIES: Municipality[] = [
 				transitTitle: 'Garraio publikoa · Lurraldebus eta Renfe C1',
 				transitText:
 					'Lurraldebuseko BU12 eta BU13 lineek maiztasun handiz lotzen dituzte Hernani eta Urnietako erdigunea. Trena nahiago baduzu, Renfe Aldirietako C1 lineak geltoki bakarra du Hernani Erdigunetik Urnietako geltokira, eta handik oinez 10 minutu baino gutxiago dago kontsultara.',
-				scheduleNote:
-					'Ordutegia: astelehenetik ostiralera, aldez aurreko hitzorduarekin',
+				scheduleNote: 'Astelehenetik ostiralera, aldez aurreko hitzorduarekin',
 				servicesEyebrow: 'ZERBITZUAK',
 				servicesTitle: 'Kontsultako ohiko tratamenduak',
 				faqEyebrow: 'OHIKO ZALANTZAK',
@@ -152,7 +151,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					'Fisioterapia cerca de Andoain, en Urnieta | Laguntza Fisioterapia',
 				seoDescription:
 					'Fisioterapia, osteopatía y rehabilitación en Zubitxo Plaza 3, Urnieta, a 6 minutos de Andoain por la GI-2132. Aparcamiento gratuito, Lurraldebus y Renfe C1.',
-				kicker: 'FISIOTERAPIA · A 4 KM DE ANDOAIN',
+				kicker: 'CONSULTA EN URNIETA · A 4 KM DE ANDOAIN',
 				heroTitle: 'Fisioterapia cerca de Andoain, en Urnieta',
 				heroIntro:
 					'Soy Jokin Ramos y paso consulta en Zubitxo Plaza 3, Bajo 2, en Urnieta, el municipio vecino justo al norte de Andoain. Te ofrezco valoración y seguimiento individualizado para dolor de espalda, lesiones deportivas o recuperación funcional, a 6 minutos de casa.',
@@ -169,7 +168,7 @@ export const MUNICIPALITIES: Municipality[] = [
 				transitText:
 					'Las líneas BU12 y BU13 de Lurraldebus enlazan Andoain con Urnieta durante toda la jornada. También dispones de Renfe Cercanías C1 desde Andoain Centro o Andoain hasta la estación de Urnieta, situada a un paseo llano de unos 8 minutos hasta la consulta.',
 				scheduleNote:
-					'Horario: lunes a viernes con cita previa (opción de tardes lunes, miércoles y viernes)',
+					'De lunes a viernes con cita previa (tardes lunes, miércoles y viernes)',
 				servicesEyebrow: 'SERVICIOS',
 				servicesTitle: 'Tratamientos habituales en consulta',
 				faqEyebrow: 'DUDAS FRECUENTES',
@@ -181,7 +180,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					},
 					{
 						q: '¿Qué horario hay si trabajo en Andoain o alrededores?',
-						a: 'Atiendo con cita previa de lunes a viernes: mañanas de lunes a jueves (08:00–13:30), tardes los lunes y miércoles (19:30–21:30) y viernes por la tarde (15:00–21:30), para que puedas cuadrar la sesión fuera del horario laboral.'
+						a: 'Atiendo con cita previa de lunes a viernes. Paso consulta de lunes a jueves por la mañana (08:00–13:30), lunes y miércoles por la tarde (19:30–21:30) y viernes de 15:00 a 21:30, para que puedas cuadrar la sesión fuera del horario laboral.'
 					},
 					{
 						q: '¿Cuál es la mejor forma de llegar en transporte público desde Andoain?',
@@ -198,7 +197,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					'Fisioterapia Andoaindik gertu, Urnietan | Laguntza Fisioterapia',
 				seoDescription:
 					'Fisioterapia, osteopatia eta errehabilitazioa Urnietako Zubitxo Plaza 3an, Andoaindik 6 minutura. Doako aparkalekua, Lurraldebus BU12/BU13 eta Renfe C1.',
-				kicker: 'FISIOTERAPIA · ANDOAINDIK 4 KM-RA',
+				kicker: 'KONTSULTA URNIETAN · ANDOAINDIK 4 KM-RA',
 				heroTitle: 'Fisioterapia Andoaindik gertu, Urnietan',
 				heroIntro:
 					'Jokin Ramos naiz, eta Urnietako Zubitxo Plaza 3an (2. etxabea) dut kontsulta, Andoainen ondoko herrian. Bizkarreko minerako, kirol-lesioetarako edo errehabilitaziorako banakako balorazioa eta jarraipena eskaintzen dizut, Andoaindik 6 minutura.',
@@ -215,7 +214,7 @@ export const MUNICIPALITIES: Municipality[] = [
 				transitText:
 					'Lurraldebuseko BU12 eta BU13 lineek egun osoan lotzen dituzte Andoain eta Urnieta. Gainera, Renfe Aldirietako C1 trenak geltoki bakarra du Andoain Erdigunetik Urnietako geltokira, eta handik 8 minutu inguruko paseoa dago kontsultara.',
 				scheduleNote:
-					'Ordutegia: astelehenetik ostiralera, aldez aurreko hitzorduarekin (arratsaldeko txandak astelehen, asteazken eta ostiraletan)',
+					'Astelehenetik ostiralera, aldez aurreko hitzorduarekin (arratsaldeko txandak astelehen, asteazken eta ostiraletan)',
 				servicesEyebrow: 'ZERBITZUAK',
 				servicesTitle: 'Kontsultako ohiko tratamenduak',
 				faqEyebrow: 'OHIKO ZALANTZAK',
@@ -227,7 +226,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					},
 					{
 						q: 'Zer ordutegi dago Andoainen edo inguruan lan egiten badut?',
-						a: 'Aldez aurreko hitzorduarekin artatzen dut astelehenetik ostiralera: goizak astelehenetik ostegunera (08:00–13:30), arratsaldeak astelehen eta asteazkenetan (19:30–21:30) eta ostiral arratsaldean (15:00–21:30).'
+						a: 'Aldez aurreko hitzorduarekin artatzen dut astelehenetik ostiralera. Astelehenetik ostegunera goizez (08:00–13:30), astelehen eta asteazkenetan arratsaldez (19:30–21:30) eta ostiraletan 15:00etik 21:30era.'
 					},
 					{
 						q: 'Zein da garraio publikoan etortzeko modurik erosoena Andoaindik?',
@@ -251,7 +250,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					'Fisioterapia cerca de Lasarte-Oria, en Urnieta | Laguntza Fisioterapia',
 				seoDescription:
 					'Fisioterapia, terapia manual y punción seca en Zubitxo Plaza 3, Urnieta, a menos de 10 minutos de Lasarte-Oria. Acceso directo en coche y autobús Lurraldebus BU07.',
-				kicker: 'FISIOTERAPIA · A 6 KM DE LASARTE-ORIA',
+				kicker: 'CONSULTA EN URNIETA · A 6 KM DE LASARTE-ORIA',
 				heroTitle: 'Fisioterapia cerca de Lasarte-Oria, en Urnieta',
 				heroIntro:
 					'Soy Jokin Ramos y te recibo en mi consulta de Zubitxo Plaza 3, Bajo 2, en Urnieta. Desde Lasarte-Oria llegas en menos de 10 minutos en coche o en autobús directo, con sesiones centradas en escucharte, valorar tu lesión y trabajar a tu ritmo.',
@@ -268,7 +267,7 @@ export const MUNICIPALITIES: Municipality[] = [
 				transitText:
 					'La línea BU07 de Lurraldebus conecta directamente Lasarte-Oria con Urnieta y para en el núcleo urbano, a pocos minutos caminando de Zubitxo Plaza. Ten en cuenta que Lasarte-Oria no tiene tren directo de Cercanías a Urnieta, por lo que el autobús BU07 o el coche son las opciones más prácticas.',
 				scheduleNote:
-					'Horario: lunes a viernes con cita previa en consulta individual',
+					'De lunes a viernes con cita previa en consulta individual',
 				servicesEyebrow: 'SERVICIOS',
 				servicesTitle: 'Tratamientos habituales en consulta',
 				faqEyebrow: 'DUDAS FRECUENTES',
@@ -297,7 +296,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					'Fisioterapia Lasarte-Oriatik gertu, Urnietan | Laguntza Fisioterapia',
 				seoDescription:
 					'Fisioterapia, terapia manuala eta puntzio lehorra Urnietako Zubitxo Plaza 3an, Lasarte-Oriatik 10 minutu baino gutxiagora. Doako aparkalekua eta Lurraldebus BU07.',
-				kicker: 'FISIOTERAPIA · LASARTE-ORIATIK 6 KM-RA',
+				kicker: 'KONTSULTA URNIETAN · LASARTE-ORIATIK 6 KM-RA',
 				heroTitle: 'Fisioterapia Lasarte-Oriatik gertu, Urnietan',
 				heroIntro:
 					'Jokin Ramos naiz, eta Urnietako Zubitxo Plaza 3an (2. etxabea) hartzen zaitut nire kontsultan. Lasarte-Oriatik 10 minutu baino gutxiagoan iritsiko zara autoz edo autobus zuzenean, zure egoera lasai entzun eta zure erritmoan lan egiteko.',
@@ -314,7 +313,7 @@ export const MUNICIPALITIES: Municipality[] = [
 				transitText:
 					'Lurraldebuseko BU07 lineak zuzenean lotzen ditu Lasarte-Oria eta Urnieta, eta herriaren erdigunean uzten zaitu, Zubitxo Plazatik oinez minutu gutxira. Lasarte-Oriatik ez dago Renfe tren zuzenik Urnietara; beraz, BU07 autobusa edo autoa dira aukerarik erosoenak.',
 				scheduleNote:
-					'Ordutegia: astelehenetik ostiralera, aldez aurreko hitzorduarekin',
+					'Astelehenetik ostiralera, banakako kontsultan eta aldez aurreko hitzorduarekin',
 				servicesEyebrow: 'ZERBITZUAK',
 				servicesTitle: 'Kontsultako ohiko tratamenduak',
 				faqEyebrow: 'OHIKO ZALANTZAK',
@@ -350,7 +349,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					'Fisioterapia cerca de Donostia, en Urnieta | Laguntza Fisioterapia',
 				seoDescription:
 					'Consulta de fisioterapia y osteopatía en Zubitxo Plaza 3, Urnieta, a 12 minutos de Donostia-San Sebastián. Aparcamiento gratuito sin OTA, Lurraldebus BU12 y Renfe C1.',
-				kicker: 'FISIOTERAPIA · A 10 KM DE DONOSTIA',
+				kicker: 'CONSULTA EN URNIETA · A 10 KM DE DONOSTIA',
 				heroTitle: 'Fisioterapia cerca de Donostia, en Urnieta',
 				heroIntro:
 					'Soy Jokin Ramos y te atiendo en Zubitxo Plaza 3, Bajo 2, en Urnieta, a apenas 12–15 minutos de Donostia-San Sebastián. Una consulta individual, sin prisas y con aparcamiento gratuito a la puerta, muy bien comunicada por la Autovía del Urumea, Lurraldebus y Cercanías.',
@@ -362,12 +361,12 @@ export const MUNICIPALITIES: Municipality[] = [
 				drivingText:
 					'Desde Amara, Loiola, Martutene o el centro de Donostia tomas la Autovía del Urumea (GI-131) en dirección Urnieta/Andoain. En 10 kilómetros entras al centro de Urnieta hasta Zubitxo Plaza 3, Bajo 2.',
 				parkingNote:
-					'Sin OTA ni problemas para estacionar: alrededor de Zubitxo Plaza puedes aparcar gratis, algo muy valorado por quienes vienen desde Donostia.',
+					'Alrededor de Zubitxo Plaza puedes aparcar gratis y sin OTA, algo práctico si vienes desde Donostia.',
 				transitTitle: 'Transporte público · Renfe C1 y Lurraldebus BU12',
 				transitText:
 					'La línea C1 de Renfe Cercanías sale de la Estación del Norte de Donostia (con paradas en Loiola y Martutene) y llega a Urnieta en unos 12 minutos. También cuentas con el autobús Lurraldebus BU12 desde el centro y Amara hasta el casco urbano de Urnieta.',
 				scheduleNote:
-					'Horario: lunes a viernes con cita previa (mañanas y horario ampliado hasta las 21:30 lunes, miércoles y viernes)',
+					'De lunes a viernes con cita previa (hasta las 21:30 lunes, miércoles y viernes)',
 				servicesEyebrow: 'SERVICIOS',
 				servicesTitle: 'Tratamientos habituales en consulta',
 				faqEyebrow: 'DUDAS FRECUENTES',
@@ -396,7 +395,7 @@ export const MUNICIPALITIES: Municipality[] = [
 					'Fisioterapia Donostiatik gertu, Urnietan | Laguntza Fisioterapia',
 				seoDescription:
 					'Fisioterapia eta osteopatia kontsulta Urnietako Zubitxo Plaza 3an, Donostiatik 12 minutura. Doako aparkalekua TAOrik gabe, Lurraldebus BU12 eta Renfe C1.',
-				kicker: 'FISIOTERAPIA · DONOSTIATIK 10 KM-RA',
+				kicker: 'KONTSULTA URNIETAN · DONOSTIATIK 10 KM-RA',
 				heroTitle: 'Fisioterapia Donostiatik gertu, Urnietan',
 				heroIntro:
 					'Jokin Ramos naiz, eta Urnietako Zubitxo Plaza 3an (2. etxabea) hartzen zaitut, Donostiatik 12–15 minutura. Banakako kontsulta lasaia, atarian doako aparkalekuarekin, eta Urumeako Autobidetik, Lurraldebusez zein Renfe C1 trenez oso ondo komunikatua.',
@@ -408,12 +407,12 @@ export const MUNICIPALITIES: Municipality[] = [
 				drivingText:
 					'Amaratik, Loiolatik, Martutenetik edo Donostiako erdigunetik Urumeako Autobidea (GI-131) hartuta Urnieta/Andoain norabidean, 10 kilometroan iritsiko zara Urnietako Zubitxo Plaza 3ra (2. etxabea).',
 				parkingNote:
-					'TAOrik eta aparkatzeko buruhausterik gabe: Zubitxo Plazaren inguruan doan aparka dezakezu, Donostiatik datozenek asko eskertzen duten abantaila.',
+					'Zubitxo Plazaren inguruan doan aparka dezakezu, TAOrik gabe, Donostiatik bazatoz eroso ibiltzeko.',
 				transitTitle: 'Garraio publikoa · Renfe C1 eta Lurraldebus BU12',
 				transitText:
 					'Renfe Aldirietako C1 trena Donostiako Iparraldeko Geltokitik ateratzen da (Loiolan eta Martutenen geldialdiekin) eta 12 minutu inguruan iristen da Urnietara. Lurraldebuseko BU12 autobusak ere lotzen ditu Donostiako erdigunea eta Amara Urnietako herrigunearekin.',
 				scheduleNote:
-					'Ordutegia: astelehenetik ostiralera, aldez aurreko hitzorduarekin (21:30 arte astelehen, asteazken eta ostiraletan)',
+					'Astelehenetik ostiralera, aldez aurreko hitzorduarekin (21:30 arte astelehen, asteazken eta ostiraletan)',
 				servicesEyebrow: 'ZERBITZUAK',
 				servicesTitle: 'Kontsultako ohiko tratamenduak',
 				faqEyebrow: 'OHIKO ZALANTZAK',
