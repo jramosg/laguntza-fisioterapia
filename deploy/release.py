@@ -99,7 +99,7 @@ def content_security_policy(client):
     scripts = Scripts()
     for page in client.rglob('*.html'):
         scripts.feed(page.read_text())
-    # ClientRouter, GSAP and Leaflet need dynamic inline styles; scripts do not
+    # ClientRouter, motion fallbacks and Leaflet need dynamic inline styles; scripts do not
     # need unsafe-inline or unsafe-eval. Keep the theme bootstrap hash allowed.
     return "; ".join([
         "default-src 'self'", "base-uri 'none'", "object-src 'none'",

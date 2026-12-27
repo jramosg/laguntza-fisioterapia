@@ -1,7 +1,7 @@
 # Laguntza Fisioterapia
 
 Bilingual Basque/Spanish clinic website, built with Astro 7, TypeScript 7,
-GSAP, Leaflet and Three.js. Local photographs are optimized during the build.
+Leaflet and Three.js. Local photographs are optimized during the build.
 
 ## Architecture
 
@@ -142,7 +142,7 @@ Containers explicitly use numeric UID/GID 1000 and the Node entrypoint.
 
 Nginx sends a Content Security Policy with hashes of the built inline scripts,
 without `unsafe-inline` or `unsafe-eval` for JavaScript. Dynamic inline styles
-remain allowed for ClientRouter, GSAP and Leaflet. The policy restricts image
+remain allowed for ClientRouter, motion fallbacks and Leaflet. The policy restricts image
 sources to the site and OpenStreetMap tiles, blocks framing and objects, and
 restricts form submissions to the site.
 

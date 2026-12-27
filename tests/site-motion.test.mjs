@@ -11,6 +11,14 @@ const siteMotionSource = readFileSync(
 	new URL('../src/components/core/SiteMotion.astro', import.meta.url),
 	'utf8'
 );
+const readmeSource = readFileSync(
+	new URL('../README.md', import.meta.url),
+	'utf8'
+);
+const editorialCssSource = readFileSync(
+	new URL('../src/styles/editorial.css', import.meta.url),
+	'utf8'
+);
 const scriptMatch = siteMotionSource.match(/<script>([\s\S]*?)<\/script>/);
 assert.ok(scriptMatch, 'SiteMotion.astro should contain a <script> block');
 const motionScript = stripTypeScriptTypes(scriptMatch[1]);
@@ -208,10 +216,15 @@ function createEnvironment({
 	};
 }
 
-test('gsap is removed from package.json and SiteMotion.astro', () => {
+test('gsap is removed from package.json, SiteMotion.astro, and README.md', () => {
 	assert.equal(packageJson.dependencies?.gsap, undefined);
 	assert.equal(packageJson.devDependencies?.gsap, undefined);
-	assert.doesNotMatch(siteMotionSource, /\bgsap\b|ScrollTrigger/);
+	assert.doesNotMatch(siteMotionSource, /\bgsap\b|ScrollTrigger/i);
+	assert.doesNotMatch(readmeSource, /\bgsap\b|ScrollTrigger/i);
+	assert.match(
+		editorialCssSource,
+		/@supports \(animation-timeline: view\(\)\)[\s\S]*?\[data-parallax\]\s*\{[^}]*overflow:\s*clip;/
+	);
 });
 
 test('reveal setup batches all getBoundingClientRect reads before any class or style writes', () => {
