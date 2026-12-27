@@ -13,6 +13,9 @@
 		"preview": "astro preview",
 		"format": "npx prettier -w .",
 		"format:check": "prettier . --check",
+		"format:python": "ruff format deploy tests",
+		"format:python:check": "ruff format --check deploy tests",
+		"lint:python": "ruff check deploy tests",
 		"test": "node --test tests/*.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py'",
 		"check-updates": "pnpm outdated --long",
 		"check": "astro sync && tsc --noEmit",
@@ -24,12 +27,12 @@
 		"@iconify-json/mdi": "^1.2.3",
 		"@types/leaflet": "^1.9.23",
 		"@types/node": "^26.6.12",
-		"@types/three": "^0.187.0",
+		"@types/three": "^0.188.0",
 		"astro-icon": "^1.2.0",
 		"prettier": "^3.10.3",
 		"prettier-plugin-astro": "^1.1.2",
 		"sharp": "^0.35.6",
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	},
 	"dependencies": {
 		"@astrojs/node": "^11.2.2",
@@ -37,8 +40,8 @@
 		"astro": "^7.5.3",
 		"gsap": "^3.15.1",
 		"leaflet": "^1.9.4",
-		"resend": "^6.45.0",
-		"three": "^0.187.0"
+		"resend": "^6.51.2",
+		"three": "^0.188.0"
 	},
 	"type": "module",
 	"packageManager": "pnpm@12.18.0",
