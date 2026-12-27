@@ -48,13 +48,9 @@ test('Basque UI dictionary contains no known clinical mistranslations, typos, lo
 		}
 	}
 
-	assert.ok(ui.eu['about.journey-text'].includes('zerbikalgietatik'));
-	assert.ok(ui.eu['about.philosophy-text'].includes('egoerarako'));
-	assert.ok(
-		ui.eu['service.physio.service-4-text'].includes(
-			'Puntu gatillo miofaszialen'
-		)
-	);
+	assert.ok(ui.eu['about.journey-text'].includes('zerbikalgiak'));
+	assert.ok(ui.eu['about.philosophy-text'].includes('egoerara'));
+	assert.ok(ui.eu['service.physio.service-4-text'].includes('puntu gatilloak'));
 });
 
 test('OpenGraph image alt translations are localized for both Basque and Spanish', () => {
@@ -117,18 +113,24 @@ test('Homepage, contact page, and footer use the shared address helper without h
 	}
 });
 
-test('OpenGraph component reads localized image alt text via useTranslations instead of hardcoding Spanish', () => {
+test('OpenGraph component reads localized image alt text via getLocalizedSeoMetadata instead of hardcoding Spanish', () => {
 	const content = readFileSync(
 		new URL('../src/components/head/OpenGraph.astro', import.meta.url),
 		'utf8'
 	);
 
-	assert.ok(content.includes("t('seo.og-image-alt')"));
+	assert.ok(content.includes('getLocalizedSeoMetadata(lang)'));
 	assert.equal(
 		content.includes('Centro de Fisioterapia en Urnieta, Gipuzkoa'),
 		false,
 		'OpenGraph.astro must not hardcode Spanish image alt text'
 	);
-	assert.ok(content.includes('property="og:image:alt" content={imageAlt}'));
-	assert.ok(content.includes('name="twitter:image:alt" content={imageAlt}'));
+	assert.ok(
+		content.includes('property="og:image:alt" content={seoMetadata.ogImageAlt}')
+	);
+	assert.ok(
+		content.includes(
+			'name="twitter:image:alt" content={seoMetadata.ogImageAlt}'
+		)
+	);
 });
