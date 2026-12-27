@@ -228,6 +228,92 @@ test('the Astro runtime does not expose the retired compatibility endpoint', asy
 	}
 });
 
+test('all twelve bilingual service routes include localized treatment context in hero, footer CTA, and AskBar', async () => {
+	const serviceExpectations = [
+		['fisioterapia-gipuzkoa', 'Fisioterapia', 'Fisioterapia'],
+		['terapia-manual-gipuzkoa', 'Terapia manuala', 'Terapia manual'],
+		['osteopatia-gipuzkoa', 'Osteopatia', 'Osteopatía'],
+		[
+			'rehabilitacion-ejercicio-terapeutico-gipuzkoa',
+			'Errehabilitazioa eta ariketa',
+			'Rehabilitación y ejercicio'
+		],
+		['puncion-seca-gipuzkoa', 'Puntzio lehorra', 'Punción seca'],
+		[
+			'fisioterapia-deportiva-gipuzkoa',
+			'Kirol-fisioterapia',
+			'Fisioterapia deportiva'
+		]
+	];
+
+	for (const [slug, euLabel, esLabel] of serviceExpectations) {
+		for (const [lang, label, expectedMessage] of [
+			[
+				'eu',
+				euLabel,
+				`Kaixo Jokin, hitzordua hartu nahiko nuke: ${euLabel.toLowerCase()}.`
+			],
+			[
+				'es',
+				esLabel,
+				`Hola Jokin, me gustaría pedir cita para ${esLabel.toLowerCase()}.`
+			]
+		]) {
+			const response = await fetch(`${base}/${lang}/services/${slug}/`);
+			assert.equal(response.status, 200);
+			const html = await response.text();
+			const encoded = encodeURIComponent(expectedMessage);
+			const waMatches = html.match(
+				new RegExp(
+					`https://wa\\.me/34688734113\\?text=${encoded.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`,
+					'g'
+				)
+			);
+			assert.ok(
+				waMatches && waMatches.length >= 2,
+				`Expected hero and footer WhatsApp booking links for /${lang}/services/${slug}/`
+			);
+			assert.ok(
+				html.includes(`data-treatment="${label}"`),
+				`Expected AskBar data-treatment="${label}" on /${lang}/services/${slug}/`
+			);
+			assert.ok(
+				html.includes(`data-fallback="${expectedMessage}"`),
+				`Expected AskBar data-fallback on /${lang}/services/${slug}/`
+			);
+		}
+	}
+});
+
+test('non-service routes preserve the generic WhatsApp greeting without treatment context', async () => {
+	for (const [path, genericMessage] of [
+		['/es/', 'Hola Jokin, me gustaría pedir cita.'],
+		['/eu/', 'Kaixo Jokin, hitzordua hartu nahiko nuke.'],
+		['/es/services/', 'Hola Jokin, me gustaría pedir cita.'],
+		['/eu/services/', 'Kaixo Jokin, hitzordua hartu nahiko nuke.'],
+		['/es/about/', 'Hola Jokin, me gustaría pedir cita.'],
+		['/eu/consulta/', 'Kaixo Jokin, hitzordua hartu nahiko nuke.']
+	]) {
+		const response = await fetch(`${base}${path}`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+		assert.ok(
+			html.includes(
+				`https://wa.me/34688734113?text=${encodeURIComponent(genericMessage)}`
+			),
+			`Expected generic booking URL on ${path}`
+		);
+		assert.ok(
+			!html.includes('data-treatment='),
+			`Did not expect data-treatment attribute on ${path}`
+		);
+		assert.ok(
+			html.includes(`data-fallback="${genericMessage}"`),
+			`Expected generic AskBar fallback on ${path}`
+		);
+	}
+});
+
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({
