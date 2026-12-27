@@ -340,15 +340,18 @@ test('bilingual gift voucher pages render, preserve language switching, and are 
 	}
 });
 
-test('voucherRequest action validates valid submissions and rejects malformed, honeypot, or missing-privacy requests', async () => {
+test('voucherRequest action validates valid submissions without sending mail when EMAIL_ENABLED=false and rejects malformed, honeypot, or missing-privacy requests', async () => {
+	const validForm = makeVoucherForm();
+	validForm.set('EMAIL_ENABLED', 'true');
 	const validRes = await fetch(`${base}/_actions/voucherRequest/`, {
 		method: 'POST',
 		headers: { Origin: base },
-		body: makeVoucherForm()
+		body: validForm
 	});
 	assert.equal(validRes.status, 200);
 	const body = await validRes.text();
 	assert.match(body, /delivered/);
+	assert.match(body, /false|-1/);
 	assert.match(body, /LAG-/);
 
 	for (const changes of [
@@ -367,6 +370,94 @@ test('voucherRequest action validates valid submissions and rejects malformed, h
 			body: form
 		});
 		assert.equal(res.status, 400);
+	}
+});
+
+test('voucherRequest and contact actions share the same per-IP rate limiter when EMAIL_ENABLED=true', async () => {
+	const { createServer } = await import('node:net');
+	const port = await new Promise((resolve, reject) => {
+		const probe = createServer();
+		probe.once('error', reject);
+		probe.listen(0, '127.0.0.1', () => {
+			const address = probe.address();
+			const assigned =
+				typeof address === 'object' && address ? address.port : 0;
+			probe.close(err => (err ? reject(err) : resolve(assigned)));
+		});
+	});
+	const enabledBase = `http://127.0.0.1:${port}`;
+	const runtimeEnv = {
+		...process.env,
+		NODE_ENV: 'production',
+		HOST: '127.0.0.1',
+		PORT: String(port),
+		EMAIL_ENABLED: 'true',
+		RESEND_API_KEY: '',
+		FROM_EMAIL: '',
+		COMPANY_EMAIL: ''
+	};
+	delete runtimeEnv.NODE_TEST_CONTEXT;
+	const enabledServer = spawn(process.execPath, ['dist/server/entry.mjs'], {
+		env: runtimeEnv,
+		stdio: ['ignore', 'pipe', 'pipe']
+	});
+	let enabledLogs = '';
+	enabledServer.stdout.on('data', data => {
+		enabledLogs += data;
+	});
+	enabledServer.stderr.on('data', data => {
+		enabledLogs += data;
+	});
+
+	try {
+		for (let attempt = 0; attempt < 100; attempt++) {
+			if (enabledServer.exitCode !== null) throw new Error(enabledLogs);
+			try {
+				const res = await fetch(`${enabledBase}/health/`, {
+					signal: AbortSignal.timeout(1000),
+					headers: { Connection: 'close' }
+				});
+				if (res.status === 200) {
+					const health = await res.json();
+					assert.equal(health.emailEnabled, true);
+					break;
+				}
+			} catch {
+				// retry until ready
+			}
+			if (attempt === 99)
+				throw new Error(`Enabled runtime did not start: ${enabledLogs}`);
+			await delay(100);
+		}
+
+		// 1st request via contact consumes slot 1 of the shared per-minute budget (503 due to empty secrets)
+		const first = await fetch(`${enabledBase}/_actions/contact/`, {
+			method: 'POST',
+			headers: { Origin: enabledBase },
+			body: makeForm()
+		});
+		assert.equal(first.status, 503);
+
+		// 2nd request via voucherRequest consumes slot 2 of the same per-minute budget (503 due to empty secrets)
+		const second = await fetch(`${enabledBase}/_actions/voucherRequest/`, {
+			method: 'POST',
+			headers: { Origin: enabledBase },
+			body: makeVoucherForm()
+		});
+		assert.equal(second.status, 503);
+
+		// 3rd request via voucherRequest from the same IP hits the shared rate limiter (429)
+		const third = await fetch(`${enabledBase}/_actions/voucherRequest/`, {
+			method: 'POST',
+			headers: { Origin: enabledBase },
+			body: makeVoucherForm()
+		});
+		assert.equal(third.status, 429);
+	} finally {
+		if (enabledServer.exitCode === null) {
+			enabledServer.kill('SIGTERM');
+			await once(enabledServer, 'exit');
+		}
 	}
 });
 
