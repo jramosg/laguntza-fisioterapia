@@ -1,4 +1,6 @@
 import { actions } from 'astro:actions';
+import { isAnalyticsEnabled, trackContactFormConversion } from '@lib/analytics';
+import { getSessionAttribution } from '@lib/attribution';
 import {
 	isAllowedAttachment,
 	maxAttachments,
@@ -234,6 +236,19 @@ class LaguntzaContact extends HTMLElement {
 					this.submission = { fingerprint, id: crypto.randomUUID() };
 				}
 				data.set('requestId', this.submission.id);
+				const attribution = isAnalyticsEnabled()
+					? getSessionAttribution()
+					: undefined;
+				if (attribution?.landingPath)
+					data.set('landingPath', attribution.landingPath);
+				if (attribution?.referrerHost)
+					data.set('referrerHost', attribution.referrerHost);
+				if (attribution?.utmSource)
+					data.set('utmSource', attribution.utmSource);
+				if (attribution?.utmMedium)
+					data.set('utmMedium', attribution.utmMedium);
+				if (attribution?.utmCampaign)
+					data.set('utmCampaign', attribution.utmCampaign);
 				status.hidden = true;
 				button.disabled = true;
 				button.setAttribute('aria-busy', 'true');
@@ -254,6 +269,12 @@ class LaguntzaContact extends HTMLElement {
 								: 'server'
 						);
 					if (result.data.delivered) {
+						if (attribution) {
+							trackContactFormConversion({
+								locale: eu ? 'eu' : 'es',
+								attribution
+							});
+						}
 						form.reset();
 						this.submission = undefined;
 						showStatus(

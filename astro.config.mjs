@@ -55,6 +55,21 @@ export default defineConfig({
 				context: 'server',
 				access: 'secret',
 				optional: true
+			}),
+			ANALYTICS_SCRIPT_URL: envField.string({
+				context: 'server',
+				access: 'public',
+				optional: true
+			}),
+			ANALYTICS_SITE_ID: envField.string({
+				context: 'server',
+				access: 'public',
+				optional: true
+			}),
+			GOOGLE_SITE_VERIFICATION: envField.string({
+				context: 'server',
+				access: 'public',
+				optional: true
 			})
 		}
 	},

@@ -1,5 +1,10 @@
 import { z } from 'astro/zod';
 import {
+	sanitizeLandingPath,
+	sanitizeReferrerHost,
+	sanitizeUtmValue
+} from '../lib/attribution.ts';
+import {
 	isAllowedAttachment,
 	maxAttachments,
 	maxTotalAttachmentSize
@@ -24,6 +29,26 @@ export const contactSchema = z.object({
 		.max(200)
 		.nullish()
 		.transform(value => value || ''),
+	landingPath: z
+		.string()
+		.nullish()
+		.transform(value => sanitizeLandingPath(value)),
+	referrerHost: z
+		.string()
+		.nullish()
+		.transform(value => sanitizeReferrerHost(value)),
+	utmSource: z
+		.string()
+		.nullish()
+		.transform(value => sanitizeUtmValue(value)),
+	utmMedium: z
+		.string()
+		.nullish()
+		.transform(value => sanitizeUtmValue(value)),
+	utmCampaign: z
+		.string()
+		.nullish()
+		.transform(value => sanitizeUtmValue(value)),
 	attachments: z
 		.array(
 			z

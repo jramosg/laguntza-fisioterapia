@@ -62,6 +62,7 @@ const fallback = formatBookingMessage(lang, treatment);
 )}
 
 <script>
+	import { trackOutboundClick } from '@lib/analytics';
 	import { buildWhatsAppUrl, formatAskBarMessage } from '@lib/whatsapp-booking';
 
 	// Without this script a `[data-ask]` form still works as a plain GET to
@@ -86,6 +87,12 @@ const fallback = formatBookingMessage(lang, treatment);
 					fallback: form.dataset.fallback,
 					treatment: form.dataset.treatment,
 					text: input.value
+				});
+				trackOutboundClick({
+					channel: 'whatsapp',
+					placement: form.hasAttribute('data-ask-hero')
+						? 'hero_ask_bar'
+						: 'floating_ask_bar'
 				});
 				window.open(
 					buildWhatsAppUrl(form.action, message),

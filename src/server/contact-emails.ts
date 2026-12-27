@@ -32,6 +32,10 @@ const copy = {
 		message: 'MEZUA',
 		attachments: 'DOKUMENTU ERANTSIAK',
 		noAttachments: 'Ez da dokumenturik erantsi.',
+		source: 'JATORRIA',
+		sourceLanding: 'Sarrera-orria',
+		sourceReferrer: 'Erreferentea',
+		sourceCampaign: 'Kanpaina',
 		reply: 'Mezuari erantzun',
 		replyHelp: 'Email honi zuzenean erantzunez ere jar zaitezke harremanetan.',
 		privateNotice:
@@ -67,6 +71,10 @@ const copy = {
 		message: 'MENSAJE',
 		attachments: 'DOCUMENTOS ADJUNTOS',
 		noAttachments: 'No se han adjuntado documentos.',
+		source: 'ORIGEN',
+		sourceLanding: 'Página de entrada',
+		sourceReferrer: 'Referente',
+		sourceCampaign: 'Campaña',
 		reply: 'Responder al mensaje',
 		replyHelp: 'También puedes responder directamente a este correo.',
 		privateNotice:
@@ -208,12 +216,30 @@ function field(label: string, value: string) {
 	return `<p class="muted" style="margin:0 0 7px;${font}font-size:10px;line-height:17px;letter-spacing:1.4px;font-weight:700;color:#63746c;">${label}</p><p class="ink" style="margin:0;${font}font-size:15px;line-height:24px;color:#22352f;word-break:break-word;overflow-wrap:anywhere;">${value}</p>`;
 }
 
+function formatSourceLine(input: ContactInput): string {
+	const c = copy[input.lang];
+	const parts: string[] = [];
+	if (input.landingPath) parts.push(`${c.sourceLanding}: ${input.landingPath}`);
+	if (input.referrerHost)
+		parts.push(`${c.sourceReferrer}: ${input.referrerHost}`);
+	const utm = [input.utmSource, input.utmMedium, input.utmCampaign]
+		.filter(Boolean)
+		.join(' / ');
+	if (utm) parts.push(`${c.sourceCampaign}: ${utm}`);
+	return parts.join(' · ');
+}
+
 export function renderContact(input: ContactInput): EmailTemplate {
 	const c = copy[input.lang];
 	const mailto = `mailto:${encodeURIComponent(input.email)}`;
 	const files = input.attachments.length
 		? input.attachments.map(file => escapeHtml(file.name)).join('<br />')
 		: c.noAttachments;
+	const sourceLine = formatSourceLine(input);
+	const sourceHtml = sourceLine
+		? `<tr><td class="content-pad" style="padding:0 48px 28px;">${field(c.source, escapeHtml(sourceLine))}</td></tr>`
+		: '';
+	const sourceText = sourceLine ? `\n\n${c.source}\n${sourceLine}` : '';
 	const content = `${hero(c.clinicEyebrow, c.clinicTitle, c.clinicIntro)}
     <tr><td class="content-pad" style="padding:0 48px 30px;">
       <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td class="rule" style="border-top:1px solid #dde5de;padding-top:25px;">${field(c.name, escapeHtml(input.name))}</td></tr></table>
@@ -226,11 +252,12 @@ export function renderContact(input: ContactInput): EmailTemplate {
       <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td class="note-panel" bgcolor="#f1f5f1" style="padding:23px 24px;background-color:#f1f5f1;border-radius:12px;">${field(c.message, escapeHtml(input.message).replace(/\r\n|\r|\n/g, '<br />'))}</td></tr></table>
     </td></tr>
     <tr><td class="content-pad" style="padding:0 48px 28px;">${field(c.attachments + (input.attachments.length ? ` / ${input.attachments.length}` : ''), files)}</td></tr>
+    ${sourceHtml}
     <tr><td class="content-pad" style="padding:0 48px 28px;">${button(c.reply, mailto)}${paragraph(c.replyHelp, 'margin-top:15px;font-size:12px;line-height:20px;')}</td></tr>
     <tr><td class="content-pad" style="padding:0 48px 30px;">${paragraph(c.privateNotice, 'font-size:12px;line-height:20px;')}</td></tr>`;
 	return {
 		html: frame(input.lang, c.clinicPreheader, c.clinicSubject, content),
-		text: `${c.clinicSubject}\n\n${c.name}: ${input.name}\n${c.email}: ${input.email}\n${c.phone}: ${input.phone || c.noPhone}\n\n${c.message}\n${input.message}\n\n${c.attachments}\n${input.attachments.length ? input.attachments.map(file => file.name).join('\n') : c.noAttachments}\n\n${c.replyHelp}\n\n${c.privateNotice}\n\n${plainFooter(input.lang)}`
+		text: `${c.clinicSubject}\n\n${c.name}: ${input.name}\n${c.email}: ${input.email}\n${c.phone}: ${input.phone || c.noPhone}\n\n${c.message}\n${input.message}\n\n${c.attachments}\n${input.attachments.length ? input.attachments.map(file => file.name).join('\n') : c.noAttachments}${sourceText}\n\n${c.replyHelp}\n\n${c.privateNotice}\n\n${plainFooter(input.lang)}`
 	};
 }
 

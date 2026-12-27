@@ -84,7 +84,31 @@ class DeploymentTests(unittest.TestCase):
             self.assertNotIn("unsafe-eval", policy)
             self.assertIn("frame-ancestors 'none'", policy)
             self.assertIn("form-action 'self'", policy)
+            self.assertIn("connect-src 'self'", policy)
             self.assertIn("https://tile.openstreetmap.org", policy)
+
+    def test_csp_allows_only_configured_https_analytics_origin(self):
+        with tempfile.TemporaryDirectory() as directory:
+            client = Path(directory)
+            (client / "index.html").write_text(
+                '<script defer src="https://cloud.umami.is/script.js" data-website-id="id-1" data-analytics-script></script>'
+                '<script defer src="https://untrusted.example/app.js"></script>'
+                '<script defer src="http://insecure.example/script.js" data-analytics-script></script>'
+            )
+            policy = deployment.content_security_policy(client)
+            script_policy = next(
+                part for part in policy.split("; ") if part.startswith("script-src ")
+            )
+            connect_policy = next(
+                part for part in policy.split("; ") if part.startswith("connect-src ")
+            )
+            self.assertIn("https://cloud.umami.is", script_policy)
+            self.assertIn("https://cloud.umami.is", connect_policy)
+            self.assertNotIn("https://untrusted.example", script_policy)
+            self.assertNotIn("https://untrusted.example", connect_policy)
+            self.assertNotIn("http://insecure.example", script_policy)
+            self.assertNotIn("http://insecure.example", connect_policy)
+            self.assertNotIn("unsafe-inline", script_policy)
 
     def test_test_host_keeps_static_pages_and_proxies_only_runtime_routes(self):
         config = deployment.render_nginx(

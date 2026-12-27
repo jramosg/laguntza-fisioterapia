@@ -5,6 +5,12 @@ import ThemeProvider from '../theme-switcher/ThemeProvider.astro';
 import '../../styles/index.css';
 import { getLangFromUrl, useTranslations } from '@i18n/utils';
 import { ClientRouter } from 'astro:transitions';
+import {
+	ANALYTICS_SCRIPT_URL,
+	ANALYTICS_SITE_ID,
+	GOOGLE_SITE_VERIFICATION
+} from 'astro:env/server';
+import { resolveHeadAnalytics } from '@lib/analytics-config';
 import OpenGraph from './OpenGraph.astro';
 import StructuredData from './StructuredData.astro';
 
@@ -36,6 +42,15 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 		href: new URL(`/es${currentPath}`, Astro.site).toString()
 	}
 ];
+
+const headAnalytics = resolveHeadAnalytics(
+	{
+		analyticsScriptUrl: ANALYTICS_SCRIPT_URL,
+		analyticsSiteId: ANALYTICS_SITE_ID,
+		googleSiteVerification: GOOGLE_SITE_VERIFICATION
+	},
+	import.meta.env.PROD
+);
 ---
 
 <!-- Global Metadata -->
@@ -121,28 +136,28 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 
 <ClientRouter />
 
-<!-- Google Tag Manager -->
-<!-- <script>
-	document.addEventListener('astro:page-load', () => {
-		var host = window.location.hostname;
-		if (host != 'localhost') {
-			(function (w, d, s, l, i) {
-				w[l] = w[l] || [];
-				w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-				var f = d.getElementsByTagName(s)[0],
-					j = d.createElement(s),
-					dl = l != 'dataLayer' ? '&l=' + l : '';
-				j.async = true;
-				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-				f.parentNode.insertBefore(j, f);
-			})(window, document, 'script', 'dataLayer', 'GTM-N42TGP72');
-		}
-	});
-</script> -->
-<!-- End Google Tag Manager -->
+{headAnalytics.verificationCode && (
+	<meta
+		name="google-site-verification"
+		content={headAnalytics.verificationCode}
+	/>
+)}
 
-<!-- Google Search Console verification -->
-<!-- <meta name="google-site-verification" content="your-verification-code" /> -->
+{headAnalytics.scriptUrl && headAnalytics.siteId && (
+	<script
+		is:inline
+		defer
+		src={headAnalytics.scriptUrl}
+		data-website-id={headAnalytics.siteId}
+		data-domain={headAnalytics.siteId}
+		data-auto-track="false"
+		data-analytics-script
+	></script>
+)}
+
+<script>
+	import '@lib/analytics-init';
+</script>
 
 <!-- Additional performance hints -->
 <meta name="theme-color" content="#458295" />
