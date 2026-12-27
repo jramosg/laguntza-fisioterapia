@@ -9,6 +9,7 @@ import ServiceBenefits from '@components/services/ServiceBenefits.astro';
 import ServiceStepper from '@components/services/ServiceStepper.astro';
 import ServiceTextSection from '@components/services/ServiceTextSection.astro';
 import FAQ from '@components/sections/FAQ.astro';
+import FAQSchema from '@components/head/FAQSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
 
@@ -47,24 +48,10 @@ const hero = {
 	showImageCaption: treatment.imageLayout === 'wide',
 	eyebrow: c.label
 };
-
-const faqSchema = {
-	'@context': 'https://schema.org',
-	'@type': 'FAQPage',
-	mainEntity: c.faq.map(({ q, a }) => ({
-		'@type': 'Question',
-		name: q,
-		acceptedAnswer: { '@type': 'Answer', text: a }
-	}))
-};
 ---
 
 <ServicePage {lang} slug={treatment.slug} {seo} {hero}>
-	<script
-		slot="head"
-		type="application/ld+json"
-		set:html={JSON.stringify(faqSchema)}
-	/>
+	<FAQSchema slot="head" items={c.faq} />
 	<ServiceIntro
 		title={c.whatIsTitle}
 		text={c.whatIsText}

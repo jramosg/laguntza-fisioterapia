@@ -3,6 +3,7 @@ import Layout from '@layouts/Base.astro';
 import EditorialHeader from '@components/core/EditorialHeader.astro';
 import EditorialFooter from '@components/core/EditorialFooter.astro';
 import Homepage from '@components/home/Homepage.astro';
+import FAQSchema from '@components/head/FAQSchema.astro';
 import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import { home } from '@config/home';
 
@@ -20,22 +21,14 @@ const seo = {
 			? 'Fisioterapia, osteopatia eta puntzio lehorra Urnietan, Jokin Ramos fisioterapeuta elkargokidearekin. Hernani, Andoain eta Donostiatik gertu. Hartu hitzordua WhatsApp bidez.'
 			: 'Fisioterapia, osteopatía y punción seca en Urnieta con Jokin Ramos, fisioterapeuta colegiado. Cerca de Hernani, Andoain y Donostia. Pide cita por WhatsApp.'
 };
+const items = home[lang].faqs.map(({ question, answer }) => ({
+	q: question,
+	a: answer
+}));
 ---
 
 <Layout {seo} bodyClass="laguntza-home">
-	<script
-		slot="head"
-		type="application/ld+json"
-		set:html={JSON.stringify({
-			'@context': 'https://schema.org',
-			'@type': 'FAQPage',
-			mainEntity: home[lang].faqs.map(({ question, answer }) => ({
-				'@type': 'Question',
-				name: question,
-				acceptedAnswer: { '@type': 'Answer', text: answer }
-			}))
-		})}
-	/>
+	<FAQSchema slot="head" {items} />
 	<EditorialHeader slot="header" />
 	<Homepage {lang} />
 	<EditorialFooter slot="footer" />

@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl } from '@i18n/utils';
 import { home } from '@config/home';
-import { WhatsApp } from '@config/company';
+import { getServiceBookingUrl } from '@lib/service-booking';
 const {
 	id,
 	image,
@@ -14,6 +14,7 @@ const {
 	imageLayout = 'wide',
 	showImageCaption = true,
 	eyebrow,
+	service,
 	book = true,
 	compact = false
 } = Astro.props;
@@ -47,7 +48,7 @@ const imageWidths = [640, 960, 1280, 1600, 1920, 2560].filter(
 	width => width < maxImageWidth
 );
 if (maxImageWidth) imageWidths.push(maxImageWidth);
-const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 ---
 
 <section {id} class:list={['ed-hero', { 'ed-hero--compact': compact }]}>
