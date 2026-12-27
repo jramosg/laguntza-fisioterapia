@@ -425,7 +425,7 @@ export const treatments: Treatment[] = [
 					},
 					{
 						q: 'Kirolari federatuak bakarrik artatzen dituzu?',
-						a: 'Ez. Pertsona aktibo oro artatzen dut, bai lehiatzen dena, bai asteburuetan korrika edo mendira ateratzen dena, bai lesionatu gabe mugitzen hasi nahi duena.'
+						a: 'Ez. Pertsona oro artatzen dut. Lehiaketetan aritzen dena, asteburuetan korrika edo mendira ateratzen dena, lesionatu gabe mugitzen hasi nahi duena...'
 					},
 					{
 						q: 'Zenbat denbora beharko dut itzultzeko?',
