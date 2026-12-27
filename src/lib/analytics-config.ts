@@ -21,7 +21,7 @@ export function normalizeAnalyticsScriptUrl(
 	if (!trimmed) return undefined;
 	try {
 		const parsed = new URL(trimmed);
-		if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+		if (parsed.protocol !== 'https:') {
 			return undefined;
 		}
 		return parsed.toString();

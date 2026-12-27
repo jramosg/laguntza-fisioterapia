@@ -2,6 +2,7 @@ import { captureFirstTouchAttribution } from './attribution.ts';
 import {
 	classifyOutboundHref,
 	flushQueuedAnalytics,
+	isAnalyticsEnabled,
 	resolvePlacement,
 	trackOutboundClick,
 	trackPageview
@@ -24,6 +25,7 @@ export function initAnalytics() {
 
 	document.addEventListener('astro:page-load', () => {
 		try {
+			if (!isAnalyticsEnabled()) return;
 			bindScriptFlush();
 			captureFirstTouchAttribution();
 			trackPageview();
@@ -34,6 +36,7 @@ export function initAnalytics() {
 
 	document.addEventListener('click', event => {
 		try {
+			if (!isAnalyticsEnabled()) return;
 			if (!(event.target instanceof Element)) return;
 			const anchor = event.target.closest('a[href]');
 			if (!(anchor instanceof HTMLAnchorElement)) return;

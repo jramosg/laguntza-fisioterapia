@@ -42,7 +42,7 @@ function getAnalyticsWindow(): AnalyticsWindow | undefined {
 		: undefined;
 }
 
-function hasPendingAnalyticsScript(): boolean {
+export function isAnalyticsEnabled(): boolean {
 	if (typeof document === 'undefined') return false;
 	return Boolean(document.querySelector('script[data-analytics-script]'));
 }
@@ -141,7 +141,7 @@ function dispatchCall(call: QueuedCall, target?: AnalyticsWindow): boolean {
 
 function sendOrQueue(call: QueuedCall, target?: AnalyticsWindow) {
 	if (dispatchCall(call, target)) return;
-	if (!target && hasPendingAnalyticsScript() && queue.length < MAX_QUEUE_SIZE) {
+	if (!target && isAnalyticsEnabled() && queue.length < MAX_QUEUE_SIZE) {
 		queue.push(call);
 	}
 }
@@ -198,6 +198,7 @@ export function trackOutboundClick(options: {
 	target?: AnalyticsWindow;
 }) {
 	try {
+		if (!options.target && !isAnalyticsEnabled()) return;
 		const path =
 			sanitizeLandingPath(
 				options.path ??
@@ -228,6 +229,7 @@ export function trackContactFormConversion(options?: {
 	target?: AnalyticsWindow;
 }) {
 	try {
+		if (!options?.target && !isAnalyticsEnabled()) return;
 		const path =
 			sanitizeLandingPath(
 				options?.path ??

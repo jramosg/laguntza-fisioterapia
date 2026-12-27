@@ -100,7 +100,7 @@ def content_security_policy(client):
                 src = attrs.get("src")
                 if src and "data-analytics-script" in attrs:
                     parsed = urlparse(src)
-                    if parsed.scheme in ("https", "http") and parsed.netloc:
+                    if parsed.scheme == "https" and parsed.netloc:
                         self.analytics_origins.add(f"{parsed.scheme}://{parsed.netloc}")
                 self.active = "src" not in attrs and attrs.get("type", "").lower() in (
                     "",

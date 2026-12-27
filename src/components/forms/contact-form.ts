@@ -1,5 +1,5 @@
 import { actions } from 'astro:actions';
-import { trackContactFormConversion } from '@lib/analytics';
+import { isAnalyticsEnabled, trackContactFormConversion } from '@lib/analytics';
 import { getSessionAttribution } from '@lib/attribution';
 import {
 	isAllowedAttachment,
@@ -236,14 +236,18 @@ class LaguntzaContact extends HTMLElement {
 					this.submission = { fingerprint, id: crypto.randomUUID() };
 				}
 				data.set('requestId', this.submission.id);
-				const attribution = getSessionAttribution();
-				if (attribution.landingPath)
+				const attribution = isAnalyticsEnabled()
+					? getSessionAttribution()
+					: undefined;
+				if (attribution?.landingPath)
 					data.set('landingPath', attribution.landingPath);
-				if (attribution.referrerHost)
+				if (attribution?.referrerHost)
 					data.set('referrerHost', attribution.referrerHost);
-				if (attribution.utmSource) data.set('utmSource', attribution.utmSource);
-				if (attribution.utmMedium) data.set('utmMedium', attribution.utmMedium);
-				if (attribution.utmCampaign)
+				if (attribution?.utmSource)
+					data.set('utmSource', attribution.utmSource);
+				if (attribution?.utmMedium)
+					data.set('utmMedium', attribution.utmMedium);
+				if (attribution?.utmCampaign)
 					data.set('utmCampaign', attribution.utmCampaign);
 				status.hidden = true;
 				button.disabled = true;
@@ -265,10 +269,12 @@ class LaguntzaContact extends HTMLElement {
 								: 'server'
 						);
 					if (result.data.delivered) {
-						trackContactFormConversion({
-							locale: eu ? 'eu' : 'es',
-							attribution
-						});
+						if (attribution) {
+							trackContactFormConversion({
+								locale: eu ? 'eu' : 'es',
+								attribution
+							});
+						}
 						form.reset();
 						this.submission = undefined;
 						showStatus(

@@ -68,6 +68,16 @@ test('resolveHeadAnalytics renders nothing in development or when variables are 
 		),
 		{}
 	);
+	assert.deepEqual(
+		resolveHeadAnalytics(
+			{
+				analyticsScriptUrl: 'http://cloud.umami.is/script.js',
+				analyticsSiteId: 'site-123'
+			},
+			true
+		),
+		{}
+	);
 });
 
 test('resolveHeadAnalytics returns normalized script, site id, and verification code in production', () => {
