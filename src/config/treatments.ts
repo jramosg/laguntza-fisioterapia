@@ -75,13 +75,13 @@ export const treatments: Treatment[] = [
 				label: 'Fisioterapia',
 				heroTitle: 'Fisioterapia en Gipuzkoa',
 				heroSubtitle:
-					'Tratamiento profesional y personalizado para tu bienestar',
+					'Valoración individual y tratamiento adaptado a tu lesión o dolor',
 				imageAlt:
 					'Valoración de fisioterapia en Laguntza Fisioterapia, Urnieta',
 				introAlt: 'Sesión de fisioterapia en Laguntza Fisioterapia, Urnieta',
-				whatIsTitle: 'Tu centro de Fisioterapia en Urnieta',
+				whatIsTitle: 'Fisioterapia en Urnieta',
 				whatIsText:
-					'En Laguntza Fisioterapia ofrecemos un servicio completo de fisioterapia en Gipuzkoa. Combinamos diferentes técnicas y enfoques para ofrecer el tratamiento más adecuado a cada paciente.',
+					'En Laguntza Fisioterapia atiendo dolores musculoesqueléticos, lesiones y procesos de rehabilitación en Urnieta. Combino terapia manual, ejercicio terapéutico y técnicas invasivas según lo que muestra tu valoración.',
 				detailText:
 					'En la práctica, eso significa que la primera sesión es sobre todo escuchar y explorar. Me interesa saber cuándo empezó, qué lo empeora, qué lo alivia, cómo duermes y qué es lo que no puedes hacer y te importa. A partir de ahí exploro movimiento, fuerza y sensibilidad de la zona, y te explico qué creo que está pasando con palabras normales. Salir de la consulta entendiendo tu problema forma parte del tratamiento: es lo que te permite tomar decisiones el resto de la semana, cuando no estás aquí.',
 				sessionTitle: 'Cómo es una primera sesión',
@@ -103,26 +103,26 @@ export const treatments: Treatment[] = [
 						text: 'Tratamiento en la misma sesión y dos o tres cosas concretas para hacer en casa. Pocas y bien hechas antes que una lista que nadie cumple.'
 					}
 				],
-				forWhomTitle: 'Nuestros servicios de fisioterapia',
+				forWhomTitle: 'Tratamientos de fisioterapia',
 				forWhom: [
 					{
 						title: 'Terapia Manual',
-						text: 'Técnicas manuales especializadas para el tratamiento del dolor y las disfunciones musculoesqueléticas.',
+						text: 'Técnicas manuales para aliviar el dolor y mejorar la movilidad articular y muscular.',
 						href: '/es/services/terapia-manual-gipuzkoa/'
 					},
 					{
 						title: 'Osteopatía',
-						text: 'Enfoque global del cuerpo para restaurar el equilibrio y la función de todos los sistemas.',
+						text: 'Valoración y tratamiento manual de la movilidad articular y de los tejidos.',
 						href: '/es/services/osteopatia-gipuzkoa/'
 					},
 					{
 						title: 'Ejercicio Terapéutico',
-						text: 'Programas de ejercicios personalizados para la rehabilitación y prevención de lesiones.',
+						text: 'Programas de ejercicio adaptados a tu capacidad para rehabilitar lesiones y evitar recaídas.',
 						href: '/es/services/rehabilitacion-ejercicio-terapeutico-gipuzkoa/'
 					},
 					{
 						title: 'Punción Seca',
-						text: 'Técnica invasiva para el tratamiento de puntos gatillo y dolor miofascial.',
+						text: 'Técnica invasiva con aguja fina para tratar puntos gatillo y dolor miofascial.',
 						href: '/es/services/puncion-seca-gipuzkoa/'
 					}
 				],
@@ -167,12 +167,12 @@ export const treatments: Treatment[] = [
 				label: 'Fisioterapia',
 				heroTitle: 'Fisioterapia Gipuzkoan',
 				heroSubtitle:
-					'Zure ongizaterako tratamendu profesional eta pertsonalizatua',
+					'Banakako balorazioa eta zure lesiora edo minera egokitutako tratamendua',
 				imageAlt: 'Fisioterapia balorazioa Laguntza Fisioterapian, Urnietan',
 				introAlt: 'Fisioterapia saioa Laguntza Fisioterapian, Urnietan',
-				whatIsTitle: 'Zure Fisioterapia Zentroa Urnietan',
+				whatIsTitle: 'Fisioterapia Urnietan',
 				whatIsText:
-					'Laguntza Fisioterapian fisioterapia zerbitzu oso bat eskaintzen dugu Gipuzkoan. Teknika eta ikuspegi desberdinak konbinatzen ditugu paziente bakoitzari tratamendu egokiena eskaintzeko.',
+					'Laguntza Fisioterapian min muskuloeskeletikoak, lesioak eta errehabilitazio-prozesuak artatzen ditut Urnietan. Terapia manuala, ariketa terapeutikoa eta teknika inbaditzaileak konbinatzen ditut zure balorazioak erakusten duenaren arabera.',
 				detailText:
 					'Praktikan, horrek esan nahi du lehen saioa batez ere entzuteko eta aztertzeko dela. Interesatzen zait jakitea noiz hasi zen, zerk okertzen duen, zerk arintzen duen, nola egiten duzun lo eta zer den egin ezin duzuna eta zuretzat garrantzitsua dena. Hortik abiatuta, gunearen mugimendua, indarra eta sentikortasuna aztertzen ditut, eta gertatzen ari dena hitz argietan azaltzen dizut. Kontsultatik zure arazoa ulertuta ateratzea tratamenduaren parte da: horrek ematen dizu asteko gainerako egunetan erabakiak hartzeko aukera.',
 				sessionTitle: 'Nolakoa da lehen saio bat',
@@ -194,30 +194,30 @@ export const treatments: Treatment[] = [
 						text: 'Tratamendua saio berean eta etxean egiteko bizpahiru gauza zehatz. Gutxi eta ondo eginda, inork betetzen ez duen zerrenda luze bat baino hobe.'
 					}
 				],
-				forWhomTitle: 'Gure fisioterapia zerbitzuak',
+				forWhomTitle: 'Fisioterapia tratamenduak',
 				forWhom: [
 					{
 						title: 'Terapia Manuala',
-						text: 'Minaren eta muskulu-eskeletiko disfuntzioen tratamendurako eskuzko teknika espezializatuak.',
+						text: 'Mina arintzeko eta artikulazio zein giharren mugikortasuna hobetzeko eskuzko teknikak.',
 						href: '/eu/services/terapia-manual-gipuzkoa/'
 					},
 					{
 						title: 'Osteopatia',
-						text: 'Gorputzaren ikuspegi globala sistema guztien oreka eta funtzioa berreskuratzeko.',
+						text: 'Artikulazioen eta ehunen mugikortasunaren balorazioa eta eskuzko tratamendua.',
 						href: '/eu/services/osteopatia-gipuzkoa/'
 					},
 					{
 						title: 'Ariketa Terapeutikoak',
-						text: 'Errehabilitaziorako eta lesioen prebentziorako ariketa programa pertsonalizatuak.',
+						text: 'Lesioak errehabilitatzeko eta berriro min hartzea saihesteko zure gaitasunera egokitutako ariketa-programak.',
 						href: '/eu/services/rehabilitacion-ejercicio-terapeutico-gipuzkoa/'
 					},
 					{
 						title: 'Puntzio Lehorra',
-						text: 'Gatillo-puntuen eta min miofaszialaren tratamendurako teknika inbaditzailea.',
+						text: 'Orratz finarekin egindako teknika inbaditzailea, puntu gatilloak eta min miofasziala tratatzeko.',
 						href: '/eu/services/puncion-seca-gipuzkoa/'
 					}
 				],
-				goalsTitle: 'Fisioterapiaren helburuak',
+				goalsTitle: 'Fisioterapiaren Onurak',
 				goals: [
 					'Gihar eta eskeletuko minaren arintzea',
 					'Mugikortasuna eta funtzioa hobetzea',
@@ -453,12 +453,12 @@ export const treatments: Treatment[] = [
 				label: 'Osteopatía',
 				heroTitle: 'Osteopatía en Gipuzkoa',
 				heroSubtitle:
-					'Tratamiento integral del cuerpo para restaurar tu equilibrio y bienestar',
+					'Tratamiento manual para mejorar la movilidad y aliviar el dolor musculoesquelético',
 				imageAlt: 'Apoyo manual de la cabeza durante un tratamiento',
 				introAlt: 'Valoración de osteopatía en Laguntza Fisioterapia, Urnieta',
 				whatIsTitle: '¿Qué es la Osteopatía?',
 				whatIsText:
-					'La osteopatía es una disciplina terapéutica manual que considera el cuerpo como una unidad funcional. Mediante técnicas específicas, el osteópata evalúa y trata las disfunciones de movilidad de los tejidos del cuerpo que pueden alterar el estado de salud.',
+					'La osteopatía estructural es un enfoque de terapia manual centrado en valorar cómo se mueven las articulaciones y los tejidos. En consulta identifico el origen de la restricción o el dolor y aplico técnicas manuales específicas dentro de un plan adaptado a tu caso.',
 				detailText:
 					'La osteopatía no es una alternativa a la fisioterapia: es una forma de mirar y de tratar que uso dentro de ella cuando el caso lo pide, con formación de Máster en Osteopatía Estructural. Me sirve especialmente cuando el dolor no se explica del todo por la zona donde aparece, cuando hay restricciones de movilidad que se repiten siempre en el mismo sitio, o cuando alguien lleva tiempo tratándose solo el punto que duele sin mirar lo que hay alrededor. El razonamiento sigue siendo clínico y las expectativas, realistas: trabajo sobre movilidad, dolor y función, no sobre supuestos desajustes que habría que corregir de por vida.',
 				sessionTitle: 'Cómo es una sesión de osteopatía',
@@ -480,23 +480,23 @@ export const treatments: Treatment[] = [
 						text: 'Te digo qué es normal notar las siguientes cuarenta y ocho horas y qué haríamos en la próxima cita.'
 					}
 				],
-				forWhomTitle: '¿Qué problemas valoramos con osteopatía?',
+				forWhomTitle: 'Qué problemas trato en consulta',
 				forWhom: [
 					{
 						title: 'Hernias discales',
-						text: 'Abordaje conservador de hernias y protusiones discales dentro de un plan individualizado.'
+						text: 'Tratamiento de hernias y protrusiones discales.'
 					},
 					{
 						title: 'Ciática',
-						text: 'Trabajo sobre el dolor irradiado y las molestias relacionadas con el nervio ciático.'
+						text: 'Alivio del dolor irradiado y problemas del nervio ciático.'
 					},
 					{
 						title: 'Cervicalgias',
-						text: 'Tratamiento de tortícolis, rigidez y dolores en la zona cervical.'
+						text: 'Tratamiento de tortícolis y dolores en la zona cervical.'
 					},
 					{
 						title: 'ATM',
-						text: 'Problemas de la articulación temporomandibular (mandíbula) y tensión asociada.'
+						text: 'Problemas de la articulación temporomandibular (mandíbula).'
 					}
 				],
 				goalsTitle: 'Objetivos del tratamiento osteopático',
@@ -539,12 +539,12 @@ export const treatments: Treatment[] = [
 				label: 'Osteopatia',
 				heroTitle: 'Osteopatia Gipuzkoan',
 				heroSubtitle:
-					'Gorputzaren tratamendu integrala zure oreka eta ongizatea berreskuratzeko',
+					'Eskuzko tratamendua mugikortasuna hobetzeko eta min muskuloeskeletikoa arintzeko',
 				imageAlt: 'Burua eskuekin eutsita eskuzko tratamendu batean',
 				introAlt: 'Osteopatia balorazioa Laguntza Fisioterapian, Urnietan',
 				whatIsTitle: 'Zer da Osteopatia?',
 				whatIsText:
-					'Osteopatia gorputza unitate funtzional gisa hartzen duen eskuzko diziplina terapeutikoa da. Teknika espezifikoen bidez, osasun-egoeran eragina izan dezaketen gorputzeko ehunen mugikortasun-disfuntzioak baloratu eta tratatzen dira.',
+					'Egiturazko osteopatia artikulazioen eta ehunen mugimendua baloratzen duen eskuzko terapia da. Kontsultan mugimendu-murrizketaren edo minaren jatorria identifikatzen dut, eta zure kasura egokitutako eskuzko teknikak aplikatzen ditut.',
 				detailText:
 					'Osteopatia ez da fisioterapiaren alternatiba bat: kasuak hala eskatzen duenean fisioterapiaren barruan erabiltzen dudan begiratzeko eta tratatzeko modu bat da, Egiturazko Osteopatiako Masterraren prestakuntzarekin. Batez ere lagungarria zait mina agertzen den gunearekin bakarrik azaltzen ez denean, mugikortasun-murrizketak beti leku berean errepikatzen direnean, edo norbait denbora luzez min ematen duen puntua bakarrik tratatzen aritu denean inguruan dagoenari begiratu gabe. Arrazoiketa klinikoa da beti, eta itxaropenak errealistak: mugikortasuna, mina eta funtzioa lantzen ditut.',
 				sessionTitle: 'Nolakoa da osteopatia saio bat',
@@ -566,23 +566,23 @@ export const treatments: Treatment[] = [
 						text: 'Hurrengo berrogeita zortzi orduetan zer nabaritzea den normala eta hurrengo hitzorduan zer egingo genukeen azaltzen dizut.'
 					}
 				],
-				forWhomTitle: 'Zer arazo baloratzen ditugu osteopatiarekin?',
+				forWhomTitle: 'Zein arazo tratatzen ditut kontsultan?',
 				forWhom: [
 					{
 						title: 'Disko herniak',
-						text: 'Disko hernien eta protusioen lanketa kontserbadorea, banakako plan baten barruan.'
+						text: 'Disko-hernien eta protrusioen tratamendua.'
 					},
 					{
 						title: 'Ziatika',
-						text: 'Min irradiatuaren eta nerbio ziatikoarekin lotutako ondoezen lanketa.'
+						text: 'Min irradiatua eta ziatika arazoen arintzea.'
 					},
 					{
-						title: 'Zerbikoalgiak',
-						text: 'Tortikolisaren, zurruntasunaren eta lepoaldeko minen tratamendua.'
+						title: 'Zerbikalgiak',
+						text: 'Tortikolis eta zerbikaletako minen tratamendua.'
 					},
 					{
 						title: 'ATM',
-						text: 'Masailezurreko artikulazioaren arazoak (ATM) eta hari lotutako tentsioa.'
+						text: 'Masailezurreko artikulazioaren arazoak (ATM).'
 					}
 				],
 				goalsTitle: 'Osteopatia tratamenduaren helburuak',
@@ -1197,33 +1197,33 @@ export const treatments: Treatment[] = [
 				seoTitle:
 					'Neuromodulación en Urnieta, Gipuzkoa | Laguntza Fisioterapia',
 				seoDescription:
-					'Neuromodulación percutánea ecoguiada en Urnieta con fisioterapeuta colegiado y máster en fisioterapia invasiva. Cerca de Hernani, Andoain y Donostia.',
+					'Neuromodulación percutánea en Urnieta con fisioterapeuta colegiado y máster en fisioterapia invasiva. Cerca de Hernani, Andoain y Donostia.',
 				label: 'Neuromodulación',
 				heroTitle: 'Neuromodulación en Gipuzkoa',
 				heroSubtitle:
-					'Neuromodulación percutánea ecoguiada en Urnieta para modular el dolor y acompañar la recuperación neuromuscular',
+					'Neuromodulación percutánea en Urnieta para modular el dolor y acompañar la recuperación neuromuscular',
 				imageAlt:
 					'Aplicación de neuromodulación percutánea con electroestimulación en Laguntza Fisioterapia, Urnieta',
 				introAlt:
 					'Sala de tratamiento de Laguntza Fisioterapia en Urnieta, Gipuzkoa',
 				whatIsTitle: '¿Qué es la neuromodulación percutánea?',
 				whatIsText:
-					'La neuromodulación percutánea es una técnica de fisioterapia invasiva en la que se aplica una corriente eléctrica suave y controlada a través de una aguja fina, guiada por ecografía musculoesquelética, cerca de un nervio periférico o de un punto motor. Se utiliza para modular la señal de dolor y facilitar el control neuromuscular.',
+					'La neuromodulación percutánea es una técnica de fisioterapia invasiva en la que se aplica una corriente eléctrica suave y controlada a través de una aguja fina cerca de un nervio periférico o de un punto motor. Se utiliza para modular la señal de dolor y facilitar el control neuromuscular.',
 				detailText:
-					'No es un tratamiento aislado ni una solución válida para cualquier caso. La planteo dentro de un plan individualizado que suele combinar terapia manual y ejercicio terapéutico, y solo cuando la valoración clínica y la exploración ecográfica indican que puede encajar contigo. Si prefieres evitar agujas o corriente, elegimos otra alternativa.',
+					'No es un tratamiento aislado ni una solución válida para cualquier caso. La planteo dentro de un plan individualizado que suele combinar terapia manual y ejercicio terapéutico, y solo cuando la valoración clínica indica que puede encajar contigo. Si prefieres evitar agujas o corriente, elegimos otra alternativa.',
 				sessionTitle: 'Cómo es una sesión de neuromodulación',
 				session: [
 					{
 						title: 'Valoración clínica',
-						text: 'Hablamos de tus síntomas, antecedentes y medicación. Exploro el movimiento, la sensibilidad y las estructuras implicadas, apoyándome en la ecografía musculoesquelética.'
+						text: 'Hablamos de tus síntomas, antecedentes y medicación. Exploro el movimiento, la fuerza, la sensibilidad y las estructuras implicadas para identificar qué conviene trabajar.'
 					},
 					{
 						title: 'Explicación y consentimiento',
 						text: 'Te explico paso a paso qué voy a hacer, qué sensación puedes notar con la corriente y qué alternativas existen. Solo aplico la técnica con tu consentimiento.'
 					},
 					{
-						title: 'Aplicación ecoguiada',
-						text: 'Con agujas estériles de un solo uso y control ecográfico, coloco la aguja junto a la estructura diana y aplico una corriente de baja intensidad ajustada a tu tolerancia.'
+						title: 'Aplicación controlada',
+						text: 'Con agujas estériles de un solo uso, coloco la aguja junto a la estructura diana y aplico una corriente de baja intensidad ajustada de forma progresiva a tu tolerancia.'
 					},
 					{
 						title: 'Seguimiento y ejercicio',
@@ -1259,7 +1259,7 @@ export const treatments: Treatment[] = [
 				],
 				safetyTitle: 'Seguridad y contraindicaciones',
 				safety: [
-					'La neuromodulación percutánea es un procedimiento sanitario de fisioterapia invasiva. Soy fisioterapeuta colegiado (COFPV 3618) y cuento con el Máster en Fisioterapia Invasiva, además de ecografía musculoesquelética en consulta para guiar la aplicación.',
+					'La neuromodulación percutánea es un procedimiento sanitario de fisioterapia invasiva. Soy fisioterapeuta colegiado (COFPV 3618) y cuento con el Máster en Fisioterapia Invasiva.',
 					'No está indicada en todas las personas. Avísame si llevas marcapasos u otro dispositivo electrónico implantado, si tomas anticoagulantes, si estás embarazada, si tienes miedo a las agujas, alergia a metales o una infección activa. En esos casos valoramos si conviene o trabajamos con técnicas no invasivas.'
 				],
 				faqTitle: 'Preguntas frecuentes sobre neuromodulación',
@@ -1274,44 +1274,44 @@ export const treatments: Treatment[] = [
 					},
 					{
 						q: '¿En qué se diferencia de la punción seca?',
-						a: 'Aunque ambas emplean una aguja fina, la punción seca actúa sobre puntos gatillo del músculo sin corriente, mientras que la neuromodulación percutánea combina la guía ecográfica con una corriente suave orientada al sistema nervioso periférico.'
+						a: 'Aunque ambas emplean una aguja fina, la punción seca actúa de forma mecánica sobre puntos gatillo del músculo sin corriente, mientras que la neuromodulación percutánea aplica una corriente eléctrica suave orientada al sistema nervioso periférico y al control muscular.'
 					},
 					{
 						q: '¿Dónde se realiza la neuromodulación?',
 						a: 'En la consulta de Laguntza Fisioterapia, en Zubitxo Plaza 3, Urnieta, cerca de Hernani, Andoain, Lasarte-Oria y Donostia. Se atiende con cita previa.'
 					}
 				],
-				card: 'Neuromodulación percutánea ecoguiada para regular el dolor y apoyar el control neuromuscular.'
+				card: 'Neuromodulación percutánea con electroestimulación para regular el dolor y apoyar el control neuromuscular.'
 			},
 			eu: {
 				seoTitle: 'Neuromodulazioa Urnietan, Gipuzkoan | Laguntza Fisioterapia',
 				seoDescription:
-					'Ekografia bidez gidatutako neuromodulazio perkutaneoa Urnietan, fisioterapeuta elkargokide eta fisioterapia inbaditzaileko masterdunarekin. Hernani, Andoain eta Donostiatik gertu.',
+					'Neuromodulazio perkutaneoa Urnietan, fisioterapeuta elkargokide eta fisioterapia inbaditzaileko masterdunarekin. Hernani, Andoain eta Donostiatik gertu.',
 				label: 'Neuromodulazioa',
 				heroTitle: 'Neuromodulazioa Gipuzkoan',
 				heroSubtitle:
-					'Ekografia bidez gidatutako neuromodulazio perkutaneoa Urnietan, mina modulatzeko eta kontrol neuromuskularra lantzeko',
+					'Neuromodulazio perkutaneoa Urnietan, mina modulatzeko eta kontrol neuromuskularra lantzeko',
 				imageAlt:
 					'Neuromodulazio perkutaneoaren aplikazioa elektroestimulazioarekin Laguntza Fisioterapian, Urnietan',
 				introAlt: 'Laguntza Fisioterapiako tratamendu-gela Urnietan, Gipuzkoan',
 				whatIsTitle: 'Zer da neuromodulazio perkutaneoa?',
 				whatIsText:
-					'Neuromodulazio perkutaneoa fisioterapia inbaditzaileko teknika bat da: ekografia muskuloeskeletikoaren laguntzaz, orratz fin baten bidez korronte elektriko leun eta kontrolatu bat aplikatzen da nerbio periferiko baten edo puntu motor baten inguruan. Minaren seinalea modulatzeko eta kontrol neuromuskularra errazteko erabiltzen da.',
+					'Neuromodulazio perkutaneoa fisioterapia inbaditzaileko teknika bat da. Orratz fin baten bidez korronte elektriko leun eta kontrolatu bat aplikatzen da nerbio periferiko baten edo puntu motor baten inguruan, minaren seinalea modulatzeko eta kontrol neuromuskularra errazteko.',
 				detailText:
-					'Ez da tratamendu isolatu bat, ezta kasu guztietarako balio duen aukera ere. Banakako plan baten barruan planteatzen dut, normalean terapia manualarekin eta ariketa terapeutikoarekin uztartuta, eta balorazio klinikoak zein ekografia bidezko azterketak zure kasuan zentzua duela erakusten dutenean bakarrik. Orratzik edo korronterik nahi ez baduzu, beste aukera bat hautatuko dugu.',
+					'Ez da tratamendu isolatu bat, ezta kasu guztietarako balio duen aukera ere. Banakako plan baten barruan planteatzen dut, normalean terapia manualarekin eta ariketa terapeutikoarekin uztartuta, eta balorazio klinikoak zure kasuan zentzua duela erakusten duenean bakarrik. Orratzik edo korronterik nahi ez baduzu, beste aukera bat hautatuko dugu.',
 				sessionTitle: 'Nolakoa da neuromodulazio saio bat',
 				session: [
 					{
 						title: 'Balorazio klinikoa',
-						text: 'Zure sintomez, aurrekariez eta botikez hitz egiten dugu. Mugimendua, sentikortasuna eta inplikatutako egiturak aztertzen ditut, ekografia muskuloeskeletikoaren laguntzaz.'
+						text: 'Zure sintomez, aurrekariez eta botikez hitz egiten dugu. Mugimendua, indarra, sentikortasuna eta inplikatutako egiturak aztertzen ditut, zer lantzea komeni den identifikatzeko.'
 					},
 					{
 						title: 'Azalpena eta baimena',
 						text: 'Urratsez urrats azaltzen dizut zer egingo dudan, korrontearekin zer sentsazio nabari dezakezun eta zer alternatiba dauden. Zure baimenarekin bakarrik aplikatzen dut.'
 					},
 					{
-						title: 'Aplikazio ekogidatua',
-						text: 'Erabilera bakarreko orratz esterilekin eta ekografoaren kontrolpean, orratza egitura egokiaren inguruan jarri eta zure erosotasunera egokitutako intentsitate baxuko korrontea aplikatzen dut.'
+						title: 'Aplikazio kontrolatua',
+						text: 'Erabilera bakarreko orratz esterilekin, orratza egitura egokiaren inguruan jarri eta zure erosotasunera pixkanaka egokitutako intentsitate baxuko korrontea aplikatzen dut.'
 					},
 					{
 						title: 'Jarraipena eta ariketa',
@@ -1347,7 +1347,7 @@ export const treatments: Treatment[] = [
 				],
 				safetyTitle: 'Segurtasuna eta kontraindikazioak',
 				safety: [
-					'Neuromodulazio perkutaneoa fisioterapia inbaditzaileko osasun-prozedura bat da. Fisioterapeuta elkargokidea naiz (COFPV 3618), Fisioterapia Inbaditzaileko Masterra dut, eta kontsultan ekografia muskuloeskeletikoa erabiltzen dut aplikazioa gidatzeko.',
+					'Neuromodulazio perkutaneoa fisioterapia inbaditzaileko osasun-prozedura bat da. Fisioterapeuta elkargokidea naiz (COFPV 3618), eta Fisioterapia Inbaditzaileko Masterra dut.',
 					'Ez da pertsona guztientzat egokia. Esan iezadazu taupada-markagailurik edo beste gailu elektroniko inplantaturik baduzu, antikoagulanteak hartzen badituzu, haurdun bazaude, orratzei beldurra badiezu, metalei alergia baduzu edo infekzio aktiboren bat baduzu. Egoera horietan komeni den baloratuko dugu, edo teknika ez-inbaditzaileekin lan egingo dugu.'
 				],
 				faqTitle: 'Neuromodulazioari buruzko ohiko galderak',
@@ -1362,14 +1362,14 @@ export const treatments: Treatment[] = [
 					},
 					{
 						q: 'Zertan bereizten da puntzio lehorretik?',
-						a: 'Biek orratz fin bat erabiltzen duten arren, puntzio lehorrak muskuluko gatillo-puntuetan lan egiten du korronterik gabe; neuromodulazio perkutaneoak, berriz, ekografia-gida eta nerbio-sistema periferikora bideratutako korronte leun bat uztartzen ditu.'
+						a: 'Biek orratz fin bat erabiltzen duten arren, puntzio lehorrak modu mekanikoan lan egiten du muskuluko gatillo-puntuetan korronterik gabe; neuromodulazio perkutaneoak, berriz, nerbio-sistema periferikora eta muskulu-kontrolera bideratutako korronte elektriko leun bat aplikatzen du.'
 					},
 					{
 						q: 'Non egiten da neuromodulazioa?',
 						a: 'Laguntza Fisioterapiako kontsultan, Urnietako Zubitxo Plaza 3an, Hernani, Andoain, Lasarte-Oria eta Donostiatik gertu. Aldez aurreko hitzorduarekin artatzen da.'
 					}
 				],
-				card: 'Ekografia bidez gidatutako neuromodulazio perkutaneoa, mina modulatzeko eta kontrol neuromuskularra laguntzeko.'
+				card: 'Elektroestimulazio bidezko neuromodulazio perkutaneoa, mina modulatzeko eta kontrol neuromuskularra laguntzeko.'
 			}
 		}
 	}

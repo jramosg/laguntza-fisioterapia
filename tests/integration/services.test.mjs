@@ -147,6 +147,32 @@ test('SpecializedTechniques links to neuromodulacion-gipuzkoa in both locales', 
 	}
 });
 
+test('fisioterapia-gipuzkoa links card 4 to puncion-seca-gipuzkoa instead of looping to /services/', () => {
+	for (const [lang, cardTitle] of [
+		['es', 'Punción Seca'],
+		['eu', 'Puntzio Lehorra']
+	]) {
+		const file = `dist/client/${lang}/services/fisioterapia-gipuzkoa/index.html`;
+		const html = fs.readFileSync(file, 'utf8');
+		const cardPattern = new RegExp(
+			`<a[^>]+href="/${lang}/services/puncion-seca-gipuzkoa/"[^>]*>[\\s\\S]*?${cardTitle}`
+		);
+		assert.match(
+			html,
+			cardPattern,
+			`Expected ${cardTitle} card on ${file} to link to /${lang}/services/puncion-seca-gipuzkoa/`
+		);
+		const loopPattern = new RegExp(
+			`<a[^>]+href="/${lang}/services/"[^>]*>[\\s\\S]{0,400}?${cardTitle}`
+		);
+		assert.doesNotMatch(
+			html,
+			loopPattern,
+			`Did not expect ${cardTitle} card on ${file} to link back to /${lang}/services/`
+		);
+	}
+});
+
 test('src/i18n/ui.ts has no orphaned service page keys', () => {
 	const uiTs = fs.readFileSync('src/i18n/ui.ts', 'utf8');
 	assert.ok(
