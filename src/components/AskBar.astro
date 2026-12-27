@@ -1,29 +1,24 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { home } from '@config/home';
-import { treatments } from '@config/treatments';
 import { WhatsApp } from '@config/company';
 import { getLangFromUrl } from '@i18n/utils';
+import { resolveServiceTreatment } from '@lib/service-booking';
+import { formatBookingMessage } from '@lib/whatsapp-booking';
 
 // The site-wide message bar: the visitor writes what is wrong and WhatsApp
 // opens with their own words. It also owns the behaviour and the base styles
 // of every `[data-ask]` box, including the one in the homepage hero.
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
-const [, section, slug] = Astro.url.pathname.split('/').filter(Boolean);
+const [, section] = Astro.url.pathname.split('/').filter(Boolean);
 
 // Pages that are already a contact form, or legal text, do not need it.
 const hidden = ['contact', 'privacy', 'legal'].includes(section);
 
-// On a service page an empty message still says which service it is about.
-const topic =
-	section === 'services' && slug
-		? (c.services.find(service => service.slug === slug)?.title ??
-			treatments.find(treatment => treatment.slug === slug)?.copy[lang].label)
-		: undefined;
-const fallback = topic
-	? `${c.whatsappMessage.replace(/\.$/, '')}: ${topic.toLowerCase()}.`
-	: c.whatsappMessage;
+// On a service page preserve the treatment context in both empty and typed messages.
+const treatment = resolveServiceTreatment(lang, Astro.url);
+const fallback = formatBookingMessage(lang, treatment);
 ---
 
 {!hidden && (
@@ -38,6 +33,7 @@ const fallback = topic
 			data-ask
 			data-ask-float
 			data-greeting={c.askGreeting}
+			data-treatment={treatment}
 			data-fallback={fallback}
 			data-examples={JSON.stringify(c.askExamples)}
 		>
@@ -66,6 +62,8 @@ const fallback = topic
 )}
 
 <script>
+	import { buildWhatsAppUrl, formatAskBarMessage } from '@lib/whatsapp-booking';
+
 	// Without this script a `[data-ask]` form still works as a plain GET to
 	// wa.me; the floating bar simply stays hidden.
 	const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
@@ -83,12 +81,14 @@ const fallback = topic
 			const input = form.querySelector('input')!;
 			form.addEventListener('submit', event => {
 				event.preventDefault();
-				const text = input.value.trim();
-				const message = text
-					? `${form.dataset.greeting} ${text}`
-					: form.dataset.fallback || '';
+				const message = formatAskBarMessage({
+					greeting: form.dataset.greeting,
+					fallback: form.dataset.fallback,
+					treatment: form.dataset.treatment,
+					text: input.value
+				});
 				window.open(
-					`${form.action}?text=${encodeURIComponent(message)}`,
+					buildWhatsAppUrl(form.action, message),
 					'_blank',
 					'noopener'
 				);
