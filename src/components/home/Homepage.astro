@@ -439,7 +439,7 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 		max-width: none;
 	}
 	:global(.laguntza-home .main-content) {
-		padding-top: 100px;
+		padding-top: var(--lf-header-height);
 	}
 	.home {
 		--ink: var(--lf-text-primary, #263432);
@@ -455,7 +455,7 @@ const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)
 		overflow: clip;
 	}
 	.home section[id] {
-		scroll-margin-top: 120px;
+		scroll-margin-top: calc(var(--lf-header-height) + 20px);
 	}
 	.shell {
 		width: min(100% - 128px, 1312px);
