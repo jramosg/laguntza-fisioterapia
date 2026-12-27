@@ -110,6 +110,112 @@ test('enforces attachment size, extension, filename and count on the server', as
 			false
 		);
 });
+test('validates DOCX attachments via ZIP central directory entries and rejects macros or comment spoofing', async () => {
+	const docxMime =
+		'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+	const makeDocx = (bytes, name = 'report.docx') =>
+		new File([bytes], name, { type: docxMime });
+
+	const validDocx = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' }
+	]);
+	const validWithCommentAndEmbedding = buildZip(
+		[
+			{ name: 'word/document.xml', data: '<w:document/>' },
+			{ name: '[Content_Types].xml', data: '<Types/>' },
+			{ name: 'word/embeddings/oleObject1.bin', data: 'ole' }
+		],
+		'Created by office suite'
+	);
+
+	for (const archive of [validDocx, validWithCommentAndEmbedding]) {
+		assert.equal(
+			(
+				await contactSchema.safeParseAsync({
+					...fixture,
+					attachments: [makeDocx(archive)]
+				})
+			).success,
+			true
+		);
+	}
+
+	const lowerVba = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word/vbaProject.bin', data: 'inert' }
+	]);
+	const upperVba = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word/VBAPROJECT.BIN', data: 'inert' }
+	]);
+	const vbaData = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word/vbaData.xml', data: '<vba/>' }
+	]);
+	const activeX = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word/activeX/activeX1.xml', data: '<ax/>' }
+	]);
+	const renamedBin = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word/macroPayload.bin', data: 'inert' }
+	]);
+	const commentSpoof = buildZip(
+		[{ name: 'inert.txt', data: 'not a docx' }],
+		'[Content_Types].xml word/document.xml'
+	);
+	const payloadSpoof = buildZip([
+		{
+			name: 'inert.txt',
+			data: '[Content_Types].xml word/document.xml'
+		}
+	]);
+	const truncatedZip = validDocx.subarray(0, validDocx.length - 5);
+	const duplicateEocd = Buffer.concat([validDocx, validDocx.subarray(-22)]);
+	const backslashVba = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word\\VBAPROJECT.BIN', data: 'inert' }
+	]);
+	const traversalBin = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word/embeddings/../macro.bin', data: 'inert' }
+	]);
+	const zip64Sentinel = Buffer.from(validDocx);
+	zip64Sentinel.writeUInt16LE(0xffff, zip64Sentinel.length - 12);
+
+	for (const archive of [
+		lowerVba,
+		upperVba,
+		vbaData,
+		activeX,
+		renamedBin,
+		commentSpoof,
+		payloadSpoof,
+		truncatedZip,
+		duplicateEocd,
+		backslashVba,
+		traversalBin,
+		zip64Sentinel
+	]) {
+		assert.equal(
+			(
+				await contactSchema.safeParseAsync({
+					...fixture,
+					attachments: [makeDocx(archive)]
+				})
+			).success,
+			false
+		);
+	}
+});
 test('escapes visitor data in HTML while preserving literal content in plain text', () => {
 	const input = {
 		...fixture,
@@ -236,3 +342,57 @@ test('rate limits per IP, with separate minute and hour budgets', () => {
 	assert.equal(limit.allow('one', 180004), false);
 	assert.equal(limit.allow('one', 3600002), true);
 });
+
+function buildZip(entries, comment = '') {
+	const localParts = [];
+	const centralParts = [];
+	let offset = 0;
+
+	for (const { name, data } of entries) {
+		const nameBuf = Buffer.from(name, 'utf8');
+		const dataBuf = Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8');
+
+		const localHeader = Buffer.alloc(30);
+		localHeader.writeUInt32LE(0x04034b50, 0);
+		localHeader.writeUInt16LE(20, 4);
+		localHeader.writeUInt16LE(0x0800, 6);
+		localHeader.writeUInt16LE(0, 8);
+		localHeader.writeUInt32LE(dataBuf.length, 18);
+		localHeader.writeUInt32LE(dataBuf.length, 22);
+		localHeader.writeUInt16LE(nameBuf.length, 26);
+		localHeader.writeUInt16LE(0, 28);
+
+		localParts.push(localHeader, nameBuf, dataBuf);
+
+		const centralHeader = Buffer.alloc(46);
+		centralHeader.writeUInt32LE(0x02014b50, 0);
+		centralHeader.writeUInt16LE(20, 4);
+		centralHeader.writeUInt16LE(20, 6);
+		centralHeader.writeUInt16LE(0x0800, 8);
+		centralHeader.writeUInt16LE(0, 10);
+		centralHeader.writeUInt32LE(dataBuf.length, 20);
+		centralHeader.writeUInt32LE(dataBuf.length, 24);
+		centralHeader.writeUInt16LE(nameBuf.length, 28);
+		centralHeader.writeUInt16LE(0, 30);
+		centralHeader.writeUInt16LE(0, 32);
+		centralHeader.writeUInt16LE(0, 34);
+		centralHeader.writeUInt32LE(offset, 42);
+
+		centralParts.push(centralHeader, nameBuf);
+		offset += localHeader.length + nameBuf.length + dataBuf.length;
+	}
+
+	const centralDirectory = Buffer.concat(centralParts);
+	const commentBuf = Buffer.from(comment, 'utf8');
+	const eocd = Buffer.alloc(22);
+	eocd.writeUInt32LE(0x06054b50, 0);
+	eocd.writeUInt16LE(0, 4);
+	eocd.writeUInt16LE(0, 6);
+	eocd.writeUInt16LE(entries.length, 8);
+	eocd.writeUInt16LE(entries.length, 10);
+	eocd.writeUInt32LE(centralDirectory.length, 12);
+	eocd.writeUInt32LE(offset, 16);
+	eocd.writeUInt16LE(commentBuf.length, 20);
+
+	return Buffer.concat([...localParts, centralDirectory, eocd, commentBuf]);
+}
