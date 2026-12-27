@@ -152,7 +152,7 @@ export const treatments: Treatment[] = [
 						a: 'Al principio suele ser una vez por semana. En cuanto la cosa se estabiliza espaciamos las citas, porque el objetivo es que dejes de necesitarlas, no que vengas indefinidamente.'
 					}
 				],
-				card: 'Valoración y tratamiento personalizado del dolor, las lesiones y los problemas de movilidad.'
+				card: 'Valoración clínica y tratamiento funcional del dolor, las lesiones y los problemas de movilidad.'
 			},
 			eu: {
 				seoTitle: 'Fisioterapia Urnietan, Gipuzkoan | Laguntza Fisioterapia',
@@ -239,7 +239,7 @@ export const treatments: Treatment[] = [
 						a: 'Hasieran astean behin izaten da normalean. Egoera egonkortzen denean hitzorduak tartekatzen ditugu, helburua behar ez izatea baita, ez mugarik gabe etortzea.'
 					}
 				],
-				card: 'Minaren, lesioen eta mugikortasun arazoen balorazio eta tratamendu pertsonalizatua.'
+				card: 'Minaren, lesioen eta mugikortasun arazoen balorazio klinikoa eta tratamendu funtzionala.'
 			}
 		}
 	},
@@ -691,7 +691,7 @@ export const treatments: Treatment[] = [
 						a: 'Comparando con el punto de partida: cómo haces una tarea, cuánto movimiento o fuerza tienes y cómo toleras la actividad. Tus sensaciones y dificultades también cuentan al revisar los objetivos.'
 					}
 				],
-				card: 'Programas personalizados para recuperar la función tras una lesión, cirugía o actividad deportiva.'
+				card: 'Ejercicio progresivo para recuperar fuerza y función tras una lesión, cirugía o parón físico.'
 			},
 			eu: {
 				seoTitle: 'Errehabilitazioa eta Ariketa Terapeutikoa Urnietan',
@@ -774,7 +774,7 @@ export const treatments: Treatment[] = [
 						a: 'Abiapuntuarekin alderatuz: zeregin bat nola egiten duzun, zenbateko mugimendua edo indarra duzun eta jarduera nola jasaten duzun. Zure sentsazioak eta zailtasunak ere kontuan hartzen ditugu helburuak berrikustean.'
 					}
 				],
-				card: 'Lesio, ebakuntza edo kirol-jardueraren ondoren funtzioa berreskuratzeko programa pertsonalizatuak.'
+				card: 'Lesio, ebakuntza edo geldialdi baten ondoren indarra eta funtzioa berreskuratzeko ariketa progresiboak.'
 			}
 		}
 	},
@@ -799,7 +799,7 @@ export const treatments: Treatment[] = [
 				introAlt: 'Agujas de punción con electroestimulación en una pierna',
 				whatIsTitle: '¿Qué es la punción seca?',
 				whatIsText:
-					'La punción seca es una técnica de fisioterapia invasiva en la que se introduce una aguja muy fina, sin ninguna sustancia, en un punto concreto del músculo. Se utiliza sobre todo en puntos gatillo miofasciales: zonas del músculo sensibles a la presión que pueden estar relacionadas con dolor y con limitación del movimiento.',
+					'La punción seca es una técnica de fisioterapia invasiva en la que se introduce una aguja muy fina, sin ninguna sustancia, en un punto concreto del músculo. Se utiliza sobre todo en puntos gatillo miofasciales, que son zonas del músculo sensibles a la presión relacionadas con el dolor y la limitación del movimiento.',
 				detailText:
 					'No es acupuntura ni un tratamiento aislado. La planteo como una herramienta más dentro de un plan que suele incluir terapia manual y ejercicio, y solo cuando la exploración indica que puede tener sentido en tu caso. Si prefieres no utilizar agujas, buscamos otra opción.',
 				sessionTitle: 'Cómo es una sesión con punción seca',
@@ -833,7 +833,7 @@ export const treatments: Treatment[] = [
 					},
 					{
 						title: 'Sobrecarga deportiva',
-						text: 'En gemelos, isquiotibiales, cuádriceps o glúteos, ajustando el momento al calendario de entrenamientos.'
+						text: 'En gemelos, isquiotibiales, cuádriceps o glúteos. Ajustamos el momento de la aplicación al calendario de entrenamientos.'
 					},
 					{
 						title: 'Cefalea tensional y mandíbula',
@@ -891,7 +891,7 @@ export const treatments: Treatment[] = [
 				introAlt: 'Puntzio-orratzak elektroestimulazioarekin hanka batean',
 				whatIsTitle: 'Zer da puntzio lehorra?',
 				whatIsText:
-					'Puntzio lehorra fisioterapia inbaditzaileko teknika bat da: orratz oso fin bat, inolako substantziarik gabe, muskuluaren puntu jakin batean sartzen da. Batez ere gatillo-puntu miofaszialetan erabiltzen da, hau da, presioarekiko sentikorrak diren eta minarekin edo mugimenduaren mugarekin lotuta egon daitezkeen muskulu-guneetan.',
+					'Puntzio lehorra fisioterapia inbaditzaileko teknika bat da. Orratz oso fin bat, inolako substantziarik gabe, muskuluaren puntu jakin batean sartzen da. Batez ere gatillo-puntu miofaszialetan erabiltzen da, hau da, presioarekiko sentikorrak diren eta minarekin edo mugimenduaren mugarekin lotuta egon daitezkeen muskulu-guneetan.',
 				detailText:
 					'Ez da akupuntura, ezta tratamendu isolatu bat ere. Plan baten barruko tresna bat gehiago da niretzat, normalean terapia manualarekin eta ariketarekin batera, eta azterketak zure kasuan zentzua izan dezakeela adierazten duenean bakarrik erabiltzen dut. Orratzik nahi ez baduzu, beste aukera bat bilatuko dugu.',
 				sessionTitle: 'Nolakoa da puntzio lehorreko saio bat',
@@ -925,7 +925,7 @@ export const treatments: Treatment[] = [
 					},
 					{
 						title: 'Kirol-gainkarga',
-						text: 'Bikietan, iskiotibialetan, kuadrizepsean edo gluteoetan, unea entrenamendu-egutegira egokituz.'
+						text: 'Bikietan, iskiotibialetan, kuadrizepsean edo gluteoetan. Aplikazioaren unea entrenamendu-egutegira egokitzen dugu.'
 					},
 					{
 						title: 'Tentsio-buruko mina eta masailezurra',
@@ -993,9 +993,9 @@ export const treatments: Treatment[] = [
 				introAlt: 'Ejercicio de tobillo con banda elástica',
 				whatIsTitle: '¿Qué es la fisioterapia deportiva?',
 				whatIsText:
-					'La fisioterapia deportiva se ocupa de las lesiones y molestias relacionadas con el deporte y la actividad física: desde una sobrecarga o un esguince hasta la recuperación después de una operación. El objetivo no es solo que deje de doler, sino que puedas volver a entrenar o competir con confianza.',
+					'La fisioterapia deportiva se ocupa de las lesiones y molestias relacionadas con el deporte y la actividad física, como sobrecargas, esguinces o la recuperación después de una operación. El objetivo es aliviar el dolor y ayudarte a volver a entrenar o competir con confianza.',
 				detailText:
-					'Trabajo como fisioterapeuta del equipo sénior del Deusto FC y tengo un máster en readaptación deportiva. Eso me permite acompañarte en todo el recorrido: la valoración de la lesión, el tratamiento en camilla cuando hace falta y, sobre todo, la progresión de carga hasta tu deporte. Da igual que corras, juegues a fútbol o a pelota, vayas al monte o hagas CrossFit.',
+					'Trabajo como fisioterapeuta del equipo sénior del Deusto FC y tengo un máster en readaptación deportiva. Eso me permite acompañarte en la valoración de la lesión, el tratamiento en camilla cuando hace falta y la progresión de carga hasta tu deporte. Da igual que corras, juegues a fútbol o a pelota, vayas al monte o hagas CrossFit.',
 				sessionTitle: 'Cómo trabajamos una lesión deportiva',
 				session: [
 					{
@@ -1051,7 +1051,7 @@ export const treatments: Treatment[] = [
 				faq: [
 					{
 						q: '¿Tengo que dejar de entrenar?',
-						a: 'No necesariamente. En muchos casos se puede seguir con parte de la actividad, adaptando la carga. Lo decidimos tras la valoración y lo revisamos según evolucionas.'
+						a: 'No necesariamente. En muchos casos puedes seguir con parte de la actividad si adaptamos la carga. Lo decidimos tras la valoración y lo revisamos según evolucionas.'
 					},
 					{
 						q: '¿Cuándo debo ir al fisio tras una lesión?',
@@ -1059,7 +1059,7 @@ export const treatments: Treatment[] = [
 					},
 					{
 						q: '¿Atiendes solo a deportistas federados?',
-						a: 'No. Atiendo a cualquier persona activa: quien compite, quien sale a correr o al monte los fines de semana y quien quiere empezar a moverse sin lesionarse.'
+						a: 'No. Atiendo a cualquier persona activa, tanto si compite como si sale a correr o al monte los fines de semana o quiere empezar a moverse sin lesionarse.'
 					},
 					{
 						q: '¿Cuánto tardaré en volver?',
@@ -1085,9 +1085,9 @@ export const treatments: Treatment[] = [
 				introAlt: 'Orkatilako ariketa banda elastikoarekin',
 				whatIsTitle: 'Zer da kirol-fisioterapia?',
 				whatIsText:
-					'Kirol-fisioterapiak kirolarekin eta jarduera fisikoarekin lotutako lesioak eta ondoezak lantzen ditu: gainkarga edo bihurritu batetik hasi eta ebakuntza baten ondorengo errekuperazioraino. Helburua ez da mina kentzea bakarrik, baizik eta berriro konfiantzaz entrenatu edo lehiatu ahal izatea.',
+					'Kirol-fisioterapiak kirolarekin eta jarduera fisikoarekin lotutako lesioak eta ondoezak lantzen ditu, hala nola gainkargak, bihurrituak eta ebakuntza baten ondorengo errekuperazioa. Helburua mina arintzea eta konfiantzaz entrenatzera edo lehiatzera itzultzen laguntzea da.',
 				detailText:
-					'Deusto FCko senior taldeko fisioterapeuta naiz, eta kirol-erreadaptazioko masterra dut. Horri esker, bide osoan lagun zaitzaket: lesioaren balorazioan, behar denean ohatilako tratamenduan eta, batez ere, zure kirolera iritsi arteko karga-progresioan. Berdin dio korrika egiten duzun, futbolean edo pilotan jokatzen duzun, mendira joaten zaren edo CrossFit egiten duzun.',
+					'Deusto FCko senior taldeko fisioterapeuta naiz, eta kirol-erreadaptazioko masterra dut. Horri esker, lesioaren balorazioan, behar denean ohatilako tratamenduan eta zure kirolera iritsi arteko karga-progresioan lagun zaitzaket. Berdin dio korrika egiten duzun, futbolean edo pilotan jokatzen duzun, mendira joaten zaren edo CrossFit egiten duzun.',
 				sessionTitle: 'Nola lantzen dugu kirol-lesio bat',
 				session: [
 					{
@@ -1143,7 +1143,7 @@ export const treatments: Treatment[] = [
 				faq: [
 					{
 						q: 'Entrenatzeari utzi behar diot?',
-						a: 'Ez nahitaez. Kasu askotan jardueraren zati batekin jarrai daiteke, karga egokituz. Balorazioaren ondoren erabakiko dugu, eta zure bilakaeraren arabera berrikusiko dugu.'
+						a: 'Ez nahitaez. Kasu askotan jardueraren zati batekin jarrai dezakezu karga egokitzen badugu. Balorazioaren ondoren erabakiko dugu, eta zure bilakaeraren arabera berrikusiko dugu.'
 					},
 					{
 						q: 'Noiz joan behar dut fisioterapeutarengana lesio baten ondoren?',
@@ -1151,7 +1151,7 @@ export const treatments: Treatment[] = [
 					},
 					{
 						q: 'Kirolari federatuak bakarrik artatzen dituzu?',
-						a: 'Ez. Pertsona aktibo oro artatzen dut: lehiatzen dena, asteburuetan korrika edo mendira ateratzen dena eta lesionatu gabe mugitzen hasi nahi duena.'
+						a: 'Ez. Pertsona oro artatzen dut. Lehiaketetan aritzen dena, asteburuetan korrika edo mendira ateratzen dena, lesionatu gabe mugitzen hasi nahi duena...'
 					},
 					{
 						q: 'Zenbat denbora beharko dut itzultzeko?',
