@@ -14,14 +14,20 @@ const {
 	imageLayout = 'wide',
 	showImageCaption = true,
 	eyebrow,
+	kicker,
 	service,
 	book = true,
+	bookLabel,
+	bookingUrl: customBookingUrl,
 	compact = false
 } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
-const isService = Astro.url.pathname.split('/').filter(Boolean).length > 2;
-const section = Astro.url.pathname.split('/').filter(Boolean)[1];
+const segments = Astro.url.pathname.split('/').filter(Boolean);
+const isNested = segments.length > 2;
+const section = segments[1];
+const isZone = isNested && section === 'zona';
+const isService = isNested && section === 'services';
 const pageLabel =
 	c.services.find(service => Astro.url.pathname.includes(service.slug))
 		?.title ||
@@ -30,7 +36,8 @@ const pageLabel =
 			services: c.nav[0],
 			about: c.nav[1],
 			consulta: c.nav[2],
-			contact: c.nav[3]
+			contact: c.nav[3],
+			zona: lang === 'eu' ? 'Eremuak' : 'Zonas'
 		} as Record<string, string>
 	)[section] ||
 	c.nav[0];
@@ -41,18 +48,28 @@ const mobile = imageMobile
 			format: 'webp'
 		})
 	: null;
+const isSplitLayout = imageLayout === 'portrait' || imageLayout === 'split';
 const maxImageWidth = image
-	? Math.min(image.width, imageLayout === 'portrait' ? 1600 : 2880)
+	? Math.min(image.width, isSplitLayout ? 1600 : 2880)
 	: 0;
 const imageWidths = [640, 960, 1280, 1600, 1920, 2560].filter(
 	width => width < maxImageWidth
 );
 if (maxImageWidth) imageWidths.push(maxImageWidth);
-const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
+const bookingUrl =
+	customBookingUrl ?? getServiceBookingUrl(lang, service ?? Astro.url);
 ---
 
 <section {id} class:list={['ed-hero', { 'ed-hero--compact': compact }]}>
-	<div class:list={['ed-shell', { 'hero-split': imageLayout === 'portrait' }]}>
+	<div
+		class:list={[
+			'ed-shell',
+			{
+				'hero-split': isSplitLayout,
+				'hero-split--landscape': imageLayout === 'split'
+			}
+		]}
+	>
 		<nav
 			class="hero-breadcrumb"
 			aria-label={lang === 'eu' ? 'Nabigazio bidea' : 'Ruta de navegación'}
@@ -61,10 +78,16 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 			<span>/</span>
 			{isService && (
 				<>
-					<>
-						<a href={`/${lang}/services/`}>{c.nav[0]}</a>
-						<span>/</span>
-					</>
+					<a href={`/${lang}/services/`}>{c.nav[0]}</a>
+					<span>/</span>
+				</>
+			)}
+			{isZone && (
+				<>
+					<a href={`/${lang}/#visit-title`}>
+						{lang === 'eu' ? 'Eremuak' : 'Zonas'}
+					</a>
+					<span>/</span>
 				</>
 			)}
 			<span>{eyebrow || pageLabel}</span>
@@ -72,9 +95,10 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 		<div class="hero-type">
 			<div>
 				<p class="ed-kicker">
-					{lang === 'eu'
-						? 'FISIOTERAPIA · URNIETA, GIPUZKOA'
-						: 'FISIOTERAPIA · URNIETA, GIPUZKOA'}
+					{kicker ||
+						(lang === 'eu'
+							? 'FISIOTERAPIA · URNIETA, GIPUZKOA'
+							: 'FISIOTERAPIA · URNIETA, GIPUZKOA')}
 				</p>
 				<slot name="title" />
 			</div>
@@ -88,7 +112,7 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					{c.book}
+					{bookLabel || c.book}
 					<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 				</a>}
 				<slot name="chips" />
@@ -96,7 +120,7 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 		</div>
 		{image && <figure
 			class="hero-photo"
-			data-parallax={imageLayout === 'portrait' ? undefined : ''}
+			data-parallax={isSplitLayout ? undefined : ''}
 		>
 			<>
 				<picture>
@@ -111,7 +135,9 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 						sizes={
 							imageLayout === 'portrait'
 								? '(max-width:760px) calc(100vw - 48px), (max-width:1100px) 42vw, 480px'
-								: '(max-width:760px) calc(100vw - 48px), (max-width:1440px) calc(100vw - 128px), 1312px'
+								: imageLayout === 'split'
+									? '(max-width:760px) calc(100vw - 48px), (max-width:1100px) 48vw, 600px'
+									: '(max-width:760px) calc(100vw - 48px), (max-width:1440px) calc(100vw - 128px), 1312px'
 						}
 						style={`--hero-pos:${imagePosition};--hero-pos-m:${imageMobilePosition || imagePosition}`}
 					/>
@@ -241,6 +267,21 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 		justify-self: end;
 		border-radius: 100px 22px 22px 22px;
 	}
+	.hero-split--landscape {
+		align-items: center;
+	}
+	.hero-split--landscape .hero-type {
+		padding-top: 0;
+	}
+	.hero-split--landscape .hero-aside {
+		max-width: 540px;
+	}
+	.hero-split--landscape .hero-photo {
+		max-width: 600px;
+		aspect-ratio: 4 / 3;
+		border-radius: 24px;
+		border: 1px solid var(--lf-line);
+	}
 	@media (min-width: 1600px) {
 		.hero-photo {
 			height: 440px;
@@ -271,6 +312,10 @@ const bookingUrl = getServiceBookingUrl(lang, service ?? Astro.url);
 			aspect-ratio: 2 / 3;
 			margin-top: 32px;
 			border-top-left-radius: 70px;
+		}
+		.hero-split--landscape .hero-photo {
+			aspect-ratio: 4 / 3;
+			border-radius: 20px;
 		}
 		.ed-hero {
 			padding-top: 16px;

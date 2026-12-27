@@ -3,6 +3,7 @@ import BrandLogo from '@images/logos/logo-white-horizontal.svg';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl } from '@i18n/utils';
 import { home } from '@config/home';
+import { MUNICIPALITIES } from '@config/locations';
 import { Address, Phone, WhatsApp, Email } from '@config/company';
 import ThemeSwitcher from '@components/theme-switcher/ThemeSwitcher.astro';
 
@@ -72,6 +73,17 @@ const webCreditUrl =
 			</a>
 		</nav>
 	</div>
+	<nav
+		class="footer-zones"
+		aria-label={lang === 'eu' ? 'Inguruko herriak' : 'Zonas cercanas'}
+	>
+		<span class="footer-zones-label">
+			{lang === 'eu' ? 'Inguruko herriak:' : 'Zonas cercanas:'}
+		</span>
+		{MUNICIPALITIES.map(m => <a href={`/${lang}/zona/${m.slug}/`}>
+			{m.copy[lang].shortName}
+		</a>)}
+	</nav>
 	<div class="footer-bottom">
 		<span>© {new Date().getFullYear()} Laguntza Fisioterapia</span>
 		<span>{c.languages}</span>
@@ -168,6 +180,24 @@ const webCreditUrl =
 	.footer-email span {
 		min-width: 0;
 		overflow-wrap: anywhere;
+	}
+	.footer-zones {
+		border-top: 1px solid #ffffff1a;
+		padding-block: 14px;
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 6px 20px;
+	}
+	.footer-zones-label {
+		font-size: 10px;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: #bdd0d5;
+	}
+	.footer-zones a {
+		font-size: 12px;
+		color: #d7ddda;
 	}
 	.footer-bottom {
 		border-top: 1px solid #ffffff24;
