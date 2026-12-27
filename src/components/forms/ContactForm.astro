@@ -1,39 +1,9 @@
 ---
-import { actions, isInputError } from 'astro:actions';
 import { Icon } from 'astro-icon/components';
 import { Phone, WhatsApp } from '@config/company';
 import { getLangFromUrl } from '@i18n/utils';
-import {
-	getContactErrorMessages,
-	getContactSuccessMessage
-} from '@lib/contact';
 const lang = getLangFromUrl(Astro.url);
 const eu = lang === 'eu';
-const actionResult = Astro.getActionResult(actions.contact);
-const actionError = actionResult?.error;
-const inputError = actionError ? isInputError(actionError) : false;
-const isAttachmentInputError = Boolean(
-	actionError &&
-	isInputError(actionError) &&
-	(actionError.fields.attachments?.length ||
-		actionError.issues.some(issue => issue.path[0] === 'attachments'))
-);
-const initialError = actionError
-	? getContactErrorMessages(lang, {
-			code: actionError.code,
-			isInputError: inputError,
-			isAttachmentInputError
-		})
-	: undefined;
-const initialStatus = actionResult?.data
-	? {
-			message: getContactSuccessMessage(lang, actionResult.data.delivered),
-			error: false
-		}
-	: initialError
-		? { message: initialError.status, error: true }
-		: undefined;
-const initialAttachmentError = initialError?.attachment ?? '';
 ---
 
 <laguntza-contact data-lang={lang}>
@@ -50,12 +20,7 @@ const initialAttachmentError = initialError?.attachment ?? '';
 				: 'Déjame tus datos y me pondré en contacto contigo.'}
 		</p>
 	</div>
-	<form
-		id="contactForm"
-		method="post"
-		action={actions.contact}
-		enctype="multipart/form-data"
-	>
+	<form id="contactForm">
 		<input type="hidden" name="lang" value={lang} />
 		<div class="contact-trap" aria-hidden="true">
 			<label for="contact-website">Website</label>
@@ -161,8 +126,8 @@ const initialAttachmentError = initialError?.attachment ?? '';
 				<span>JPG, PNG, PDF, DOC, DOCX, TXT</span>
 				<span>
 					{eu
-						? '3 fitxategi gehienez · 10 MB bakoitzeko · 15 MB guztira'
-						: 'Hasta 3 archivos · 10 MB por archivo · 15 MB en total'}
+						? '3 fitxategi gehienez · 10 MiB bakoitzeko · 15 MiB guztira'
+						: 'Hasta 3 archivos · 10 MiB por archivo · 15 MiB en total'}
 				</span>
 			</div>
 			<ul
@@ -172,14 +137,7 @@ const initialAttachmentError = initialError?.attachment ?? '';
 				hidden
 			></ul>
 			<p class="attachment-count" data-attachment-count role="status"></p>
-			<p
-				id="attachment-error"
-				class="attachment-error"
-				role="alert"
-				hidden={!initialAttachmentError}
-			>
-				{initialAttachmentError}
-			</p>
+			<p id="attachment-error" class="attachment-error" role="alert" hidden></p>
 			<template data-attachment-template>
 				<li class="attachment-file">
 					<span class="attachment-file-icon">
@@ -243,17 +201,10 @@ const initialAttachmentError = initialError?.attachment ?? '';
 		role="status"
 		aria-live="polite"
 		tabindex="-1"
-		data-error={initialStatus?.error ? '' : undefined}
-		hidden={!initialStatus}
+		hidden
 	>
-		<p class="form-status-message" data-status-message>
-			{initialStatus?.message ?? ''}
-		</p>
-		<div
-			class="form-status-fallbacks"
-			data-status-fallbacks
-			hidden={!initialStatus?.error}
-		>
+		<p class="form-status-message" data-status-message></p>
+		<div class="form-status-fallbacks" data-status-fallbacks hidden>
 			<a href={WhatsApp.url} target="_blank" rel="noopener noreferrer">
 				WhatsApp ({WhatsApp.name})
 			</a>
@@ -275,8 +226,8 @@ const initialAttachmentError = initialError?.attachment ?? '';
 		<div class="form-noscript">
 			<p>
 				{eu
-					? 'JavaScript gabe ere bidal dezakezu formularioa, edo nahiago baduzu zuzenean jarri harremanetan:'
-					: 'Puedes enviar el formulario sin JavaScript o, si lo prefieres, contactar directamente:'}
+					? 'Formularioak JavaScript behar du. Zuzenean jar zaitezke harremanetan:'
+					: 'El formulario necesita JavaScript. Puedes contactar directamente:'}
 			</p>
 			<div class="form-status-fallbacks">
 				<a href={WhatsApp.url} target="_blank" rel="noopener noreferrer">

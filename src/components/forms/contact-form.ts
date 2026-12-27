@@ -42,11 +42,11 @@ class LaguntzaContact extends HTMLElement {
 		const count = this.querySelector<HTMLElement>('[data-attachment-count]');
 		const fileError = this.querySelector<HTMLElement>('.attachment-error');
 		const formatSize = (size: number) => {
-			const mb = size >= 1024 ** 2;
-			const value = mb ? size / 1024 ** 2 : Math.max(1, size / 1024);
+			const mib = size >= 1024 ** 2;
+			const value = mib ? size / 1024 ** 2 : Math.max(1, size / 1024);
 			return `${new Intl.NumberFormat(eu ? 'eu' : 'es', {
-				maximumFractionDigits: mb ? 1 : 0
-			}).format(value)} ${mb ? 'MB' : 'KB'}`;
+				maximumFractionDigits: mib ? 1 : 0
+			}).format(value)} ${mib ? 'MiB' : 'KiB'}`;
 		};
 		const showFileError = (message = '') => {
 			if (!fileError || !picker) return;
@@ -97,8 +97,8 @@ class LaguntzaContact extends HTMLElement {
 				if (file.size > maxAttachmentSize) {
 					showFileError(
 						eu
-							? `«${file.name}» fitxategiak 10 MB baino gehiago ditu. Aukeratu txikiago bat.`
-							: `«${file.name}» supera los 10 MB. Elige un archivo más pequeño.`
+							? `«${file.name}» fitxategiak 10 MiB baino gehiago ditu. Aukeratu txikiago bat.`
+							: `«${file.name}» supera los 10 MiB. Elige un archivo más pequeño.`
 					);
 					return;
 				}
@@ -134,8 +134,8 @@ class LaguntzaContact extends HTMLElement {
 			) {
 				showFileError(
 					eu
-						? 'Fitxategiek ezin dute 15 MB baino gehiago izan guztira. Kendu bat edo aukeratu txikiagoak.'
-						: 'Los archivos superan los 15 MB en total. Quita alguno o elige archivos más pequeños.'
+						? 'Fitxategiek ezin dute 15 MiB baino gehiago izan guztira. Kendu bat edo aukeratu txikiagoak.'
+						: 'Los archivos superan los 15 MiB en total. Quita alguno o elige archivos más pequeños.'
 				);
 				return;
 			}
@@ -225,8 +225,8 @@ class LaguntzaContact extends HTMLElement {
 				) {
 					showStatus(
 						eu
-							? 'Erantsi gehienez 3 JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi: 10 MB gehienez bakoitzeko eta 15 MB guztira. Egiaztatu fitxategien formatua ere.'
-							: 'Adjunta hasta 3 archivos JPG, PNG, PDF, DOC, DOCX o TXT: 10 MB por archivo y 15 MB en total. Comprueba también el formato de los archivos.',
+							? 'Erantsi gehienez 3 JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi: 10 MiB gehienez bakoitzeko eta 15 MiB guztira. Egiaztatu fitxategien formatua ere.'
+							: 'Adjunta hasta 3 archivos JPG, PNG, PDF, DOC, DOCX o TXT: 10 MiB por archivo y 15 MiB en total. Comprueba también el formato de los archivos.',
 						true
 					);
 					return;

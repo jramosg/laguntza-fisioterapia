@@ -1,75 +1,28 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { once } from 'node:events';
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { after, before, test } from 'node:test';
-import { setTimeout as delay } from 'node:timers/promises';
+import test from 'node:test';
 
 const distClient = path.resolve('dist/client');
-const base = 'http://127.0.0.1:4397';
-let server;
-let logs = '';
-
-before(async () => {
-	const runtimeEnv = {
-		...process.env,
-		NODE_ENV: 'production',
-		HOST: '127.0.0.1',
-		PORT: '4397',
-		EMAIL_ENABLED: 'false'
-	};
-	delete runtimeEnv.NODE_TEST_CONTEXT;
-	server = spawn(process.execPath, ['dist/server/entry.mjs'], {
-		env: runtimeEnv,
-		stdio: ['ignore', 'pipe', 'pipe']
-	});
-	server.stdout.on('data', data => {
-		logs += data;
-	});
-	server.stderr.on('data', data => {
-		logs += data;
-	});
-	for (let attempt = 0; attempt < 100; attempt++) {
-		if (server.exitCode !== null) throw new Error(logs);
-		try {
-			const response = await fetch(`${base}/health/`, {
-				signal: AbortSignal.timeout(1000),
-				headers: { Connection: 'close' }
-			});
-			if (response.status === 200) return;
-		} catch (error) {
-			if (attempt === 99) logs += String(error);
-			await delay(100);
-		}
-	}
-	throw new Error(`Runtime did not start: ${logs}`);
-});
-
-after(async () => {
-	if (!server || server.exitCode !== null) return;
-	server.kill('SIGTERM');
-	await once(server, 'exit');
-});
 
 for (const lang of ['es', 'eu']) {
-	test(`/${lang}/contact/ omits inlined Leaflet CSS and defers the Leaflet JS bundle`, async () => {
-		const response = await fetch(`${base}/${lang}/contact/`);
-		assert.equal(response.status, 200, `/${lang}/contact/ should return 200`);
+	test(`${lang}/contact/index.html omits inlined Leaflet CSS and defers the Leaflet JS bundle`, () => {
+		const htmlPath = path.join(distClient, lang, 'contact', 'index.html');
+		assert.equal(existsSync(htmlPath), true, `${htmlPath} should exist`);
 
-		const html = await response.text();
+		const html = readFileSync(htmlPath, 'utf8');
 		assert.match(html, /<leaflet-map\b/);
 
 		// Ensure Leaflet CSS rules are not inlined into the initial contact HTML.
 		assert.equal(
 			html.includes('.leaflet-pane'),
 			false,
-			`/${lang}/contact/ should not inline .leaflet-pane rules`
+			`${lang}/contact/index.html should not inline .leaflet-pane rules`
 		);
 		assert.equal(
 			html.includes('.leaflet-tile-pane'),
 			false,
-			`/${lang}/contact/ should not inline .leaflet-tile-pane rules`
+			`${lang}/contact/index.html should not inline .leaflet-tile-pane rules`
 		);
 
 		const scriptSrcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(
@@ -93,7 +46,7 @@ for (const lang of ['es', 'eu']) {
 
 		assert.ok(
 			leafletLoaderScript,
-			`/${lang}/contact/ should reference the LeafletMap loader script`
+			`${lang}/contact/index.html should reference the LeafletMap loader script`
 		);
 		// Baseline LeafletMap eager bundle was 149,994 bytes; the lazy loader should be tiny.
 		assert.ok(

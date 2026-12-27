@@ -56,8 +56,8 @@ export function getContactErrorMessages(
 	if (error.isAttachmentInputError) {
 		return {
 			attachment: eu
-				? 'Erantsitako fitxategietako batek ez du baliozko formatua edo edukia. Erabili gehienez 3 JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi (10 MB bakoitzeko, 15 MB guztira).'
-				: 'Alguno de los archivos adjuntos no tiene un formato o contenido válido. Usa hasta 3 archivos JPG, PNG, PDF, DOC, DOCX o TXT (10 MB por archivo, 15 MB en total).',
+				? 'Erantsitako fitxategietako batek ez du baliozko formatua edo edukia. Erabili gehienez 3 JPG, PNG, PDF, DOC, DOCX edo TXT fitxategi (10 MiB bakoitzeko, 15 MiB guztira).'
+				: 'Alguno de los archivos adjuntos no tiene un formato o contenido válido. Usa hasta 3 archivos JPG, PNG, PDF, DOC, DOCX o TXT (10 MiB por archivo, 15 MiB en total).',
 			status: eu
 				? 'Ezin izan dira erantsitako fitxategiak baliozkotu. Egiaztatu formatua eta tamaina, edo jarri harremanetan WhatsApp edo telefono bidez.'
 				: 'No se han podido validar los archivos adjuntos. Comprueba su formato y tamaño, o contáctame por WhatsApp o teléfono.'
@@ -67,11 +67,11 @@ export function getContactErrorMessages(
 		case 'CONTENT_TOO_LARGE':
 			return {
 				attachment: eu
-					? 'Fitxategiek gehieneko tamaina gainditzen dute (15 MB guztira). Kendu bat edo aukeratu txikiagoak.'
-					: 'Los archivos superan el tamaño máximo permitido (15 MB en total). Quita alguno o elige archivos más pequeños.',
+					? 'Fitxategiek gehieneko tamaina gainditzen dute (15 MiB guztira). Kendu bat edo aukeratu txikiagoak.'
+					: 'Los archivos superan el tamaño máximo permitido (15 MiB en total). Quita alguno o elige archivos más pequeños.',
 				status: eu
-					? 'Bidalketak gehieneko tamaina gainditzen du (15 MB guztira). Kendu fitxategiren bat edo aukeratu txikiagoak, edo jarri harremanetan WhatsApp edo telefono bidez.'
-					: 'El envío supera el tamaño máximo permitido (15 MB en total). Quita algún archivo o elige archivos más pequeños, o contáctame por WhatsApp o teléfono.'
+					? 'Bidalketak gehieneko tamaina gainditzen du (15 MiB guztira). Kendu fitxategiren bat edo aukeratu txikiagoak, edo jarri harremanetan WhatsApp edo telefono bidez.'
+					: 'El envío supera el tamaño máximo permitido (15 MiB en total). Quita algún archivo o elige archivos más pequeños, o contáctame por WhatsApp o teléfono.'
 			};
 		case 'TOO_MANY_REQUESTS':
 			return {

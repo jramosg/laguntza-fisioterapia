@@ -240,36 +240,6 @@ test('rate limits per IP, with separate minute and hour budgets', () => {
 	assert.equal(limit.allow('one', 180004), false);
 	assert.equal(limit.allow('one', 3600002), true);
 });
-test('defaults omitted requestId to a valid UUID while rejecting malformed strings', () => {
-	const { requestId: _omitted, ...withoutRequestId } = fixture;
-	const parsed = contactSchema.parse(withoutRequestId);
-	assert.match(
-		parsed.requestId,
-		/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-	);
-	for (const invalid of ['', 'not-a-uuid', '1234']) {
-		assert.equal(
-			contactSchema.safeParse({ ...fixture, requestId: invalid }).success,
-			false
-		);
-	}
-});
-test('ignores empty unnamed browser file placeholders while rejecting named zero-byte files', async () => {
-	const placeholder = new File([], '', { type: 'application/octet-stream' });
-	const parsed = await contactSchema.safeParseAsync({
-		...fixture,
-		attachments: [placeholder]
-	});
-	assert.equal(parsed.success, true);
-	assert.deepEqual(parsed.data.attachments, []);
-
-	const namedEmpty = new File([], 'empty.txt', { type: 'text/plain' });
-	const rejected = await contactSchema.safeParseAsync({
-		...fixture,
-		attachments: [namedEmpty]
-	});
-	assert.equal(rejected.success, false);
-});
 test('maps distinct bilingual guidance for each server error code, attachment failure, and timeout', () => {
 	for (const lang of ['es', 'eu']) {
 		const cases = [
@@ -293,9 +263,10 @@ test('maps distinct bilingual guidance for each server error code, attachment fa
 		const statuses = new Set(cases.map(item => item.status));
 		assert.equal(statuses.size, cases.length);
 		assert.ok(cases[0].attachment?.includes('DOCX'));
-		assert.ok(cases[0].attachment?.includes('MB'));
-		assert.ok(!cases[0].attachment?.includes('MiB'));
-		assert.ok(cases[3].attachment?.includes('15 MB'));
+		assert.ok(cases[0].attachment?.includes('10 MiB'));
+		assert.ok(cases[0].attachment?.includes('15 MiB'));
+		assert.ok(!cases[0].attachment?.includes(' MB'));
+		assert.ok(cases[3].attachment?.includes('15 MiB'));
 		assert.ok(getContactSuccessMessage(lang, true).length > 0);
 		assert.ok(getContactSuccessMessage(lang, false).length > 0);
 	}

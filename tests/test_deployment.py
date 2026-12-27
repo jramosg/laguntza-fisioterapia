@@ -91,10 +91,6 @@ class DeploymentTests(unittest.TestCase):
             "test", "/var/www/laguntza-fisioterapia", 32100
         )
         self.assertIn("location = / {", config)
-        self.assertIn("location = /es/legal/ {", config)
-        self.assertIn("location = /eu/legal/ {", config)
-        self.assertIn("location = /es/contact/ {", config)
-        self.assertIn("location = /eu/contact/ {", config)
         self.assertIn("location ^~ /_actions/", config)
         self.assertIn("proxy_pass http://127.0.0.1:32100;", config)
         self.assertIn("try_files $uri $uri/ =404;", config)

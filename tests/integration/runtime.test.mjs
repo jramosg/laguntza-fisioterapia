@@ -314,7 +314,7 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
-test('contact pages render POST form, clickable WhatsApp and tel fallback links, and MB units without MiB or KiB', async () => {
+test('static contact pages keep MiB units and render clickable WhatsApp and tel fallback links', async () => {
 	const { readFileSync } = await import('node:fs');
 	const sitemap = readFileSync('dist/client/sitemap-0.xml', 'utf8');
 	for (const lang of ['es', 'eu']) {
@@ -322,18 +322,13 @@ test('contact pages render POST form, clickable WhatsApp and tel fallback links,
 			sitemap.includes(`https://laguntzafisioterapia.com/${lang}/contact/`),
 			`Expected /${lang}/contact/ in sitemap-0.xml`
 		);
-		const response = await fetch(`${base}/${lang}/contact/`);
-		assert.equal(response.status, 200);
-		assert.match(response.headers.get('cache-control'), /private.*no-store/);
-		const html = await response.text();
-		assert.match(
-			html,
-			/<form[^>]+id="contactForm"[^>]+method="post"[^>]+action="\?_action=contact"[^>]+enctype="multipart\/form-data"/
-		);
-		assert.ok(html.includes('10 MB'));
-		assert.ok(html.includes('15 MB'));
-		assert.ok(!html.includes('MiB'));
-		assert.ok(!html.includes('KiB'));
+		const html = readFileSync(`dist/client/${lang}/contact/index.html`, 'utf8');
+		assert.match(html, /<form[^>]+id="contactForm"/);
+		assert.ok(!html.includes('action="?_action=contact"'));
+		assert.ok(html.includes('10 MiB'));
+		assert.ok(html.includes('15 MiB'));
+		assert.ok(!html.includes('10 MB'));
+		assert.ok(!html.includes('15 MB'));
 		assert.ok(html.includes('data-status-message'));
 		assert.ok(html.includes('data-status-fallbacks'));
 		const noscriptMatch = html.match(/<noscript>[\s\S]*?<\/noscript>/);
@@ -349,54 +344,6 @@ test('contact pages render POST form, clickable WhatsApp and tel fallback links,
 			);
 		}
 	}
-});
-
-test('no-JS POST to contact page succeeds without requestId, accepts empty file input, and never leaks fields into URL', async () => {
-	const form = makeForm();
-	form.delete('requestId');
-	form.append(
-		'attachments',
-		new File([], '', { type: 'application/octet-stream' })
-	);
-	const response = await fetch(`${base}/es/contact/?_action=contact`, {
-		method: 'POST',
-		redirect: 'manual',
-		headers: { Origin: base },
-		body: form
-	});
-	assert.equal(response.status, 200);
-	assert.equal(response.headers.get('location'), null);
-	const html = await response.text();
-	assert.match(
-		html,
-		/Formulario validado\. En este entorno de prueba no se envían correos\./
-	);
-	assert.doesNotMatch(html, /class="form-status"[^>]*data-error/);
-});
-
-test('no-JS POST with invalid attachment renders attachment guidance and visible fallback links', async () => {
-	const form = makeForm();
-	form.delete('requestId');
-	form.append(
-		'attachments',
-		new File(['MZ fake executable'], 'report.pdf', { type: 'application/pdf' })
-	);
-	const response = await fetch(`${base}/es/contact/?_action=contact`, {
-		method: 'POST',
-		redirect: 'manual',
-		headers: { Origin: base },
-		body: form
-	});
-	assert.equal(response.status, 400);
-	const html = await response.text();
-	assert.match(html, /class="form-status"[^>]*data-error/);
-	assert.ok(html.includes('No se han podido validar los archivos adjuntos.'));
-	assert.ok(
-		html.includes(
-			'Alguno de los archivos adjuntos no tiene un formato o contenido válido.'
-		)
-	);
-	assert.ok(!html.includes('data-status-fallbacks hidden'));
 });
 
 test('Basque pages emit localized JSON-LD and Open Graph metadata while Spanish pages stay unchanged', async () => {

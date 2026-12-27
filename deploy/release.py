@@ -166,10 +166,8 @@ def render_nginx(
         proxy_set_header X-Forwarded-For $remote_addr;
         proxy_read_timeout 30s;
     """
-    ssr_routes = "".join(
-        f"location = /{language}/{route}/ {{ {proxy} }}\n"
-        for language in ("es", "eu")
-        for route in ("legal", "contact")
+    legal = "".join(
+        f"location = /{language}/legal/ {{ {proxy} }}\n" for language in ("es", "eu")
     )
     zone = f"laguntza_{environment}_actions"
     return f"""# Managed by Laguntza deployment; environment: {environment}
@@ -204,7 +202,7 @@ server {{
     gzip_min_length 1024;
     gzip_types text/plain text/css application/javascript application/json image/svg+xml;
     location = / {{ {proxy} }}
-    {ssr_routes}
+    {legal}
     location ^~ /_actions/ {{
         limit_req zone={zone} burst=10 nodelay;
         limit_req_status 429;
