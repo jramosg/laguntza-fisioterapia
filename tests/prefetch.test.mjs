@@ -3,9 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import config from '../astro.config.mjs';
 
-test('prefetch uses hover strategy instead of viewport', () => {
-	assert.notEqual(config.prefetch?.defaultStrategy, 'viewport');
-	assert.equal(config.prefetch?.defaultStrategy, 'hover');
+test('prefetch keeps the viewport strategy as the default', () => {
+	assert.equal(config.prefetch?.defaultStrategy, 'viewport');
 });
 
 test('templates disable prefetch on SSR legal links', () => {
