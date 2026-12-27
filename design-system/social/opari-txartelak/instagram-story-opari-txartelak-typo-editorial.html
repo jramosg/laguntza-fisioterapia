@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Opari txartelak · Tarjetas regalo — Story Tipográfica (editorial)</title>
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .story {
+    width: 1080px; height: 1920px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(1200px 760px at 86% -4%, rgba(232,148,74,.18), transparent 56%),
+      radial-gradient(1200px 920px at 4% 104%, rgba(69,130,149,.24), transparent 54%),
+      linear-gradient(180deg, #05080a 0%, #0a0e10 48%, #070b0d 100%);
+    font-family: var(--font-sans); color: #fff;
+    transform-origin: center center;
+    padding: 144px 84px 245px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .story::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .04; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px;
+  }
+  .bg-mark {
+    position: absolute; right: -160px; top: 380px; width: 760px;
+    opacity: .045; pointer-events: none; z-index: 0;
+  }
+  .story > *:not(.bg-mark) { position: relative; z-index: 1; }
+
+  /* Header */
+  .head { display: flex; align-items: center; justify-content: space-between; }
+  .head img { height: 84px; }
+  .head .ig { font-size: 27px; font-weight: 600; color: var(--primary-200); }
+
+  /* Hero Typography */
+  .hero { margin-top: 24px; }
+  .kicker-row { display: inline-flex; align-items: center; gap: 14px; }
+  .kicker-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--secondary); box-shadow: 0 0 18px rgba(232,148,74,.8); }
+  .kicker { font-size: 28px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--secondary); }
+  .title { margin-top: 20px; font-weight: 800; letter-spacing: -.04em; line-height: .91; }
+  .title .eu {
+    display: block; font-size: 146px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--primary-200) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .title .es { display: block; font-size: 70px; margin-top: 18px; color: var(--primary-300); font-weight: 700; letter-spacing: -.025em; }
+
+  .rule { width: 96px; height: 6px; border-radius: 6px; background: var(--secondary); margin: 42px 0 32px; }
+
+  .lead { font-size: 40px; line-height: 1.28; font-weight: 600; color: #fff; max-width: 880px; }
+  .lead .es { display: block; color: rgba(255,255,255,.58); font-weight: 400; font-size: 34px; margin-top: 10px; }
+
+  /* Editorial split rows (matching Laguntza horario aesthetic) */
+  .rows { display: flex; flex-direction: column; gap: 22px; margin-top: 18px; }
+  .row {
+    display: flex; align-items: stretch; border-radius: 28px; overflow: hidden;
+    background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09);
+  }
+  .row__side {
+    flex: 0 0 280px;
+    background: linear-gradient(135deg, rgba(69,130,149,.9), rgba(45,90,102,.86));
+    padding: 32px 26px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px;
+  }
+  .row__side svg { width: 42px; height: 42px; color: #fff; }
+  .row__side .eu { font-size: 28px; font-weight: 700; line-height: 1.08; color: #fff; }
+  .row__side .dash { width: 48px; height: 4px; background: var(--secondary); border-radius: 4px; }
+  .row__side .es { font-size: 22px; font-weight: 500; color: rgba(255,255,255,.88); line-height: 1.08; }
+  .row__body { flex: 1; padding: 30px 38px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .row__body .eu { font-size: 32px; font-weight: 700; color: #fff; line-height: 1.2; letter-spacing: -.01em; }
+  .row__body .es { font-size: 26px; font-weight: 400; color: rgba(255,255,255,.64); line-height: 1.26; }
+
+  /* Service pills */
+  .tags { display: flex; flex-wrap: wrap; gap: 12px; }
+  .tag {
+    padding: 12px 24px; border-radius: 100px;
+    background: rgba(69,130,149,.16); border: 1px solid rgba(163,198,211,.22);
+    font-size: 22px; font-weight: 600; color: var(--primary-200);
+  }
+
+  /* Contact footer */
+  .contact { display: flex; align-items: center; justify-content: center; gap: 38px; flex-wrap: wrap; }
+  .crow { display: flex; align-items: center; gap: 16px; font-size: 29px; font-weight: 600; color: rgba(255,255,255,.92); }
+  .crow .ic {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(69,130,149,.2); color: var(--primary-200);
+    display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  }
+  .crow .ic svg { width: 30px; height: 30px; }
+  .contact .sep { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="story" id="story">
+    <img class="bg-mark" src="../../assets/logos/isotipo-white.svg" alt="" aria-hidden="true" />
+
+    <div class="head">
+      <img src="../../assets/logos/logo-white-horizontal.svg" alt="Laguntza Fisioterapia" />
+      <span class="ig">@laguntzafisioterapia</span>
+    </div>
+
+    <div class="hero">
+      <div class="kicker-row">
+        <span class="kicker-dot"></span>
+        <span class="kicker">Eskuragarri · Ya disponibles</span>
+      </div>
+      <h1 class="title">
+        <span class="eu">Opari<br/>txartelak</span>
+        <span class="es">Tarjetas regalo</span>
+      </h1>
+      <div class="rule"></div>
+      <p class="lead">
+        Oparitu osasuna, mugimendua eta zainketa pertsonalizatua.
+        <span class="es">Regala salud, movimiento y cuidado personalizado.</span>
+      </p>
+    </div>
+
+    <div class="rows">
+      <div class="row">
+        <div class="row__side">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="4" rx="1"/>
+            <path d="M12 8v13"/>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+          </svg>
+          <span class="eu">Aukerak</span>
+          <span class="dash"></span>
+          <span class="es">Opciones</span>
+        </div>
+        <div class="row__body">
+          <span class="eu">Saio 1 edo hainbat saioko bonua</span>
+          <span class="es">1 sesión o bono de sesiones a medida</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__side">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span class="eu">Tratamendua</span>
+          <span class="dash"></span>
+          <span class="es">Tratamiento</span>
+        </div>
+        <div class="row__body">
+          <span class="eu">Balorazio eta saio pertsonalizatua</span>
+          <span class="es">Fisioterapia, osteopatía y terapia manual</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row__side">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span class="eu">Nola eskuratu</span>
+          <span class="dash"></span>
+          <span class="es">Cómo pedirla</span>
+        </div>
+        <div class="row__body">
+          <span class="eu">Kontsultan edo WhatsApp bidez</span>
+          <span class="es">Recógela en consulta o pídela por WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <div class="crow">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.4 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 0 1 6.9 12.6.9.9 0 0 0-.1.8l.5 1.8-1.9-.5a.9.9 0 0 0-.7.1A8.2 8.2 0 1 1 12 3.8Zm-2.7 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.2 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.2l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5Z"/></svg>
+        </span>
+        688 734 113
+      </div>
+      <span class="sep"></span>
+      <div class="crow">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        Zubitxo Plaza, 3 · Urnieta
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function fit() {
+    const s = document.getElementById('story');
+    const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    s.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

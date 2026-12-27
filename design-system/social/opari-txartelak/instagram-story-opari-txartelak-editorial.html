@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Opari txartelak · Tarjetas regalo — Story (editorial)</title>
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+  .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .story {
+    width: 1080px; height: 1920px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(1100px 720px at 86% 2%, rgba(232,148,74,.18), transparent 56%),
+      radial-gradient(1200px 920px at 8% 98%, rgba(69,130,149,.24), transparent 55%),
+      radial-gradient(760px 560px at 50% 48%, rgba(69,130,149,.16), transparent 65%),
+      linear-gradient(180deg, #05080a 0%, #0a0e10 48%, #070b0d 100%);
+    font-family: var(--font-sans); color: #fff;
+    transform-origin: center center;
+    padding: 138px 80px 235px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .story::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .04; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px;
+  }
+  .story > * { position: relative; z-index: 1; }
+
+  /* Header */
+  .head { display: flex; align-items: center; justify-content: space-between; }
+  .head img { height: 80px; }
+  .head .ig { font-size: 26px; font-weight: 600; color: var(--primary-200); letter-spacing: -.01em; }
+
+  /* Title block */
+  .titlewrap { margin-top: 22px; }
+  .kicker-row { display: inline-flex; align-items: center; gap: 14px; }
+  .kicker-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--secondary); box-shadow: 0 0 18px rgba(232,148,74,.8); }
+  .kicker { font-size: 26px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--secondary); }
+  .title { margin-top: 14px; font-weight: 800; letter-spacing: -.035em; line-height: .94; }
+  .title .eu {
+    display: block; font-size: 116px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--primary-200) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .title .es { display: block; font-size: 56px; margin-top: 10px; color: var(--primary-300); font-weight: 700; letter-spacing: -.02em; }
+  .lead { margin-top: 22px; font-size: 32px; line-height: 1.32; font-weight: 600; color: rgba(255,255,255,.95); max-width: 900px; }
+  .lead .es { display: block; color: rgba(255,255,255,.58); font-weight: 400; font-size: 28px; margin-top: 6px; }
+
+  /* Real Laguntza Gift Card Stack (Back: deep teal, Front: crisp white) */
+  .card-stage {
+    position: relative;
+    height: 550px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 14px 0 26px;
+  }
+  .card-glow {
+    position: absolute; width: 780px; height: 400px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(86,164,189,.32) 0%, rgba(232,148,74,.14) 58%, transparent 76%);
+    filter: blur(44px); pointer-events: none;
+  }
+  /* Back card — real deep teal reverse */
+  .real-card-back {
+    position: absolute;
+    width: 790px; height: 472px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #275363 0%, #1d4250 55%, #183743 100%);
+    border: 1px solid rgba(255,255,255,.14);
+    transform: rotate(-7deg) translate(-34px, -18px);
+    box-shadow: 0 36px 80px -20px rgba(0,0,0,.8);
+    padding: 36px 42px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .real-card-back__fields { display: flex; flex-direction: column; gap: 22px; width: 58%; opacity: .78; }
+  .real-card-back__field {
+    font-size: 17px; font-weight: 500; color: rgba(255,255,255,.88);
+    padding-bottom: 10px; border-bottom: 1.5px solid rgba(255,255,255,.32);
+  }
+  .real-card-back__logo { height: 78px; align-self: flex-end; opacity: .92; }
+
+  /* Front card — real crisp white Opari Txartela */
+  .real-card {
+    position: relative;
+    width: 810px; height: 486px;
+    border-radius: 16px;
+    background: linear-gradient(155deg, #ffffff 0%, #f9fbfb 65%, #f1f5f6 100%);
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow:
+      0 44px 92px -20px rgba(0,0,0,.82),
+      0 14px 32px -12px rgba(0,0,0,.55);
+    transform: rotate(2.5deg) translate(20px, 16px);
+    padding: 40px 44px 30px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: var(--primary-800);
+    overflow: hidden;
+  }
+  .real-card__head { text-align: left; }
+  .real-card__title { font-size: 46px; font-weight: 800; letter-spacing: .04em; line-height: 1; text-transform: uppercase; }
+  .real-card__title .t1 { color: #265160; }
+  .real-card__title .t2 { color: #e8944a; }
+  .real-card__sub { margin-top: 10px; font-size: 18px; font-weight: 500; color: #365f6d; letter-spacing: -.005em; }
+  .real-card__center { display: flex; align-items: center; justify-content: center; padding: 8px 0; }
+  .real-card__center img { height: 156px; }
+  .real-card__foot {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+    font-size: 14.5px; font-weight: 500; color: #3d6370;
+  }
+  .real-card__loc { display: flex; align-items: center; gap: 7px; }
+  .real-card__loc svg { width: 16px; height: 16px; color: #458295; flex: 0 0 auto; }
+  .real-card__contacts { display: flex; flex-direction: column; gap: 5px; }
+  .real-card__c { display: flex; align-items: center; gap: 8px; }
+  .real-card__c svg { width: 15px; height: 15px; color: #458295; flex: 0 0 auto; }
+
+  /* Feature Bento Cards */
+  .features { display: flex; flex-direction: column; gap: 18px; }
+  .feat {
+    display: flex; align-items: center; gap: 26px;
+    padding: 24px 30px; border-radius: 26px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.09);
+  }
+  .feat__ic {
+    width: 66px; height: 66px; border-radius: 20px; flex: 0 0 auto;
+    background: linear-gradient(135deg, rgba(69,130,149,.32), rgba(45,90,102,.22));
+    border: 1px solid rgba(163,198,211,.22);
+    color: var(--secondary-300);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feat__ic svg { width: 34px; height: 34px; }
+  .feat__text { display: flex; flex-direction: column; gap: 4px; }
+  .feat__eu { font-size: 30px; font-weight: 700; color: #fff; line-height: 1.15; letter-spacing: -.01em; }
+  .feat__es { font-size: 24px; font-weight: 400; color: rgba(255,255,255,.64); line-height: 1.2; }
+
+  /* Contact footer */
+  .contact { display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; padding-top: 10px; }
+  .crow { display: flex; align-items: center; gap: 15px; font-size: 28px; font-weight: 600; color: rgba(255,255,255,.92); }
+  .crow .ic {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: rgba(69,130,149,.2); color: var(--primary-200);
+    display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  }
+  .crow .ic svg { width: 28px; height: 28px; }
+  .contact .sep { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="story" id="story">
+    <div class="head">
+      <img src="../../assets/logos/logo-white-horizontal.svg" alt="Laguntza Fisioterapia" />
+      <span class="ig">@laguntzafisioterapia</span>
+    </div>
+
+    <div class="titlewrap">
+      <div class="kicker-row">
+        <span class="kicker-dot"></span>
+        <span class="kicker">Eskuragarri · Ya disponibles</span>
+      </div>
+      <h1 class="title">
+        <span class="eu">Opari txartelak</span>
+        <span class="es">Tarjetas regalo</span>
+      </h1>
+      <p class="lead">
+        Oparitu osasuna eta zainketa pertsonalizatua.
+        <span class="es">Regala salud, movimiento y cuidado personalizado.</span>
+      </p>
+    </div>
+
+    <div class="card-stage">
+      <div class="card-glow"></div>
+      <div class="real-card-back" aria-hidden="true">
+        <div class="real-card-back__fields">
+          <div class="real-card-back__field">Izena</div>
+          <div class="real-card-back__field">Saioak</div>
+        </div>
+        <img class="real-card-back__logo" src="../../assets/logos/logo-white-horizontal.svg" alt="" />
+      </div>
+
+      <div class="real-card">
+        <div class="real-card__head">
+          <div class="real-card__title"><span class="t1">OPARI</span> <span class="t2">TXARTELA</span></div>
+          <div class="real-card__sub">Txartel hau fisioterapia saio batengatik aldatu daiteke</div>
+        </div>
+        <div class="real-card__center">
+          <img src="../../assets/logos/logo-color-horizontal.svg" alt="Laguntza Fisioterapia" />
+        </div>
+        <div class="real-card__foot">
+          <div class="real-card__loc">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Zubitxo Plaza, 3, 20130 Urnieta, Gipuzkoa</span>
+          </div>
+          <div class="real-card__contacts">
+            <div class="real-card__c">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>laguntzafisioterapia.com</span>
+            </div>
+            <div class="real-card__c">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>688 734 113</span>
+            </div>
+            <div class="real-card__c">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>info@laguntzafisioterapia.com</span>
+            </div>
+            <div class="real-card__c">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              <span>@laguntzafisioterapia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <div class="feat__ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="4" rx="1"/>
+            <path d="M12 8v13"/>
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+          </svg>
+        </div>
+        <div class="feat__text">
+          <span class="feat__eu">Saio 1 edo hainbat saioko bonua</span>
+          <span class="feat__es">1 sesión o bono de sesiones a medida</span>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="feat__ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="feat__text">
+          <span class="feat__eu">Balorazio eta tratamendu pertsonalizatua</span>
+          <span class="feat__es">Valoración y tratamiento adaptado a cada persona</span>
+        </div>
+      </div>
+
+      <div class="feat">
+        <div class="feat__ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="feat__text">
+          <span class="feat__eu">Eskuratu kontsultan edo WhatsApp bidez</span>
+          <span class="feat__es">Recógela en consulta o pídela por WhatsApp</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <div class="crow">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.4 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 0 1 6.9 12.6.9.9 0 0 0-.1.8l.5 1.8-1.9-.5a.9.9 0 0 0-.7.1A8.2 8.2 0 1 1 12 3.8Zm-2.7 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.2 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.2l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5Z"/></svg>
+        </span>
+        688 734 113
+      </div>
+      <span class="sep"></span>
+      <div class="crow">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        Zubitxo Plaza, 3 · Urnieta
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function fit() {
+    const s = document.getElementById('story');
+    const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    s.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

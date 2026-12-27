@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Opari txartelak · Tarjetas regalo — Post 4:5 Tipográfica (light)</title>
+<link rel="stylesheet" href="../../colors_and_type.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0f1416; overflow: hidden; }
+  .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .post {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    background:
+      radial-gradient(1040px 660px at 88% -6%, rgba(232,148,74,.14), transparent 56%),
+      radial-gradient(1100px 780px at 4% 106%, rgba(69,130,149,.17), transparent 55%),
+      #eef2f3;
+    font-family: var(--font-sans); color: var(--fg-1);
+    transform-origin: center center;
+    padding: 72px 80px 68px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .bg-mark {
+    position: absolute; right: -150px; top: 210px; width: 680px;
+    opacity: .055; pointer-events: none; z-index: 0;
+  }
+  .post > *:not(.bg-mark) { position: relative; z-index: 1; }
+
+  /* Header */
+  .head { display: flex; align-items: center; justify-content: space-between; }
+  .head img { height: 74px; }
+  .head .ig { font-size: 25px; font-weight: 600; color: var(--primary-700); }
+
+  /* Hero Typography */
+  .hero { margin-top: 12px; }
+  .kicker-row { display: inline-flex; align-items: center; gap: 13px; }
+  .kicker-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--secondary); }
+  .kicker { font-size: 25px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--secondary-600); }
+  .title { margin-top: 16px; font-weight: 800; letter-spacing: -.04em; line-height: .91; color: var(--primary-800); }
+  .title .eu { display: block; font-size: 132px; }
+  .title .es { display: block; font-size: 62px; margin-top: 14px; color: var(--primary); font-weight: 700; letter-spacing: -.025em; }
+
+  .rule { width: 88px; height: 6px; border-radius: 6px; background: var(--secondary); margin: 32px 0 24px; }
+
+  .lead { font-size: 34px; line-height: 1.3; font-weight: 600; color: var(--primary-800); max-width: 860px; }
+  .lead .es { display: block; color: var(--fg-2); font-weight: 400; font-size: 29px; margin-top: 8px; }
+
+  /* Editorial 2-column bento */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card {
+    border-radius: 26px; overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 24px 50px -28px rgba(35,70,82,.5);
+    padding: 30px 32px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .card__top { display: flex; align-items: center; gap: 16px; }
+  .card__ic {
+    width: 56px; height: 56px; border-radius: 16px; flex: 0 0 auto;
+    background: var(--primary-100);
+    color: var(--primary-700);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card__ic svg { width: 28px; height: 28px; }
+  .card__label { font-size: 19px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
+  .card__eu { font-size: 29px; font-weight: 700; color: var(--primary-800); line-height: 1.18; }
+  .card__es { font-size: 23px; font-weight: 400; color: var(--fg-2); line-height: 1.24; }
+
+  /* Contact footer */
+  .contact { display: flex; align-items: center; justify-content: center; gap: 34px; }
+  .crow { display: flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 600; color: var(--primary-800); }
+  .crow .ic {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--primary-100); color: var(--primary-700);
+    display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  }
+  .crow .ic svg { width: 27px; height: 27px; }
+  .contact .sep { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="post" id="post">
+    <img class="bg-mark" src="../../assets/logos/isotipo-main.svg" alt="" aria-hidden="true" />
+
+    <div class="head">
+      <img src="../../assets/logos/logo-color-horizontal.svg" alt="Laguntza Fisioterapia" />
+      <span class="ig">@laguntzafisioterapia</span>
+    </div>
+
+    <div class="hero">
+      <div class="kicker-row">
+        <span class="kicker-dot"></span>
+        <span class="kicker">Eskuragarri · Ya disponibles</span>
+      </div>
+      <h1 class="title">
+        <span class="eu">Opari<br/>txartelak</span>
+        <span class="es">Tarjetas regalo</span>
+      </h1>
+      <div class="rule"></div>
+      <p class="lead">
+        Oparitu osasuna, mugimendua eta zainketa pertsonalizatua.
+        <span class="es">Regala salud, movimiento y cuidado personalizado.</span>
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card__top">
+          <div class="card__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="8" width="18" height="4" rx="1"/>
+              <path d="M12 8v13"/>
+              <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>
+            </svg>
+          </div>
+          <span class="card__label">Aukerak · Opciones</span>
+        </div>
+        <div>
+          <div class="card__eu">Saio 1 edo bonua</div>
+          <div class="card__es">1 sesión o bono a medida</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__top">
+          <div class="card__ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <span class="card__label">Eskuratu · Pídela</span>
+        </div>
+        <div>
+          <div class="card__eu">Kontsultan edo WhatsApp</div>
+          <div class="card__es">En consulta o por WhatsApp</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <div class="crow">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.9 9.9 0 0 0-8.4 15.2L2 22l4.9-1.5A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 0 1 6.9 12.6.9.9 0 0 0-.1.8l.5 1.8-1.9-.5a.9.9 0 0 0-.7.1A8.2 8.2 0 1 1 12 3.8Zm-2.7 3.6c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.2 2.4 1 2.9.8 3.4.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.1-.7.2l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.5Z"/></svg>
+        </span>
+        688 734 113
+      </div>
+      <span class="sep"></span>
+      <div class="crow">
+        <span class="ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        Zubitxo Plaza, 3 · Urnieta
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  function fit() {
+    const p = document.getElementById('post');
+    const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1350);
+    p.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
