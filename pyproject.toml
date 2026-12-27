@@ -1,0 +1,11 @@
+[tool.ruff]
+# Conservative target compatible with Python 3.10+ (Ubuntu 22.04 LTS and newer);
+# bump to "py311" or "py312" once the production VPS Python runtime is confirmed.
+target-version = "py310"
+include = ["deploy/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "BLE", "EXE", "SIM", "PLW1510"]
+# Line length is managed by `ruff format`; keep E501 ignored so long strings
+# (such as Nginx templates) and descriptive test names remain readable.
+ignore = ["E501"]
