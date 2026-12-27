@@ -27,3 +27,4 @@ pnpm-debug.log*
 icon.d.ts
 *.cache
 __pycache__/
+.ruff_cache/
