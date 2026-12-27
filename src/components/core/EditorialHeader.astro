@@ -127,7 +127,7 @@ const mobileBookLabel = eu ? 'Hitzordua' : c.book;
 	}
 	.header-inner {
 		max-width: 1440px;
-		height: 100px;
+		height: var(--lf-header-height);
 		padding: 0 64px;
 		margin: auto;
 		display: flex;
@@ -245,7 +245,6 @@ const mobileBookLabel = eu ? 'Hitzordua' : c.book;
 	}
 	@media (max-width: 960px) {
 		.header-inner {
-			height: 76px;
 			padding-inline: 20px;
 			gap: 12px;
 		}
