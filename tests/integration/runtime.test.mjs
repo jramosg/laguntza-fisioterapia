@@ -218,23 +218,23 @@ test('legal identifier is resolved only at runtime and legal pages are not gener
 });
 
 test('rendered HTML disables prefetch on SSR legal links', async () => {
-	for (const [route, lang] of [
-		['/es/', 'es'],
-		['/eu/', 'eu'],
-		['/es/privacy/', 'es'],
-		['/eu/privacy/', 'eu']
+	for (const [route, expectedStatus] of [
+		['/es/', 200],
+		['/eu/', 200],
+		['/es/privacy/', 200],
+		['/eu/privacy/', 200],
+		['/es/legal/', 503],
+		['/eu/legal/', 503]
 	]) {
 		const response = await fetch(`${base}${route}`);
-		assert.equal(response.status, 200);
+		assert.equal(response.status, expectedStatus);
 		const html = await response.text();
 		const legalAnchors = [
-			...html.matchAll(
-				new RegExp(`<a\\b[^>]*href="/${lang}/legal/"[^>]*>`, 'g')
-			)
+			...html.matchAll(/<a\b[^>]*href="\/(?:es|eu)\/legal\/?"[^>]*>/g)
 		].map(match => match[0]);
 		assert.ok(
 			legalAnchors.length > 0,
-			`Expected at least one /${lang}/legal/ link on ${route}`
+			`Expected at least one legal link on ${route}`
 		);
 		for (const anchor of legalAnchors) {
 			assert.match(

@@ -35,15 +35,22 @@ const eu = lang === 'eu';
 		</nav>
 		<div class="header-actions">
 			<nav class="languages" aria-label={c.languageLabel}>
-				{(['eu', 'es'] as const).map(code => <a
-					href={code === lang ? Astro.url.pathname : switchLanguage(Astro.url)}
-					lang={code}
-					hreflang={code}
-					aria-current={code === lang ? 'page' : undefined}
-					aria-label={code === 'eu' ? 'Euskara' : 'Castellano'}
-				>
-					{code.toUpperCase()}
-				</a>)}
+				{(['eu', 'es'] as const).map(code => {
+					const href =
+						code === lang ? Astro.url.pathname : switchLanguage(Astro.url);
+					return <a
+						href={href}
+						lang={code}
+						hreflang={code}
+						aria-current={code === lang ? 'page' : undefined}
+						aria-label={code === 'eu' ? 'Euskara' : 'Castellano'}
+						data-astro-prefetch={
+							/^\/(?:eu|es)\/legal\/?$/.test(href) ? 'false' : undefined
+						}
+					>
+						{code.toUpperCase()}
+					</a>;
+				})}
 			</nav>
 			<a
 				class="header-book"

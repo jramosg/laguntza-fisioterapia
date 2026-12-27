@@ -23,4 +23,13 @@ test('templates disable prefetch on SSR legal links', () => {
 		legalDocument,
 		/data-astro-prefetch=\{document\.id === 'legal' \? 'false' : undefined\}/
 	);
+
+	const header = readFileSync(
+		'src/components/core/EditorialHeader.astro',
+		'utf8'
+	);
+	assert.match(
+		header,
+		/data-astro-prefetch=\{\s*\/\^\\\/\(\?:eu\|es\)\\\/legal\\\/\?\$\/\.test\(href\)\s*\?\s*'false'\s*:\s*undefined\s*\}/
+	);
 });
