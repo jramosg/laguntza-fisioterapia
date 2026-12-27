@@ -14,6 +14,9 @@
 	/* Link/text color that meets AA contrast on surface backgrounds */
 	--theme-link-on-surface: var(--theme-primary-700);
 	--theme-link-on-surface-hover: var(--theme-primary-800);
+	/* Semantic focus ring colors for light and dark surfaces */
+	--lf-focus-ring: var(--theme-primary-700);
+	--lf-focus-ring-on-dark: var(--theme-primary-300);
 	--theme-primary-container: var(--theme-primary-200);
 	--theme-primary-container-alt: var(--theme-primary-100);
 	--theme-on-primary: #fff;
@@ -163,6 +166,7 @@
 	/* Lighter link color for contrast on dark surfaces */
 	--theme-link-on-surface: var(--theme-primary-300);
 	--theme-link-on-surface-hover: var(--theme-primary-200);
+	--lf-focus-ring: var(--lf-focus-ring-on-dark);
 
 	/* Secondary Colors (Dark) */
 	--theme-secondary-container: var(--theme-secondary-dark);

@@ -73,13 +73,13 @@ export const ui = {
 		'about.intro': `Soy ${Practitioner.name}, fisioterapeuta de Urnieta. Después de llevar mucho tiempo con esta idea en la cabeza, me animé a dar el paso y abrir Laguntza Fisioterapia en mi pueblo.`,
 		'about.journey-title': 'Mi trayectoria',
 		'about.journey-text':
-			'Mi camino como fisioterapeuta me ha llevado a trabajar en tres áreas principales que han definido mi forma de entender y practicar la fisioterapia. En el ámbito clínico, he dedicado años al tratamiento de dolores y lesiones traumatológicas: desde cervicalgias y lumbalgias hasta hernias discales, tendinopatías y lesiones articulares. Esta experiencia me ha enseñado la importancia de buscar siempre el origen del problema y no limitarme a tratar solo el síntoma. Cada paciente presenta una historia única que requiere una exploración detallada y un razonamiento clínico riguroso. En el campo de la fisioterapia deportiva, he acompañado a deportistas de diferentes disciplinas en sus procesos de recuperación y readaptación. Trabajar con atletas exige precisión en el diagnóstico, planificación rigurosa del tratamiento y una comunicación constante para adaptar el plan a las exigencias de cada deporte. La atención domiciliaria con personas mayores ha sido una de las experiencias más enriquecedoras de mi carrera. Diseñar y supervisar programas de ejercicio terapéutico para combatir el síndrome de fragilidad me ha enseñado el valor del trato humano, la escucha activa y la importancia de adaptar los objetivos a la realidad de cada persona. Mi formación incluye un Máster en Osteopatía Estructural, un Máster en Fisioterapia Invasiva y un Máster en Readaptación Deportiva.',
+			'Mi trabajo como fisioterapeuta se ha centrado en tres ámbitos que marcan cómo entiendo la consulta. En el ámbito clínico he tratado durante años dolores y lesiones traumatológicas como cervicalgias, lumbalgias, hernias discales, tendinopatías y lesiones articulares. Esa práctica me enseñó a buscar siempre la causa del problema y a valorar con detalle la historia de cada persona antes de proponer un tratamiento. En fisioterapia deportiva he acompañado a deportistas de distintas disciplinas en su recuperación y readaptación. Trabajar con ellos exige precisión en el diagnóstico, un plan bien estructurado y comunicación constante para ajustar las cargas a cada deporte. También he trabajado en atención domiciliaria con personas mayores, diseñando y supervisando programas de ejercicio terapéutico frente al síndrome de fragilidad. Esa etapa me recordó el valor de escuchar con calma y adaptar los objetivos a la realidad de cada paciente. Mi formación incluye un Máster en Osteopatía Estructural, un Máster en Fisioterapia Invasiva y un Máster en Readaptación Deportiva.',
 		'about.philosophy-title': 'Mi filosofía de trabajo',
 		'about.philosophy-text':
-			'Mi forma de trabajar se basa en un principio fundamental: cada paciente es diferente y merece un tratamiento diseñado exclusivamente para su situación. No creo en las recetas genéricas ni en los protocolos rígidos. Cada caso requiere escuchar al paciente, entender su historia y realizar una exploración exhaustiva. El proceso comienza siempre con una valoración completa. Utilizo el razonamiento clínico combinado con herramientas diagnósticas como la ecografía musculoesquelética para identificar con precisión el origen del problema. A partir de ahí, diseño un plan de tratamiento que puede integrar diferentes técnicas según las necesidades: terapia manual para restaurar la movilidad, ejercicio terapéutico para recuperar la fuerza y la función, o técnicas invasivas como la punción seca y la neuromodulación cuando el caso lo requiere. Creo firmemente en la fisioterapia basada en la evidencia científica. Las técnicas que utilizo están respaldadas por la investigación actual, y me esfuerzo por mantenerme actualizado en los últimos avances del campo. Sin embargo, también valoro la experiencia clínica y la intuición que se desarrolla tras años de práctica. Para mí, el éxito del tratamiento no es solo eliminar el dolor: es que el paciente comprenda qué le ha pasado, participe activamente en su recuperación y adquiera las herramientas necesarias para prevenir futuras recaídas. Educar al paciente es tan importante como tratarle. Por eso, cada sesión incluye una explicación clara del plan y recomendaciones prácticas que puedes aplicar en tu día a día.',
+			'Trabajo con una idea clara. Cada paciente es distinto y necesita un tratamiento adaptado a su situación, lejos de las recetas genéricas y los protocolos rígidos. Por eso cada caso empieza por escucharte, entender tu historia y realizar una valoración completa. Combino el razonamiento clínico con herramientas como la ecografía musculoesquelética para identificar con precisión el origen de la molestia. A partir de esa valoración diseño un plan que puede combinar terapia manual para ganar movilidad, ejercicio terapéutico para recuperar fuerza y función, o técnicas invasivas como la punción seca y la neuromodulación cuando el caso lo requiere. Me apoyo en la fisioterapia basada en la evidencia científica y mantengo mi formación al día, junto con el criterio que dan los años de práctica clínica. Mi objetivo es aliviar el dolor, ayudarte a entender qué te ha ocurrido y darte herramientas prácticas para participar en tu recuperación y prevenir futuras recaídas. En cada sesión te explico el plan con claridad y te propongo pautas concretas para tu día a día.',
 		'about.community-title': 'Compromiso con la comunidad',
 		'about.community-text':
-			'Abrir Laguntza Fisioterapia en Urnieta es la materialización de un sueño personal: poder trabajar para el bienestar de mi comunidad en el pueblo donde he crecido. Conozco las necesidades de la gente de aquí, y quería ofrecerles un servicio de fisioterapia de proximidad y calidad, sin necesidad de desplazarse a centros más lejanos. Mi objetivo es que los vecinos de Urnieta y de las localidades cercanas como Donostia-San Sebastián, Hernani, Andoain, Astigarraga y Villabona puedan acceder a tratamientos de fisioterapia profesionales y personalizados. Estamos ubicados en la Plaza Zubitxo, en pleno centro de Urnieta, con fácil acceso y aparcamiento cercano. Atiendo a todo tipo de pacientes y perfiles. Deportistas que necesitan recuperarse de una lesión o que buscan prevención y readaptación. Personas mayores que quieren mantener su autonomía, mejorar su equilibrio y ganar calidad de vida. Trabajadores con dolores derivados de su actividad laboral. Y cualquier persona que busque resolver dolores musculoesqueléticos, mejorar su movilidad o simplemente cuidar su salud. En Laguntza creemos que la fisioterapia debe ser accesible y cercana. Por eso ofrecemos horarios flexibles de lunes a viernes, atención personalizada y un trato directo y humano. Nuestro centro está equipado con las herramientas necesarias para ofrecer diagnósticos precisos y tratamientos de la más alta calidad. Estamos comprometidos con el bienestar de Gipuzkoa.',
+			'Abrí Laguntza Fisioterapia en Urnieta para ejercer en el pueblo donde he crecido y ofrecer una fisioterapia cercana y de calidad sin tener que desplazarse lejos. Quiero que los vecinos de Urnieta y de localidades próximas como Donostia-San Sebastián, Hernani, Andoain, Astigarraga y Villabona tengan acceso a un tratamiento individual y bien fundamentado. La consulta está en la Plaza Zubitxo, en el centro de Urnieta, con acceso sencillo y aparcamiento cercano. Atiendo a deportistas que se recuperan de una lesión o trabajan la prevención y la readaptación, a personas mayores que buscan mantener su autonomía y su equilibrio, a trabajadores con dolores derivados de su actividad laboral y a cualquier persona que quiera resolver una molestia musculoesquelética o cuidar su movilidad. Creo en una fisioterapia accesible y directa. Por eso mantengo horarios flexibles de lunes a viernes, atención individual y el equipamiento necesario en consulta para valorar y tratar cada caso con precisión.',
 		'about.credentials-title': 'Formación y cualificaciones',
 		'about.credentials-text':
 			'Soy graduado en Fisioterapia por la Universidad Pública de Navarra (UPNA). Mi formación incluye los siguientes títulos y especializaciones:',
@@ -107,9 +107,9 @@ export const ui = {
 		'service.cta-text':
 			'Contacta con nosotros para una valoración personalizada y comenzar tu recuperación.',
 		'service.cta-button': 'Contactar',
-		'service.location-title': 'Dónde estamos',
+		'service.location-title': 'Dónde está la consulta',
 		'service.location-text':
-			'Nuestro centro está ubicado en Urnieta, en Gipuzkoa, con fácil acceso desde Donostia-San Sebastián, Hernani, Andoain y localidades cercanas.',
+			'La consulta está en Urnieta, en Gipuzkoa, con fácil acceso desde Donostia-San Sebastián, Hernani, Andoain y las localidades cercanas.',
 		'service.view-all': 'Ver todos los servicios',
 		'service.main.hero-title':
 			'Nuestros servicios de <span class="hero-section__remark">fisioterapia</span>',
@@ -120,10 +120,10 @@ export const ui = {
 			'Osteopatía en Urnieta, Gipuzkoa para dolor de espalda, cervicalgias y movilidad. Tratamiento manual cerca de Donostia, Hernani y Andoain.',
 		'service.osteopathy.hero-title': 'Osteopatía en Gipuzkoa',
 		'service.osteopathy.hero-subtitle':
-			'Tratamiento integral del cuerpo para restaurar tu equilibrio y bienestar',
+			'Tratamiento manual para mejorar la movilidad y aliviar el dolor musculoesquelético',
 		'service.osteopathy.what-is-title': '¿Qué es la Osteopatía?',
 		'service.osteopathy.what-is-text':
-			'La osteopatía es una disciplina terapéutica manual que considera el cuerpo como una unidad funcional. Mediante técnicas específicas, el osteópata evalúa, diagnostica y trata las disfunciones de movilidad de los tejidos del cuerpo que pueden alterar el estado de salud.',
+			'La osteopatía estructural es un enfoque de terapia manual centrado en valorar cómo se mueven las articulaciones y los tejidos. En consulta identifico el origen de la restricción o el dolor y aplico técnicas manuales específicas dentro de un plan adaptado a tu caso.',
 		'service.osteopathy.benefits-title': 'Beneficios de la Osteopatía',
 		'service.osteopathy.benefit-1':
 			'Alivio del dolor de espalda, cervical y lumbar',
@@ -133,10 +133,10 @@ export const ui = {
 		'service.osteopathy.benefit-5': 'Tratamiento de vértigos y mareos',
 		'service.osteopathy.benefit-6':
 			'Mejora de trastornos digestivos funcionales',
-		'service.osteopathy.conditions-title': '¿Qué patologías tratamos?',
+		'service.osteopathy.conditions-title': 'Qué problemas trato en consulta',
 		'service.osteopathy.condition-1-title': 'Hernias discales',
 		'service.osteopathy.condition-1-text':
-			'Tratamiento de hernias y protusiones discales.',
+			'Tratamiento de hernias y protrusiones discales.',
 		'service.osteopathy.condition-2-title': 'Ciática',
 		'service.osteopathy.condition-2-text':
 			'Alivio del dolor irradiado y problemas del nervio ciático.',
@@ -242,30 +242,30 @@ export const ui = {
 			'Centro de fisioterapia en Urnieta, Gipuzkoa. Tratamiento del dolor, lesiones, rehabilitación, punción seca y ejercicio terapéutico.',
 		'service.physio.hero-title': 'Fisioterapia en Gipuzkoa',
 		'service.physio.hero-subtitle':
-			'Tratamiento profesional y personalizado para tu bienestar',
-		'service.physio.what-is-title': 'Tu centro de Fisioterapia en Urnieta',
+			'Valoración individual y tratamiento adaptado a tu lesión o dolor',
+		'service.physio.what-is-title': 'Fisioterapia en Urnieta',
 		'service.physio.what-is-text':
-			'En Laguntza Fisioterapia ofrecemos un servicio completo de fisioterapia en Gipuzkoa. Combinamos diferentes técnicas y enfoques para ofrecer el tratamiento más adecuado a cada paciente.',
-		'service.physio.services-title': 'Nuestros servicios de fisioterapia',
+			'En Laguntza Fisioterapia atiendo dolores musculoesqueléticos, lesiones y procesos de rehabilitación en Urnieta. Combino terapia manual, ejercicio terapéutico y técnicas invasivas según lo que muestra tu valoración.',
+		'service.physio.services-title': 'Tratamientos de fisioterapia',
 		'service.physio.service-1-title': 'Terapia Manual',
 		'service.physio.service-1-text':
-			'Técnicas manuales especializadas para el tratamiento del dolor y las disfunciones musculoesqueléticas.',
+			'Técnicas manuales para aliviar el dolor y mejorar la movilidad articular y muscular.',
 		'service.physio.service-2-title': 'Osteopatía',
 		'service.physio.service-2-text':
-			'Enfoque global del cuerpo para restaurar el equilibrio y la función de todos los sistemas.',
+			'Valoración y tratamiento manual de la movilidad articular y de los tejidos.',
 		'service.physio.service-3-title': 'Ejercicio Terapéutico',
 		'service.physio.service-3-text':
-			'Programas de ejercicios personalizados para la rehabilitación y prevención de lesiones.',
+			'Programas de ejercicio adaptados a tu capacidad para rehabilitar lesiones y evitar recaídas.',
 		'service.physio.service-4-title': 'Punción Seca',
 		'service.physio.service-4-text':
-			'Técnica invasiva efectiva para el tratamiento de puntos gatillo y dolor miofascial.',
+			'Técnica invasiva con aguja fina para tratar puntos gatillo y dolor miofascial.',
 		'service.physio.service-5-title': 'Neuromodulación',
 		'service.physio.service-5-text':
 			'Tecnología avanzada para el tratamiento del dolor y la modulación del sistema nervioso.',
 		'service.physio.service-6-title': 'Ecografía',
 		'service.physio.service-6-text':
 			'Diagnóstico por imagen para una valoración precisa de lesiones musculoesqueléticas.',
-		'service.physio.why-title': '¿Por qué elegirnos?',
+		'service.physio.why-title': 'Cómo trabajo en consulta',
 		'service.physio.why-1': 'Atención personalizada y cercana',
 		'service.physio.why-2': 'Tratamiento basado en evidencia científica',
 		'service.physio.why-3': 'Formación continua y especializada',
@@ -517,13 +517,13 @@ export const ui = {
 		'about.intro': `${Practitioner.name} naiz, Urnietako fisioterapeuta. Aspalditik ideia hau buruan nuela, pausoa ematera animatu nintzen eta Laguntza Fisioterapia nire herrian ireki nuen.`,
 		'about.journey-title': 'Nire ibilbidea',
 		'about.journey-text':
-			'Fisioterapeuta gisa nire ibilbideak hiru arlo nagusitan lan egitera eraman nau, fisioterapia ulertzeko eta praktikatzeko dudan modua definitu dutenak. Arlo klinikoan, urte asko eman ditut min eta lesio traumatologikoen tratamenduan: zerbikoalgietatik eta lunbalgitatik disko hernietara, tendinopatietara eta artikulazio lesioetara. Esperientzia honek arazoaren jatorria beti bilatzeko garrantzia irakatsi dit, ez sintoma soilik tratatzea. Paziente bakoitzak historia bakarra aurkezten du, azterketa zehatz bat eta arrazoiketa kliniko zorrotz bat eskatzen duena. Kirol fisioterapiaren esparruan, diziplina desberdinetako kirolariei lagundu diet berreskuratze eta erreadaptazio prozesuetan. Kirolariekin lan egiteak diagnostikoan zehaztasuna, tratamenduaren plangintzarik zorrotzena eta komunikazio etengabea eskatzen ditu, plana kirol bakoitzaren eskakizunetara egokitzeko. Adineko pertsonekiko etxeko arreta nire karrerako esperientziarik aberasgarrienetako bat izan da. Hauskortasun sindromearen aurkako ariketa terapeutikoko programak diseinatu eta gainbegiratzeak giza tratuaren balioa, entzute aktiboa eta helburuak pertsona bakoitzaren errealitateari egokitzearen garrantzia irakatsi dizkit. Egiturazko Osteopatiako Masterra, Fisioterapia Inbaditzaileko Masterra eta Kirol Erreadaptazioko Masterra ditut.',
+			'Fisioterapeuta gisa egin dudan ibilbideak hiru arlo nagusitan lan egitera eraman nau, eta horiek markatu dute kontsulta ulertzeko dudan modua. Arlo klinikoan urte asko eman ditut min eta lesio traumatologikoak artatzen, besteak beste zerbikalgiak, lunbalgiak, disko-herniak, tendinopatiak eta artikulazio-lesioak. Esperientzia horrek irakatsi dit arazoaren jatorria bilatzen eta tratamendua proposatu aurretik pertsona bakoitzaren historia zehaztasunez baloratzen. Kirol-fisioterapian diziplina ezberdinetako kirolariei lagundu diet berreskuratze eta erreadaptazio prozesuetan. Haiekin lan egiteak diagnostiko zehatza, plan egituratua eta komunikazio etengabea eskatzen ditu, kargak kirol bakoitzaren beharretara egokitzeko. Adineko pertsonekin etxeko arretan ere aritu naiz, hauskortasun-sindromearen aurkako ariketa terapeutikoko programak diseinatzen eta gainbegiratzen. Etapa horrek gogorarazi zidan zein garrantzitsua den patxadaz entzutea eta helburuak paziente bakoitzaren errealitatera egokitzea. Egiturazko Osteopatiako Masterra, Fisioterapia Inbaditzaileko Masterra eta Kirol Erreadaptazioko Masterra ditut.',
 		'about.philosophy-title': 'Nire lan-filosofia',
 		'about.philosophy-text':
-			'Nire lan egiteko modua printzipio funtsezko batean oinarritzen da: paziente bakoitza desberdina da eta bere egoerararako soilik diseinatutako tratamendua merezi du. Ez dut errezeta generiko edo protokolo zurrunetan sinesten. Kasu bakoitzak pazientea entzutea, bere historia ulertzea eta azterketa sakon bat egitea eskatzen du. Prozesua beti balorazio oso batekin hasten da. Arrazoiketa klinikoa ekografia muskuloeskeletikoa bezalako tresna diagnostikoekin konbinatzen dut, arazoaren jatorria zehaztasunez identifikatzeko. Hortik aurrera, beharren arabera teknika desberdinak integratu ditzakeen tratamendu plana diseinatzen dut: terapia manuala mugikortasuna berreskuratzeko, ariketa terapeutikoa indarra eta funtzioa berreskuratzeko, edo puntzio lehorra eta neuromodulazioa bezalako teknika inbaditzaileak kasuak hala eskatzen duenean. Ebidentzia zientifikoan oinarritutako fisioterapian sinesten dut. Erabiltzen ditudan teknikak gaur egungo ikerketak babestuta daude, eta arloko azken aurrerapenetan eguneratuta mantentzen saiatzen naiz. Hala ere, urte askotako praktikaren ondoren garatzen den esperientzia klinikoa eta intuizioa ere baloratzen ditut. Niretzat, tratamenduaren arrakasta ez da soilik mina ezabatzea: pazienteak zer gertatu zaion ulertzea, bere berreskurapenean aktiboki parte hartzea eta etorkizuneko erorketa berriak prebenitzeko beharrezko tresnak eskuratzea da. Pazientea heztea tratatzea bezain garrantzitsua da. Horregatik, saio bakoitzak planaren azalpen argi bat eta zure egunerokoan aplika ditzakezun gomendio praktikoak biltzen ditu.',
+			'Ideia argi batekin egiten dut lan. Paziente bakoitza desberdina da eta bere egoerara egokitutako tratamendua behar du, errezeta generikoetatik eta protokolo zurrunetatik urrun. Horregatik hasten da kasu bakoitza zu entzunez, zure historia ulertuz eta balorazio oso bat eginez. Arrazoiketa klinikoa ekografia muskuloeskeletikoa bezalako tresnekin uztartzen dut, ondoezaren jatorria zehaztasunez identifikatzeko. Balorazio horretatik abiatuta, mugikortasuna irabazteko terapia manuala, indarra eta funtzioa berreskuratzeko ariketa terapeutikoa edo behar denean puntzio lehorra eta neuromodulazioa bezalako teknika inbaditzaileak bil ditzakeen plana diseinatzen dut. Ebidentzia zientifikoan oinarritutako fisioterapian oinarritzen naiz eta etengabe eguneratzen dut nire prestakuntza, urteetako praktika klinikoak ematen duen irizpidearekin batera. Nire helburua mina arintzea, zer gertatu zaizun ulertzen laguntzea eta berreskurapenean aktiboki parte hartzeko zein mina berriz agertzea saihesteko tresna praktikoak ematea da. Saio bakoitzean plana argi azaltzen dizut eta zure egunerokorako jarraibide zehatzak proposatzen dizkizut.',
 		'about.community-title': 'Komunitatearekiko konpromisoa',
 		'about.community-text':
-			'Laguntza Fisioterapia Urnietan irekitzea amets pertsonal baten gauzatzea da: hazi naizen herrian nire komunitatearen ongizaterako lan egiteko aukera. Hemengo jendearen beharrak ezagutzen ditut, eta hurbileko eta kalitate handiko fisioterapia zerbitzu bat eskaini nahi nien, zentro urrunagoetara mugitu beharrik gabe. Nire helburua Urnietako eta Donostia, Hernani, Andoain, Astigarraga eta Villabona bezalako inguruko herrietako bizilagunei fisioterapia tratamendu profesional eta pertsonalizatuak eskaintzea da. Zubitxo Plazan gaude, Urnietaren erdian, sarbide erraza eta inguruko aparkalekuekin. Paziente eta profil mota guztiei arreta ematen diet. Lesio batetik berreskuratu behar duten edo prebentzioa eta erreadaptazioa bilatzen duten kirolariei. Beren autonomia mantendu, oreka hobetu eta bizi-kalitatea irabazi nahi duten adineko pertsonei. Lan-jarduera dela-eta minekin bizi diren langileei. Eta min muskuloeskeletikoak konpondu, mugikortasuna hobetu edo besterik gabe bere osasuna zaindu nahi duen edonori. Laguntzan fisioterapiak eskuragarria eta gertukoa izan behar duela sinesten dugu. Horregatik, astelehenetik ostiralera ordutegia malgua, arreta pertsonalizatua eta tratu zuzen eta gizatiarra eskaintzen ditugu. Gure zentroa diagnostiko zehatzak eta kalitatezko tratamenduak eskaintzeko beharrezko tresnekin hornituta dago. Gipuzkoaren ongizatearekin konprometituta gaude.',
+			'Laguntza Fisioterapia Urnietan ireki nuen hazi naizen herrian lan egiteko eta urrun joan beharrik gabe gertuko eta kalitatezko fisioterapia eskaintzeko. Urnietako eta Donostia, Hernani, Andoain, Astigarraga eta Villabona bezalako inguruko herrietako bizilagunek tratamendu indibidual eta ondo oinarritua eskura izatea nahi dut. Kontsulta Zubitxo Plazan dago, Urnietaren erdian, sarbide errazarekin eta inguruko aparkalekuarekin. Lesio batetik berreskuratzen ari diren edo prebentzioa eta erreadaptazioa lantzen duten kirolariak, autonomia eta oreka mantendu nahi duten adineko pertsonak, lan-jarduerarekin lotutako minak dituzten langileak eta min muskuloeskeletikoak konpondu edo mugikortasuna zaindu nahi duen edonor artatzen dut. Fisioterapia eskuragarri eta zuzenean sinesten dut. Horregatik mantentzen ditut astelehenetik ostiralera ordutegi malguak, banakako arreta eta kontsultan kasu bakoitza zehaztasunez baloratzeko eta tratatzeko beharrezko ekipamendua.',
 		'about.credentials-title': 'Formakuntza eta kualifikazioak',
 		'about.credentials-text':
 			'Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (UPNA). Nire prestakuntzak honako titulu eta espezializazio hauek biltzen ditu:',
@@ -551,9 +551,9 @@ export const ui = {
 		'service.cta-text':
 			'Jarri gurekin harremanetan balorazio pertsonalizatu bat egiteko eta zure berreskurapena hasteko.',
 		'service.cta-button': 'Kontaktatu',
-		'service.location-title': 'Non gaude',
+		'service.location-title': 'Non dago kontsulta',
 		'service.location-text':
-			'Gure zentroa Urnietan dago, Gipuzkoan, Donostia, Hernani, Andoain eta inguruko herrietatik sarbide errazarekin.',
+			'Kontsulta Urnietan dago, Gipuzkoan, Donostia, Hernani, Andoain eta inguruko herrietatik sarbide errazarekin.',
 		'service.view-all': 'Zerbitzu guztiak ikusi',
 		'service.main.hero-title':
 			'Gure <span class="hero-section__remark">fisioterapia</span> zerbitzuak',
@@ -564,10 +564,10 @@ export const ui = {
 			'Osteopatia Urnietan, Gipuzkoan. Bizkarreko mina, lepoko mina eta mugikortasuna lantzeko. Esku bidezko tratamendua Donostia eta Hernanitik gertu.',
 		'service.osteopathy.hero-title': 'Osteopatia Gipuzkoan',
 		'service.osteopathy.hero-subtitle':
-			'Gorputzaren tratamendu integrala zure oreka eta ongizatea berreskuratzeko',
+			'Eskuzko tratamendua mugikortasuna hobetzeko eta min muskuloeskeletikoa arintzeko',
 		'service.osteopathy.what-is-title': 'Zer da Osteopatia?',
 		'service.osteopathy.what-is-text':
-			'Osteopatia gorputza unitate funtzional gisa kontsideratzen duen eskuzko disziplina terapeutikoa da. Teknika espezifikoen bidez, osteopatak gorputzeko ehunen mugikortasun disfuntzioak diagnostikatu eta tratatzen ditu, osasun egoera alda dezaketenak.',
+			'Egiturazko osteopatia artikulazioen eta ehunen mugimendua baloratzen duen eskuzko terapia da. Kontsultan mugimendu-murrizketaren edo minaren jatorria identifikatzen dut, eta zure kasura egokitutako eskuzko teknikak aplikatzen ditut.',
 		'service.osteopathy.benefits-title': 'Osteopatiaren Onurak',
 		'service.osteopathy.benefit-1': 'Bizkar, lepo eta gerri-minaren arintzea',
 		'service.osteopathy.benefit-2': 'Burukomin eta migrainen tratamendua',
@@ -576,14 +576,15 @@ export const ui = {
 		'service.osteopathy.benefit-5': 'Zorabio eta burumakuren tratamendua',
 		'service.osteopathy.benefit-6':
 			'Nahasmendu digestibo funtzionalen hobekuntza',
-		'service.osteopathy.conditions-title': 'Zein patologia tratatzen ditugu?',
+		'service.osteopathy.conditions-title':
+			'Zein arazo tratatzen ditut kontsultan?',
 		'service.osteopathy.condition-1-title': 'Disko herniak',
 		'service.osteopathy.condition-1-text':
-			'Disko herniak eta protusioen tratamendua.',
+			'Disko-hernien eta protrusioen tratamendua.',
 		'service.osteopathy.condition-2-title': 'Ziatika',
 		'service.osteopathy.condition-2-text':
 			'Min irradiatua eta ziatika arazoen arintzea.',
-		'service.osteopathy.condition-3-title': 'Zerbikoalgiak',
+		'service.osteopathy.condition-3-title': 'Zerbikalgiak',
 		'service.osteopathy.condition-3-text':
 			'Tortikolis eta zerbikaletako minen tratamendua.',
 		'service.osteopathy.condition-4-title': 'ATM',
@@ -686,30 +687,30 @@ export const ui = {
 			'Fisioterapia zentroa Urnietan, Gipuzkoan. Minaren tratamendua, lesioak, errehabilitazioa, puntzio lehorra eta ariketa terapeutikoa.',
 		'service.physio.hero-title': 'Fisioterapia Gipuzkoan',
 		'service.physio.hero-subtitle':
-			'Zure ongizaterako tratamendu profesional eta pertsonalizatua',
-		'service.physio.what-is-title': 'Zure Fisioterapia Zentroa Urnietan',
+			'Banakako balorazioa eta zure lesiora edo minera egokitutako tratamendua',
+		'service.physio.what-is-title': 'Fisioterapia Urnietan',
 		'service.physio.what-is-text':
-			'Laguntza Fisioterapian fisioterapia zerbitzu oso bat eskaintzen dugu Gipuzkoan. Teknika eta ikuspegi desberdinak konbinatzen ditugu paziente bakoitzari tratamendu egokiena eskaintzeko.',
-		'service.physio.services-title': 'Gure fisioterapia zerbitzuak',
+			'Laguntza Fisioterapian min muskuloeskeletikoak, lesioak eta errehabilitazio-prozesuak artatzen ditut Urnietan. Terapia manuala, ariketa terapeutikoa eta teknika inbaditzaileak konbinatzen ditut zure balorazioak erakusten duenaren arabera.',
+		'service.physio.services-title': 'Fisioterapia tratamenduak',
 		'service.physio.service-1-title': 'Terapia Manuala',
 		'service.physio.service-1-text':
-			'Minaren eta muskulu-eskeletiko disfuntzioen tratamendurako eskuzko teknika espezializatuak.',
+			'Mina arintzeko eta artikulazio zein giharren mugikortasuna hobetzeko eskuzko teknikak.',
 		'service.physio.service-2-title': 'Osteopatia',
 		'service.physio.service-2-text':
-			'Gorputzaren ikuspegi globala sistema guztien oreka eta funtzioa berreskuratzeko.',
+			'Artikulazioen eta ehunen mugikortasunaren balorazioa eta eskuzko tratamendua.',
 		'service.physio.service-3-title': 'Ariketa Terapeutikoak',
 		'service.physio.service-3-text':
-			'Errehabilitaziorako eta lesioen prebentziorako ariketa programa pertsonalizatuak.',
+			'Lesioak errehabilitatzeko eta berriro min hartzea saihesteko zure gaitasunera egokitutako ariketa-programak.',
 		'service.physio.service-4-title': 'Puntzio Lehorra',
 		'service.physio.service-4-text':
-			'Trigger puntuen eta min miofaszialaren tratamendurako teknika inbaditzaile eraginkorra.',
+			'Orratz finarekin egindako teknika inbaditzailea, puntu gatilloak eta min miofasziala tratatzeko.',
 		'service.physio.service-5-title': 'Neuromodulazioa',
 		'service.physio.service-5-text':
 			'Minaren tratamendurako eta nerbio-sistemaren modulaziorako teknologia aurreratua.',
 		'service.physio.service-6-title': 'Ekografia',
 		'service.physio.service-6-text':
 			'Muskulu-eskeletiko lesioen balorazio zehatzerako irudiaren bidezko diagnostikoa.',
-		'service.physio.why-title': 'Zergatik aukeratu gu?',
+		'service.physio.why-title': 'Nola egiten dut lan kontsultan',
 		'service.physio.why-1': 'Arreta pertsonalizatu eta gertukoa',
 		'service.physio.why-2': 'Ebidentzia zientifikoan oinarritutako tratamendua',
 		'service.physio.why-3': 'Prestakuntza etengabe eta espezializatua',
