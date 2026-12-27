@@ -557,7 +557,7 @@ export const treatments: Treatment[] = [
 					'Banakako balorazio klinikoa neuromodulazioa aplikatu aurretik Urnietan',
 				whatIsTitle: 'Zer da neuromodulazio perkutaneoa?',
 				whatIsText:
-					'Neuromodulazio perkutaneoa fisioterapia inbaditzaileko teknika bat da: nerbio periferiko baten edo puntu motor baten ondoan kokatutako orratz finen bidez intentsitate baxuko korronte elektriko bat aplikatzen da. Nerbio-sistema estimulatzeko eta minarekiko sentikortasuna zein mugimenduaren kontrola lantzeko erabiltzen da.',
+					'Neuromodulazio perkutaneoa fisioterapia inbaditzaileko teknika bat da, eta nerbio periferiko baten edo puntu motor baten ondoan kokatutako orratz finen bidez intentsitate baxuko korronte elektriko bat aplikatzen da. Nerbio-sistema estimulatzeko eta minarekiko sentikortasuna zein mugimenduaren kontrola lantzeko erabiltzen da.',
 				detailText:
 					'Ez da tratamendu isolatu bat, ezta konponbide bakarra ere. Banakako plan baten barruan planteatzen dut, normalean terapia manualarekin eta ariketa terapeutikoarekin uztartuta, eta azterketa klinikoak zure kasuan egokia izan daitekeela adierazten duenean bakarrik. Orratzik edo korronterik nahi ez baduzu, beste aukera bat bilatuko dugu.',
 				sessionTitle: 'Nolakoa da neuromodulazioko saio bat',
@@ -582,12 +582,12 @@ export const treatments: Treatment[] = [
 				forWhomTitle: 'Noiz izan dezake zentzua?',
 				forWhom: [
 					{
-						title: 'Min irradia eta ziatika',
+						title: 'Min irradiatua eta ziatika',
 						text: 'Balorazioak nerbio-narritadura edo bizkarretik hankara zein besora zabaltzen diren ondoezak erakusten dituenean.'
 					},
 					{
 						title: 'Min iraunkorra',
-						text: 'Denbora daramaten ondoeza muskuloeskeletikoetan, mugitzen hasteko sentikortasuna modulatzea komeni denean.'
+						text: 'Denbora daramaten ondoez muskuloeskeletikoetan, mugitzen hasteko sentikortasuna modulatzea komeni denean.'
 					},
 					{
 						title: 'Muskulu-ahultasuna edo inhibizioa',
