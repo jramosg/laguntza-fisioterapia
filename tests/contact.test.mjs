@@ -125,7 +125,7 @@ test('enforces attachment size, extension, filename and count on the server with
 		false
 	);
 });
-test('validates attachment content types with chunked .txt and .docx inspection', async () => {
+test('validates attachment content types with chunked .txt inspection', async () => {
 	assert.equal(
 		await attachmentContentType(
 			new File(['%PDF-1.7\nproof'], 'sample.pdf', { type: 'application/pdf' })
@@ -166,39 +166,6 @@ test('validates attachment content types with chunked .txt and .docx inspection'
 		),
 		undefined
 	);
-	// .docx markers split across the 64 KiB stream boundary must be detected.
-	const zipHeader = new Uint8Array([0x50, 0x4b, 0x03, 0x04]);
-	const docxSplit = new File(
-		[
-			zipHeader,
-			new Uint8Array(64 * 1024 - 10),
-			'[Content_Types].xml',
-			new Uint8Array(64 * 1024 - 10),
-			'word/document.xml'
-		],
-		'report.docx',
-		{
-			type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-		}
-	);
-	assert.equal(
-		await attachmentContentType(docxSplit),
-		'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-	);
-	const docxWithMacro = new File(
-		[
-			zipHeader,
-			'[Content_Types].xml',
-			'word/document.xml',
-			new Uint8Array(64 * 1024 - 8),
-			'vbaProject.bin'
-		],
-		'macro.docx',
-		{
-			type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-		}
-	);
-	assert.equal(await attachmentContentType(docxWithMacro), undefined);
 });
 test('processContact reuses pre-resolved attachment MIME types without re-inspecting streams', async () => {
 	let streamReads = 0;

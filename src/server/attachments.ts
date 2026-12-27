@@ -20,15 +20,6 @@ const formats = {
 
 const STREAM_CHUNK_SIZE = 64 * 1024;
 const CONTROL_CHAR_PATTERN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
-const DOCX_CONTENT_TYPES = Buffer.from('[Content_Types].xml');
-const DOCX_WORD_DOCUMENT = Buffer.from('word/document.xml');
-const DOCX_VBA_PROJECT = Buffer.from('vbaProject.bin');
-const DOCX_OVERLAP_BYTES =
-	Math.max(
-		DOCX_CONTENT_TYPES.byteLength,
-		DOCX_WORD_DOCUMENT.byteLength,
-		DOCX_VBA_PROJECT.byteLength
-	) - 1;
 
 async function isValidUtf8Text(file: File): Promise<boolean> {
 	const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -54,51 +45,6 @@ async function isValidUtf8Text(file: File): Promise<boolean> {
 		const tail = decoder.decode();
 		if (CONTROL_CHAR_PATTERN.test(tail)) return false;
 		return true;
-	} catch {
-		await reader.cancel().catch(() => {});
-		return false;
-	} finally {
-		reader.releaseLock();
-	}
-}
-
-async function isValidDocxArchive(file: File): Promise<boolean> {
-	// Inspect ZIP filenames without decompressing or extracting untrusted data.
-	const reader = file.stream().getReader();
-	let hasContentTypes = false;
-	let hasWordDocument = false;
-	let overlap = Buffer.alloc(0);
-	try {
-		while (true) {
-			const { done, value } = await reader.read();
-			if (done) break;
-			if (!value || value.byteLength === 0) continue;
-			for (
-				let offset = 0;
-				offset < value.byteLength;
-				offset += STREAM_CHUNK_SIZE
-			) {
-				const slice = value.subarray(offset, offset + STREAM_CHUNK_SIZE);
-				const window =
-					overlap.byteLength > 0
-						? Buffer.concat([overlap, slice])
-						: Buffer.from(slice.buffer, slice.byteOffset, slice.byteLength);
-				if (window.includes(DOCX_VBA_PROJECT)) {
-					await reader.cancel();
-					return false;
-				}
-				if (!hasContentTypes && window.includes(DOCX_CONTENT_TYPES)) {
-					hasContentTypes = true;
-				}
-				if (!hasWordDocument && window.includes(DOCX_WORD_DOCUMENT)) {
-					hasWordDocument = true;
-				}
-				overlap = Buffer.from(
-					window.subarray(Math.max(0, window.byteLength - DOCX_OVERLAP_BYTES))
-				);
-			}
-		}
-		return hasContentTypes && hasWordDocument;
 	} catch {
 		await reader.cancel().catch(() => {});
 		return false;
@@ -133,6 +79,15 @@ export async function attachmentContentType(
 		return;
 	const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
 	if (!format.signature.every((byte, index) => bytes[index] === byte)) return;
-	if (extension === 'docx' && !(await isValidDocxArchive(file))) return;
+	if (extension === 'docx') {
+		// Inspect ZIP filenames without decompressing or extracting untrusted data.
+		const archive = Buffer.from(await file.arrayBuffer());
+		if (
+			!archive.includes(Buffer.from('[Content_Types].xml')) ||
+			!archive.includes(Buffer.from('word/document.xml')) ||
+			archive.includes(Buffer.from('vbaProject.bin'))
+		)
+			return;
+	}
 	return format.mime;
 }
