@@ -1,9 +1,23 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
+import { resolve } from 'node:path';
 import test from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { negotiateLanguage } from '../src/i18n/negotiation.ts';
-import { ui } from '../src/i18n/ui.ts';
 import { Practitioner } from '../src/config/practitioner.ts';
+
+const rootDir = resolve(import.meta.dirname, '..');
+const practitionerUrl = pathToFileURL(
+	resolve(rootDir, 'src/config/practitioner.ts')
+).href;
+const rawUi = readFileSync(
+	resolve(rootDir, 'src/i18n/ui.ts'),
+	'utf8'
+).replaceAll("'@config/practitioner'", JSON.stringify(practitionerUrl));
+const { ui } = await import(
+	`data:text/javascript;base64,${Buffer.from(stripTypeScriptTypes(rawUi), 'utf8').toString('base64')}`
+);
 
 test('a valid manual choice takes priority over browser preferences', () => {
 	assert.equal(negotiateLanguage('es', 'eu,es;q=0.5'), 'es');
