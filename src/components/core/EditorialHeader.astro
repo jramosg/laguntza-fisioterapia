@@ -129,7 +129,7 @@ const eu = lang === 'eu';
 	}
 	.header-inner {
 		max-width: 1440px;
-		height: 100px;
+		height: var(--lf-header-height);
 		padding: 0 64px;
 		margin: auto;
 		display: flex;
@@ -242,7 +242,6 @@ const eu = lang === 'eu';
 	}
 	@media (max-width: 960px) {
 		.header-inner {
-			height: 80px;
 			padding-inline: 24px;
 		}
 		.brand {
