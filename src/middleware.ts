@@ -1,11 +1,22 @@
-import { ActionError, getActionContext } from 'astro:actions';
 import { defineMiddleware } from 'astro:middleware';
 import { contactRateLimit } from './server/contact-delivery.ts';
 
-export const onRequest = defineMiddleware((context, next) => {
-	if (context.isPrerendered || context.request.method !== 'POST') {
+function isContactActionRequest(url: URL) {
+	const pathname = url.pathname.replace(/\/$/, '');
+	if (pathname === '/_actions/contact') return true;
+	const actionParam = url.searchParams.get('_action');
+	return actionParam?.replace(/\/$/, '') === 'contact';
+}
+
+export const onRequest = defineMiddleware(async (context, next) => {
+	if (
+		context.isPrerendered ||
+		context.request.method !== 'POST' ||
+		!isContactActionRequest(context.url)
+	) {
 		return next();
 	}
+	const { ActionError, getActionContext } = await import('astro:actions');
 	const { action, serializeActionResult } = getActionContext(context);
 	if (!action || action.name.replace(/\/$/, '') !== 'contact') {
 		return next();
