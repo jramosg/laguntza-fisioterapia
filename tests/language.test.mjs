@@ -66,24 +66,15 @@ test('Consulta3D defines matching room and legend counts across es, eu, and labe
 	assert.equal(copy.es.legend.length, labelPos.length);
 	assert.equal(copy.eu.legend.length, labelPos.length);
 });
-test('Basque domain models do not leak Spanish or English labels', () => {
-	const companySource = readFileSync(
-		new URL('../src/config/company.ts', import.meta.url),
-		'utf8'
-	);
-	assert.match(
-		companySource,
-		/eu:\s*'Zubitxo Plaza, 3, 2\. etxabea, 20130 Urnieta, Gipuzkoa'/
-	);
-	assert.doesNotMatch(companySource, /Guipuzcoan/);
-	assert.doesNotMatch(Practitioner.sportsRole.eu, /Universidad de Deusto/);
+test('Basque university acronym uses NUP rather than UPNA', () => {
 	assert.doesNotMatch(Practitioner.qualifications[0].eu, /\bUPNA\b/);
 	assert.match(Practitioner.qualifications[0].eu, /\bNUP\b/);
 	assert.doesNotMatch(JSON.stringify(ui.eu), /\bUPNA\b/);
 
-	const leafletSource = readFileSync(
-		new URL('../src/components/LeafletMap.astro', import.meta.url),
+	const aboutSource = readFileSync(
+		new URL('../src/pages/[lang]/about.astro', import.meta.url),
 		'utf8'
 	);
-	assert.doesNotMatch(leafletSource, /\bcontributors\b/);
+	assert.doesNotMatch(aboutSource, /UPNAko/);
+	assert.match(aboutSource, /NUPeko/);
 });

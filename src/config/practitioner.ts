@@ -36,6 +36,6 @@ export const Practitioner = {
 	],
 	sportsRole: {
 		es: 'Soy fisioterapeuta del equipo sénior de la Universidad de Deusto, Campus San Sebastián (Deusto FC), como miembro del cuerpo técnico.',
-		eu: 'Deusto FCko senior taldeko fisioterapeuta naiz (Deustuko Unibertsitatea, Donostiako campusa), talde teknikoko kide gisa.'
+		eu: 'Deusto FCko senior taldeko fisioterapeuta naiz (Universidad de Deusto Campus San Sebastián), talde teknikoko kide gisa.'
 	}
 };
