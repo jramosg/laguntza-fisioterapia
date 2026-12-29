@@ -10,11 +10,6 @@ export const ui = {
 		'nav.about': 'Sobre mí',
 		'nav.consulta': 'La consulta',
 		'nav.contact': 'Contacto',
-		'Laguntza fisioterapiari buruz': 'Sobre Laguntza Fisioterapia',
-		Euskera: 'Euskera',
-		'Kaixo!': '¡Hola!',
-		'Ireki menua': 'Abrir menú',
-		'Itxi menua': 'Cerrar menú',
 		'seo.main-description':
 			'Fisioterapia, osteopatía y terapia manual en Gipuzkoa. Centro especializado en rehabilitación y ejercicio terapéutico en Urnieta, Guipúzcoa. Tratamiento del dolor, punción seca y neuromodulación. Fisioterapeuta profesional cerca de Donostia, San Sebastián, Hernani y Andoain. Atención personalizada Gipuzkoa.',
 		'Menua ireki': 'Abrir menú',
@@ -27,10 +22,6 @@ export const ui = {
 		WhatsAppez: 'Por WhatsApp',
 		Emailez: 'Por email',
 		'whatsapp-msg': 'Hola, me gustaría pedir información.',
-		Bisitatu: 'Visítanos',
-		'Ireki mapan': 'Abrir en el mapa',
-		'Gure kokalekua': 'Nuestra ubicación',
-		'Dagoeneko irekita!': '¡Ya hemos abierto!',
 		'home.h1': 'Fisioterapia y Osteopatía en Gipuzkoa',
 		'home.h1.subtitle':
 			'Centro de fisioterapia en Urnieta · Tratamiento personalizado y rehabilitación',
@@ -39,14 +30,8 @@ export const ui = {
 		'developed-by': 'Diseñado y desarrollado por:',
 		'quick-link': 'Enlaces directos',
 		'theme-switcher': 'Cambiar tema',
-		'Kontaktuan jarri': 'Ponte en contacto',
-		'Hurrengo moduetan jarri zaitezke harremanetan:':
-			'Puedes ponerte en contacto de las siguientes maneras:',
 		'working-hours':
 			'Lunes y miércoles: 08:00–13:30 y 19:30–21:30 · Martes y jueves: 08:00–13:30 · Viernes: 15:00–21:30',
-		Deitu: 'Llamar',
-		Idatzi: 'Escribir',
-		'Bidali WhatsAppa': 'Enviar WhatsApp',
 		'we-respond-soon': 'Te responderemos pronto.',
 		'we-respond-inmediately': 'Te responderemos de inmediato.',
 		'inauguration.title': 'Inauguración',
@@ -323,87 +308,10 @@ export const ui = {
 		'home.service-card-4-title': 'Rehabilitación',
 		'home.service-card-4-desc':
 			'Programas de ejercicio terapéutico personalizados para tu recuperación funcional completa.',
-		'Hitzordua hartu': 'Pedir cita',
 		'nav.main': 'Navegación principal',
 		'footer.call': 'Llamar a',
 		'footer.go-to': 'Ir a',
 		'footer.scroll-down': 'Desplazarse hacia abajo',
-		// --- Service depth: shared across the four service pages ----------
-		'service.common.sessions-title': '¿Cuántas sesiones voy a necesitar?',
-		'service.common.safety-title': 'Cuándo conviene pasar antes por el médico',
-		'service.common.local-title': 'Dónde estamos y cómo llegar',
-		'service.common.local-text':
-			'La consulta está en Urnieta, a unos quince minutos de Donostia y a cinco de Hernani y Andoain. Se llega bien en coche y hay sitio para aparcar en la calle sin complicaciones. Si vienes en autobús, la línea que une Donostia con Andoain para a pocos minutos andando. Trabajo con cita previa y sin salas de espera llenas: reservo el tiempo de cada persona para que no tengas que esperar ni ir con prisa.',
-		'service.common.faq-title': 'Preguntas frecuentes',
-		'service.common.first-visit-q': '¿Qué llevo a la primera sesión?',
-		'service.common.first-visit-a':
-			'Ropa cómoda con la que te puedas mover, y cualquier informe, radiografía o resonancia que tengas a mano. No hace falta que traigas nada más. Si te han operado o estás en tratamiento con otro profesional, cuéntamelo al principio: cambia bastante cómo planteo la sesión.',
-		'service.common.pain-q': '¿Duele el tratamiento?',
-		'service.common.pain-a':
-			'Algunas técnicas pueden resultar molestas mientras se aplican, sobre todo si la zona está muy sensible, pero el tratamiento no tiene por qué ser doloroso para funcionar. Vamos ajustando la intensidad según lo que notes. Si algo te resulta demasiado, se cambia: no hay ningún beneficio en aguantar por aguantar.',
-		'service.common.insurance-q': '¿Trabajáis con mutuas?',
-		'service.common.insurance-a':
-			'Atiendo de forma privada, con factura. Muchas pólizas de reembolso cubren parte del importe si presentas la factura, así que merece la pena preguntar en tu seguro antes de empezar.',
-
-		// --- Physiotherapy page depth -------------------------------------
-		'service.physio.deep-text':
-			'En la práctica, eso significa que la primera sesión es sobre todo escuchar y explorar. Me interesa saber cuándo empezó, qué lo empeora, qué lo alivia, cómo duermes y qué es lo que no puedes hacer y te importa. A partir de ahí exploro movimiento, fuerza y sensibilidad de la zona, y te explico qué creo que está pasando con palabras normales. Salir de la consulta entendiendo tu problema forma parte del tratamiento: es lo que te permite tomar decisiones el resto de la semana, cuando no estás aquí.',
-		'service.physio.session-title': 'Cómo es una primera sesión',
-		'service.physio.session-1-title': 'Hablamos',
-		'service.physio.session-1-text':
-			'Veinte minutos largos de historia clínica: cuándo empezó, cómo ha evolucionado, qué has probado ya y qué necesitas volver a hacer.',
-		'service.physio.session-2-title': 'Valoración física',
-		'service.physio.session-2-text':
-			'Exploro movilidad, fuerza, control y sensibilidad de la zona y de las que están alrededor, porque el sitio donde duele no siempre es el origen.',
-		'service.physio.session-3-title': 'Te explico qué veo',
-		'service.physio.session-3-text':
-			'Sin tecnicismos innecesarios, con los plazos realistas y diciéndote también lo que no sé todavía.',
-		'service.physio.session-4-title': 'Empezamos a tratar',
-		'service.physio.session-4-text':
-			'Tratamiento en la misma sesión y dos o tres cosas concretas para hacer en casa. Pocas y bien hechas antes que una lista que nadie cumple.',
-		'service.physio.sessions-text':
-			'Depende mucho del problema, pero para orientarte: una molestia reciente y localizada suele responder en tres o cuatro sesiones. Un dolor que llevas meses arrastrando o una lesión con pérdida de fuerza necesita más tiempo, normalmente entre seis y diez sesiones repartidas a lo largo de unas semanas, con el trabajo activo ganando peso a medida que avanzamos. En la segunda o tercera visita ya tenemos información suficiente para decirte si vas por buen camino. Si a las tres o cuatro sesiones no hay ningún cambio, lo revisamos o te derivo: insistir con lo mismo esperando otro resultado no es un plan.',
-		'service.physio.safety-text':
-			'La fisioterapia resuelve la mayoría de los dolores musculoesqueléticos, pero no todos los dolores son musculoesqueléticos. Si el dolor apareció tras un golpe fuerte y no puedes apoyar o mover la zona, si va acompañado de fiebre, pérdida de peso sin explicación o dolor nocturno que no cede con ningún cambio de postura, si notas pérdida de fuerza que va a más, o si hay alteraciones para controlar esfínteres, lo primero es una valoración médica. Llámame igualmente y te orientaré, pero en esos casos el orden correcto es médico primero.',
-		'service.physio.faq-1-q': '¿Necesito volante o derivación médica?',
-		'service.physio.faq-1-a':
-			'No. Puedes pedir cita directamente. Si durante la valoración veo algo que necesita una prueba de imagen o la opinión de un médico, te lo digo y te ayudo a orientarte.',
-		'service.physio.faq-2-q': '¿Cuánto dura cada sesión?',
-		'service.physio.faq-2-a':
-			'La primera unos sesenta minutos, porque la valoración necesita tiempo. Las siguientes entre cuarenta y cinco y cincuenta, según lo que toque ese día.',
-		'service.physio.faq-3-q': '¿Cada cuánto tengo que venir?',
-		'service.physio.faq-3-a':
-			'Al principio suele ser una vez por semana. En cuanto la cosa se estabiliza espaciamos las citas, porque el objetivo es que dejes de necesitarlas, no que vengas indefinidamente.',
-
-		// --- Osteopathy page depth ----------------------------------------
-		'service.osteopathy.deep-text':
-			'La osteopatía no es una alternativa a la fisioterapia: es una forma de mirar y de tratar que uso dentro de ella cuando el caso lo pide. Me sirve especialmente cuando el dolor no se explica del todo por la zona donde aparece, cuando hay restricciones de movilidad que se repiten siempre en el mismo sitio, o cuando alguien lleva tiempo tratándose solo el punto que duele sin mirar lo que hay alrededor. El razonamiento sigue siendo clínico y las expectativas, realistas: trabajo sobre movilidad, dolor y función, no sobre supuestos desajustes que habría que corregir de por vida.',
-		'service.osteopathy.session-title': 'Cómo es una sesión de osteopatía',
-		'service.osteopathy.session-1-title': 'Historia y contexto',
-		'service.osteopathy.session-1-text':
-			'Antecedentes, cirugías, golpes antiguos, trabajo y descanso. En osteopatía el historial largo aporta bastante.',
-		'service.osteopathy.session-2-title': 'Valoración global',
-		'service.osteopathy.session-2-text':
-			'Exploro la zona que te molesta y también la movilidad de las regiones que se relacionan con ella.',
-		'service.osteopathy.session-3-title': 'Tratamiento manual',
-		'service.osteopathy.session-3-text':
-			'Técnicas articulares, de tejidos blandos y viscerales según lo que haya encontrado, siempre dentro de lo que toleras.',
-		'service.osteopathy.session-4-title': 'Qué esperar después',
-		'service.osteopathy.session-4-text':
-			'Te digo qué es normal notar las siguientes cuarenta y ocho horas y qué haríamos en la próxima cita.',
-		'service.osteopathy.sessions-text':
-			'Con la osteopatía suelo plantear un bloque corto y valorar. Tres o cuatro sesiones separadas por una o dos semanas dan margen suficiente para ver si el enfoque está funcionando en tu caso. Si responde bien, muchas veces se puede espaciar a mantenimiento puntual. Si a las tres sesiones no hay cambios en el dolor ni en la movilidad, cambiamos de enfoque o lo miramos desde otro lado: no tiene sentido encadenar sesiones por inercia.',
-		'service.osteopathy.safety-text':
-			'Hay situaciones en las que las técnicas manipulativas no están indicadas, y forman parte de la valoración: fracturas recientes, osteoporosis avanzada, tratamiento anticoagulante, infecciones activas, algunos problemas vasculares cervicales o sospecha de patología grave. Por eso pregunto por antecedentes y medicación antes de tocar nada. Si algo no está indicado, te lo digo y trabajamos de otra manera, que casi siempre es posible.',
-		'service.osteopathy.faq-1-q': '¿La osteopatía sirve para todo?',
-		'service.osteopathy.faq-1-a':
-			'No, y desconfía de quien te diga lo contrario. Es útil en dolores y restricciones del sistema musculoesquelético. Fuera de ahí, lo honesto es derivarte a quien corresponda.',
-		'service.osteopathy.faq-2-q': '¿Es normal notar molestias después?',
-		'service.osteopathy.faq-2-a':
-			'Es frecuente notar la zona algo cargada o sensible durante uno o dos días, parecido a después de entrenar. Si va a más o aparece algo distinto de lo que hablamos, llámame.',
-		'service.osteopathy.faq-3-q': '¿Hace falta que crujan las articulaciones?',
-		'service.osteopathy.faq-3-a':
-			'No. Ese sonido no mide si la técnica ha funcionado, y hay muchas formas de mejorar la movilidad sin manipular. Si prefieres que no lo haga, se hace de otra manera.',
 
 		// --- Manual therapy page depth ------------------------------------
 		'service.manual-therapy.deep-text':
@@ -476,6 +384,8 @@ export const ui = {
 		'nav.contact': 'Kontaktua',
 		'seo.main-description':
 			'Fisioterapia eta osteopatia Urnietan, Gipuzkoan. Errehabilitazioa, terapia manuala, ariketa terapeutikoa eta minaren tratamendua Donostiatik gertu.',
+		'Menua ireki': 'Menua ireki',
+		'Menua itxi': 'Menua itxi',
 
 		'contact-jarri': 'Jarri',
 		'contact-kontaktuan': 'kontaktuan',
@@ -485,6 +395,8 @@ export const ui = {
 		WhatsAppez: 'WhatsAppez',
 		Emailez: 'Emailez',
 		'whatsapp-msg': 'Kaixo, informazioa eskatu nahi nuke.',
+		'Ikusi gehiago': 'Ikusi gehiago',
+		'Orri nagusira joan': 'Orri nagusira joan',
 		'developed-by': 'Diseñadore eta garatzaileak:',
 		'quick-link': 'Esteka azkarrak',
 		'theme-switcher': 'Aldatu itxura',
@@ -502,7 +414,6 @@ export const ui = {
 		'inauguration.location': 'Kokalekua',
 		'inauguration.rsvp': 'Bertaratze Berrespena',
 		'inauguration.looking-forward': 'Zure presentzia espero dugu',
-		'inauguration.dress': 'Etiketea: Eleganteki informala',
 		'gallery.title': 'Inaugurazioaren Galeria',
 		'gallery.thank-you': 'Eskerrik asko etortzeagatik!',
 		'gallery.message':
@@ -526,7 +437,7 @@ export const ui = {
 			'Laguntza Fisioterapia Urnietan ireki nuen hazi naizen herrian lan egiteko eta urrun joan beharrik gabe gertuko eta kalitatezko fisioterapia eskaintzeko. Urnietako eta Donostia, Hernani, Andoain, Astigarraga eta Villabona bezalako inguruko herrietako bizilagunek tratamendu indibidual eta ondo oinarritua eskura izatea nahi dut. Kontsulta Zubitxo Plazan dago, Urnietaren erdian, sarbide errazarekin eta inguruko aparkalekuarekin. Lesio batetik berreskuratzen ari diren edo prebentzioa eta erreadaptazioa lantzen duten kirolariak, autonomia eta oreka mantendu nahi duten adineko pertsonak, lan-jarduerarekin lotutako minak dituzten langileak eta min muskuloeskeletikoak konpondu edo mugikortasuna zaindu nahi duen edonor artatzen dut. Fisioterapia eskuragarri eta zuzenean sinesten dut. Horregatik mantentzen ditut astelehenetik ostiralera ordutegi malguak, banakako arreta eta kontsultan kasu bakoitza zehaztasunez baloratzeko eta tratatzeko beharrezko ekipamendua.',
 		'about.credentials-title': 'Formakuntza eta kualifikazioak',
 		'about.credentials-text':
-			'Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (UPNA). Nire prestakuntzak honako titulu eta espezializazio hauek biltzen ditu:',
+			'Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (NUP). Nire prestakuntzak honako titulu eta espezializazio hauek biltzen ditu:',
 		'video.puncture-aria-label':
 			'Fisioterapia inbaditzailea Laguntza Fisioterapian',
 		'video.puncture-transcript':
@@ -729,7 +640,7 @@ export const ui = {
 		'home.value-proposition':
 			'Laguntza Fisioterapian pertsona bakoitzak bere egoerara egokitutako tratamendua merezi duela sinesten dugu. Urnietako gure zentrotik, Gipuzkoan, fisioterapia zerbitzu integrala eskaintzen dugu, non tratamendu bakoitza balorazio sakon batekin hasten den zure arazoa ulertzeko eta zuretzako plan espezifiko bat diseinatzeko. Fisioterapia, osteopatia eta terapia manualeko teknika eraginkorrenak konbinatzen ditugu puntzio lehorra, neuromodulazioa eta ekografia diagnostikoa bezalako tresna aurreratuekin. Gure ikuspegia, ebidentzia zientifikoan oinarritua, emaitza erreal eta iraunkorrak eskaintzeko aukera ematen digu. Kirol lesio batetik berreskuratu, min kronikoa arindu, ebakuntza baten ondoren errehabilitatu edo ariketa terapeutikoaren bidez zure bizi-kalitatea hobetu behar duzun, Laguntzan zure bila zabiltzan arreta profesional eta gertukoa aurkituko duzu. Kirolariei, adineko pertsonei, paziente postkirurgikoei eta bere ongizate fisikoa hobetu nahi duen edonori arreta ematen diegu Gipuzkoan. Gure konpromisoa zure berreskurapeneko pauso guztietan laguntzea da, lehen baloraziotik zure osasun helburuak lortu arte.',
 		'home.about-title': 'Ezagutu zure fisioterapeuta',
-		'home.about-text': `${Practitioner.name} naiz, COFPVko ${Practitioner.registrationNumber} zenbakiko fisioterapeuta kolegiatua. Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (UPNA), eta Fisioterapia Inbaditzaileko, Kirol Erreadaptazioko eta Egiturazko Osteopatiako masterrak ditut. ${Practitioner.sportsRole.eu} Laguntza Fisioterapian, Urnietan, nire lana zu entzunez eta zure egoera baloratuz hasten da, zure helburuetara egokitutako tratamendua zurekin adosteko.`,
+		'home.about-text': `${Practitioner.name} naiz, COFPVko ${Practitioner.registrationNumber} zenbakiko fisioterapeuta kolegiatua. Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (NUP), eta Fisioterapia Inbaditzaileko, Kirol Erreadaptazioko eta Egiturazko Osteopatiako masterrak ditut. ${Practitioner.sportsRole.eu} Laguntza Fisioterapian, Urnietan, nire lana zu entzunez eta zure egoera baloratuz hasten da, zure helburuetara egokitutako tratamendua zurekin adosteko.`,
 		'home.about-cta': 'Ezagutu nire ibilbide osoa',
 		'home.services-overview-title': 'Behar bakoitzera egokitutako tratamenduak',
 		'home.services-overview-text':
@@ -834,6 +745,13 @@ export const ui = {
 		'service.rehab.faq-4-a':
 			'Abiapuntuarekin alderatuz: zeregin bat nola egiten duzun, zenbateko mugimendua edo indarra duzun eta jarduera nola jasaten duzun. Zure sentsazioak eta zailtasunak ere kontuan hartzen ditugu helburuak berrikustean.'
 	}
-};
+} as const;
 
 export type Langs = keyof typeof ui;
+export type UiKey = keyof typeof ui.es;
+
+type AssertExactKeys<
+	A extends Record<keyof B, string>,
+	B extends Record<keyof A, string>
+> = [A, B];
+export type _UiKeyParity = AssertExactKeys<typeof ui.es, typeof ui.eu>;
