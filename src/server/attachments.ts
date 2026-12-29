@@ -18,6 +18,41 @@ const formats = {
 	}
 };
 
+const STREAM_CHUNK_SIZE = 64 * 1024;
+const CONTROL_CHAR_PATTERN = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
+
+async function isValidUtf8Text(file: File): Promise<boolean> {
+	const decoder = new TextDecoder('utf-8', { fatal: true });
+	const reader = file.stream().getReader();
+	try {
+		while (true) {
+			const { done, value } = await reader.read();
+			if (done) break;
+			if (!value || value.byteLength === 0) continue;
+			for (
+				let offset = 0;
+				offset < value.byteLength;
+				offset += STREAM_CHUNK_SIZE
+			) {
+				const slice = value.subarray(offset, offset + STREAM_CHUNK_SIZE);
+				const text = decoder.decode(slice, { stream: true });
+				if (CONTROL_CHAR_PATTERN.test(text)) {
+					await reader.cancel();
+					return false;
+				}
+			}
+		}
+		const tail = decoder.decode();
+		if (CONTROL_CHAR_PATTERN.test(tail)) return false;
+		return true;
+	} catch {
+		await reader.cancel().catch(() => {});
+		return false;
+	} finally {
+		reader.releaseLock();
+	}
+}
+
 const EOCD_SIGNATURE = 0x06054b50;
 const ZIP64_EOCD_LOCATOR_SIGNATURE = 0x07064b50;
 const CDFH_SIGNATURE = 0x02014b50;
@@ -225,15 +260,7 @@ export async function attachmentContentType(
 			!['text/plain', 'application/octet-stream'].includes(declared)
 		)
 			return;
-		try {
-			const text = new TextDecoder('utf-8', { fatal: true }).decode(
-				await file.arrayBuffer()
-			);
-			if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text)) return;
-			return 'text/plain';
-		} catch {
-			return;
-		}
+		return (await isValidUtf8Text(file)) ? 'text/plain' : undefined;
 	}
 	const format = formats[extension as keyof typeof formats];
 	if (

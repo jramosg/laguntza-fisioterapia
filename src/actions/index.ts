@@ -11,7 +11,9 @@ export const server = {
 		input: contactSchema,
 		handler: async (input, context) => {
 			try {
-				return await submitContact(input, context.clientAddress);
+				return await submitContact(input, context.clientAddress, {
+					rateLimitChecked: Boolean(context.locals.contactRateLimitChecked)
+				});
 			} catch (error) {
 				const status =
 					error instanceof ContactSubmissionError ? error.status : 500;

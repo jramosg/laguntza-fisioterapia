@@ -173,8 +173,10 @@ def render_nginx(
         f"location = /{language}/legal/ {{ {proxy} }}\n" for language in ("es", "eu")
     )
     zone = f"laguntza_{environment}_actions"
+    conn_zone = f"laguntza_{environment}_action_conns"
     return f"""# Managed by Laguntza deployment; environment: {environment}
 limit_req_zone $binary_remote_addr zone={zone}:1m rate=10r/m;
+limit_conn_zone $binary_remote_addr zone={conn_zone}:1m;
 server {{
     listen 80;
     server_name {domain}{alias};
@@ -207,8 +209,10 @@ server {{
     location = / {{ {proxy} }}
     {legal}
     location ^~ /_actions/ {{
-        limit_req zone={zone} burst=10 nodelay;
+        limit_req zone={zone} burst=2 nodelay;
         limit_req_status 429;
+        limit_conn {conn_zone} 2;
+        limit_conn_status 429;
         {proxy}
     }}
     {api}

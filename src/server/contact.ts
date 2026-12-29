@@ -21,7 +21,8 @@ export type SendEmail = (
 export async function processContact(
 	input: ContactInput,
 	settings: EmailSettings,
-	send: SendEmail
+	send: SendEmail,
+	attachmentContentTypes?: readonly string[]
 ) {
 	if (!settings.enabled) return { delivered: false };
 	if (!settings.from || !settings.companyEmail)
@@ -45,10 +46,12 @@ export async function processContact(
 		...rendered,
 		...(bcc?.length ? { bcc } : {}),
 		attachments: await Promise.all(
-			input.attachments.map(async file => ({
+			input.attachments.map(async (file, index) => ({
 				filename: file.name,
 				content: Buffer.from(await file.arrayBuffer()).toString('base64'),
-				contentType: (await attachmentContentType(file))!
+				contentType:
+					attachmentContentTypes?.[index] ??
+					(await attachmentContentType(file))!
 			}))
 		)
 	};
