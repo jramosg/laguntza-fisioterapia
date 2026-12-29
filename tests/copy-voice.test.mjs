@@ -9,12 +9,14 @@ const rootDir = resolve(import.meta.dirname, '..');
 const practitionerUrl = pathToFileURL(
 	resolve(rootDir, 'src/config/practitioner.ts')
 ).href;
+const scheduleUrl = pathToFileURL(
+	resolve(rootDir, 'src/config/schedule.ts')
+).href;
 
 async function loadTsModule(relativePath) {
-	const raw = readFileSync(resolve(rootDir, relativePath), 'utf8').replaceAll(
-		"'@config/practitioner'",
-		JSON.stringify(practitionerUrl)
-	);
+	const raw = readFileSync(resolve(rootDir, relativePath), 'utf8')
+		.replaceAll("'@config/practitioner'", JSON.stringify(practitionerUrl))
+		.replaceAll("'./schedule'", JSON.stringify(scheduleUrl));
 	const js = stripTypeScriptTypes(raw);
 	const encoded = Buffer.from(js, 'utf8').toString('base64');
 	return import(`data:text/javascript;base64,${encoded}`);

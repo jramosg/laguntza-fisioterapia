@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { ClinicSchedule, ClinicScheduleNote } from '@config/company';
 
 interface Props {
 	lang: 'es' | 'eu';
@@ -10,24 +11,17 @@ const labels =
 	lang === 'eu'
 		? {
 				title: 'Ordutegia',
-				note: 'Aldez aurreko hitzorduarekin',
-				mondayWednesday: 'Astelehena eta asteazkena',
-				tuesdayThursday: 'Asteartea eta osteguna',
-				friday: 'Ostirala'
+				note: ClinicScheduleNote.eu
 			}
 		: {
 				title: 'Horario',
-				note: 'Atención con cita previa',
-				mondayWednesday: 'Lunes y miércoles',
-				tuesdayThursday: 'Martes y jueves',
-				friday: 'Viernes'
+				note: ClinicScheduleNote.es
 			};
 
-const schedule = [
-	{ days: labels.mondayWednesday, times: ['08:00–13:30', '19:30–21:30'] },
-	{ days: labels.tuesdayThursday, times: ['08:00–13:30'] },
-	{ days: labels.friday, times: ['15:00–21:30'] }
-];
+const schedule = ClinicSchedule[lang].map(({ days, slots }) => ({
+	days,
+	times: slots
+}));
 ---
 
 <section class="opening-hours" aria-labelledby="opening-hours-title">

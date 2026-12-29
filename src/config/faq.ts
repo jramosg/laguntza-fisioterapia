@@ -1,5 +1,6 @@
 import type { Langs } from '@i18n/ui';
 import { Practitioner } from '@config/practitioner';
+import { formatClinicScheduleText } from './schedule';
 
 export type FaqItem = { q: string; a: string };
 
@@ -36,8 +37,8 @@ const faq: FaqSource[] = [
 			es: '¿Cuál es el horario?'
 		},
 		a: {
-			eu: 'Astelehena eta asteazkena: 08:00–13:30 eta 19:30–21:30. Asteartea eta osteguna: 08:00–13:30. Ostirala: 15:00–21:30.',
-			es: 'Lunes y miércoles: 08:00–13:30 y 19:30–21:30. Martes y jueves: 08:00–13:30. Viernes: 15:00–21:30.'
+			eu: formatClinicScheduleText('eu'),
+			es: formatClinicScheduleText('es')
 		}
 	},
 	{

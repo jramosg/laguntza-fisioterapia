@@ -3,12 +3,22 @@ import BrandLogo from '@images/logos/logo-white-horizontal.svg';
 import { Icon } from 'astro-icon/components';
 import { getLangFromUrl } from '@i18n/utils';
 import { home } from '@config/home';
-import { Address, Phone, WhatsApp, Email } from '@config/company';
+import {
+	Address,
+	ClinicSchedule,
+	ClinicScheduleNote,
+	Email,
+	Phone,
+	WhatsApp
+} from '@config/company';
+import { getServiceBookingUrl } from '@lib/service-booking';
 import ThemeSwitcher from '@components/theme-switcher/ThemeSwitcher.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
-const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const bookingUrl = getServiceBookingUrl(lang, Astro.url);
+const schedule = ClinicSchedule[lang];
+const scheduleNote = ClinicScheduleNote[lang];
 const paths = ['services/', 'about/', 'consulta/', 'contact/'];
 const webCreditUrl =
 	lang === 'eu'
@@ -71,6 +81,16 @@ const webCreditUrl =
 				Instagram
 			</a>
 		</nav>
+	</div>
+	<div class="footer-hours" aria-label={c.visitHoursLabel}>
+		<p class="label">{c.visitHoursLabel}</p>
+		<dl class="footer-hours-list">
+			{schedule.map(row => <div>
+				<dt>{row.days}</dt>
+				<dd>{row.times}</dd>
+			</div>)}
+		</dl>
+		<p class="footer-hours-note">{scheduleNote}</p>
 	</div>
 	<div class="footer-bottom">
 		<span>© {new Date().getFullYear()} Laguntza Fisioterapia</span>
@@ -168,6 +188,47 @@ const webCreditUrl =
 	.footer-email span {
 		min-width: 0;
 		overflow-wrap: anywhere;
+	}
+	.footer-hours {
+		border-top: 1px solid #ffffff24;
+		padding: 24px 0;
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 16px 32px;
+		flex-wrap: wrap;
+	}
+	.footer-hours .label {
+		margin: 0;
+	}
+	.footer-hours-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 28px;
+		margin: 0;
+		flex: 1;
+	}
+	.footer-hours-list > div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 8px;
+		font-size: 12px;
+		line-height: 1.5;
+	}
+	.footer-hours-list dt {
+		color: #f5f6f3;
+		font-weight: 500;
+	}
+	.footer-hours-list dd {
+		margin: 0;
+		color: #bdd0d5;
+	}
+	.footer-hours-note {
+		margin: 0;
+		font-size: 11px;
+		color: #bdd0d5;
+		white-space: nowrap;
 	}
 	.footer-bottom {
 		border-top: 1px solid #ffffff24;

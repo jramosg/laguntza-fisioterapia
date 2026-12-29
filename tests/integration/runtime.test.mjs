@@ -499,6 +499,31 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('unified clinic split hours render across homepage, contact page, service CTA, and footer in both languages', async () => {
+	for (const [path, dayLabel] of [
+		['/es/', 'Lunes y miércoles'],
+		['/eu/', 'Astelehena eta asteazkena'],
+		['/es/contact/', 'Lunes y miércoles'],
+		['/eu/contact/', 'Astelehena eta asteazkena'],
+		['/es/services/osteopatia-gipuzkoa/', 'Lunes y miércoles'],
+		['/eu/services/osteopatia-gipuzkoa/', 'Astelehena eta asteazkena']
+	]) {
+		const response = await fetch(`${base}${path}`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+		assert.ok(html.includes(dayLabel), `Expected schedule days on ${path}`);
+		assert.ok(
+			html.includes('08:00–13:30 · 19:30–21:30'),
+			`Expected split hours on ${path}`
+		);
+		assert.ok(html.includes('15:00–21:30'), `Expected Friday hours on ${path}`);
+		assert.ok(
+			html.includes('class="footer-hours"'),
+			`Expected footer hours strip on ${path}`
+		);
+	}
+});
+
 test('Basque pages emit localized JSON-LD and Open Graph metadata while Spanish pages stay unchanged', async () => {
 	const extractJsonLd = html =>
 		[
