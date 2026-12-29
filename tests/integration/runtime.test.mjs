@@ -164,6 +164,54 @@ test('rejects executable content disguised as an allowed attachment', async () =
 	});
 	assert.equal(response.status, 400);
 });
+test('accepts valid DOCX attachments and rejects macro or comment-spoofed DOCX uploads', async () => {
+	const docxMime =
+		'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+	const validDocx = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' }
+	]);
+	const validForm = makeForm();
+	validForm.append(
+		'attachments',
+		new File([validDocx], 'valid.docx', { type: docxMime })
+	);
+	const okResponse = await fetch(`${base}/_actions/contact/`, {
+		method: 'POST',
+		headers: { Origin: base },
+		body: validForm
+	});
+	assert.equal(okResponse.status, 200);
+
+	const upperVbaZip = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word/VBAPROJECT.BIN', data: 'inert' }
+	]);
+	const commentZip = buildZip(
+		[{ name: 'inert.txt', data: 'not a docx' }],
+		'[Content_Types].xml word/document.xml'
+	);
+	const renamedBinZip = buildZip([
+		{ name: '[Content_Types].xml', data: '<Types/>' },
+		{ name: 'word/document.xml', data: '<w:document/>' },
+		{ name: 'word/customMacro.bin', data: 'inert' }
+	]);
+
+	for (const archive of [upperVbaZip, commentZip, renamedBinZip]) {
+		const form = makeForm();
+		form.append(
+			'attachments',
+			new File([archive], 'bypass.docx', { type: docxMime })
+		);
+		const response = await fetch(`${base}/_actions/contact/`, {
+			method: 'POST',
+			headers: { Origin: base },
+			body: form
+		});
+		assert.equal(response.status, 400);
+	}
+});
 test('rejects request bodies exceeding the configured 16 MiB limit', async () => {
 	const form = makeForm();
 	form.append(
@@ -201,10 +249,118 @@ test('accepts the validated HTTPS origin forwarded by Nginx', async () => {
 	});
 	assert.equal(response.status, 200);
 });
-test('missing pages return the bilingual custom 404', async () => {
-	const response = await fetch(`${base}/not-a-real-page/`);
-	assert.equal(response.status, 404);
-	assert.match(await response.text(), /missing-page/);
+test('missing pages return the bilingual custom 404 without hreflang links', async () => {
+	for (const missingPath of ['/not-a-real-page/', '/es/not-a-real-page/']) {
+		const response = await fetch(`${base}${missingPath}`);
+		assert.equal(response.status, 404);
+		const html = await response.text();
+		assert.match(html, /missing-page/);
+		assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+		assert.doesNotMatch(
+			html,
+			/<link[^>]+rel="alternate"[^>]+hreflang=/i,
+			`Did not expect hreflang links on 404 route ${missingPath}`
+		);
+	}
+});
+
+test('built sitemap excludes root and noindex privacy pages and reflects config lastmod dates', async () => {
+	const { execSync } = await import('node:child_process');
+	const { readFileSync } = await import('node:fs');
+	const sitemap = readFileSync('dist/client/sitemap-0.xml', 'utf8');
+
+	assert.doesNotMatch(
+		sitemap,
+		/<loc>https:\/\/laguntzafisioterapia\.com\/<\/loc>/
+	);
+	assert.doesNotMatch(sitemap, /\/privacy\/<\/loc>/);
+	assert.doesNotMatch(sitemap, /\/legal\/<\/loc>/);
+
+	const homeConfigCommit = execSync(
+		'git log -1 --format=%cI -- src/config/home.ts',
+		{ encoding: 'utf8' }
+	).trim();
+	const expectedHomeMs = Date.parse(homeConfigCommit);
+	assert.ok(
+		Number.isFinite(expectedHomeMs),
+		'Expected valid git commit timestamp for src/config/home.ts'
+	);
+
+	for (const url of [
+		'https://laguntzafisioterapia.com/es/',
+		'https://laguntzafisioterapia.com/eu/',
+		'https://laguntzafisioterapia.com/es/services/',
+		'https://laguntzafisioterapia.com/es/contact/'
+	]) {
+		const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		const match = sitemap.match(
+			new RegExp(`<url><loc>${escapedUrl}</loc><lastmod>([^<]+)</lastmod>`, 'i')
+		);
+		assert.ok(match, `Expected sitemap entry with lastmod for ${url}`);
+		assert.ok(
+			Date.parse(match[1]) >= expectedHomeMs,
+			`Expected lastmod for ${url} (${match[1]}) to be at least ${homeConfigCommit}`
+		);
+	}
+});
+
+test('localized pages emit practitioner author, valid hreflang and Twitter card tags without unverified handles', async () => {
+	for (const [path, subpath] of [
+		['/es/', '/'],
+		['/eu/', '/'],
+		['/es/services/', '/services/'],
+		['/eu/about/', '/about/']
+	]) {
+		const response = await fetch(`${base}${path}`);
+		assert.equal(response.status, 200);
+		const html = await response.text();
+		assert.match(
+			html,
+			/<meta name="author" content="Jokin Ramos González"/,
+			`Expected practitioner author meta tag on ${path}`
+		);
+		assert.doesNotMatch(
+			html,
+			/<meta name="author" content="Jon Ramos"/,
+			`Did not expect hardcoded developer author on ${path}`
+		);
+		assert.match(
+			html,
+			/<meta name="robots" content="index, follow/,
+			`Expected indexable robots directive on ${path}`
+		);
+		assert.ok(
+			html.includes(
+				`<link rel="alternate" hreflang="es" href="https://laguntzafisioterapia.com/es${subpath}">`
+			),
+			`Expected es hreflang link on ${path}`
+		);
+		assert.ok(
+			html.includes(
+				`<link rel="alternate" hreflang="eu" href="https://laguntzafisioterapia.com/eu${subpath}">`
+			),
+			`Expected eu hreflang link on ${path}`
+		);
+		assert.ok(
+			html.includes(
+				`<link rel="alternate" hreflang="x-default" href="https://laguntzafisioterapia.com/es${subpath}">`
+			),
+			`Expected x-default hreflang link on ${path}`
+		);
+		assert.match(
+			html,
+			/<meta name="twitter:card" content="summary_large_image"/
+		);
+		assert.match(html, /<meta name="twitter:title" content="[^"]+"/);
+		assert.match(html, /<meta name="twitter:description" content="[^"]+"/);
+		assert.match(html, /<meta name="twitter:image" content="https:\/\/[^"]+"/);
+		assert.doesNotMatch(
+			html,
+			/(?<![\w.+-])@laguntzafisio\b/,
+			`Did not expect unverified @laguntzafisio handle on ${path}`
+		);
+		assert.doesNotMatch(html, /<meta name="twitter:(creator|site)"/);
+	}
 });
 test('legal identifier is resolved only at runtime and legal pages are not generated as static files', async () => {
 	const { existsSync } = await import('node:fs');
@@ -215,6 +371,35 @@ test('legal identifier is resolved only at runtime and legal pages are not gener
 	assert.match(response.headers.get('cache-control'), /private.*no-store/);
 	assert.ok(!(await response.text()).includes('<dt>NIF</dt>'));
 	assert.equal((await fetch(`${base}/es/privacy/`)).status, 200);
+});
+
+test('rendered HTML disables prefetch on SSR legal links', async () => {
+	for (const [route, expectedStatus] of [
+		['/es/', 200],
+		['/eu/', 200],
+		['/es/privacy/', 200],
+		['/eu/privacy/', 200],
+		['/es/legal/', 503],
+		['/eu/legal/', 503]
+	]) {
+		const response = await fetch(`${base}${route}`);
+		assert.equal(response.status, expectedStatus);
+		const html = await response.text();
+		const legalAnchors = [
+			...html.matchAll(/<a\b[^>]*href="\/(?:es|eu)\/legal\/?"[^>]*>/g)
+		].map(match => match[0]);
+		assert.ok(
+			legalAnchors.length > 0,
+			`Expected at least one legal link on ${route}`
+		);
+		for (const anchor of legalAnchors) {
+			assert.match(
+				anchor,
+				/\bdata-astro-prefetch="false"/,
+				`Missing data-astro-prefetch="false" on ${route}: ${anchor}`
+			);
+		}
+	}
 });
 
 test('the Astro runtime does not expose the retired compatibility endpoint', async () => {
@@ -536,4 +721,58 @@ function makeForm() {
 	}))
 		form.set(key, value);
 	return form;
+}
+
+function buildZip(entries, comment = '') {
+	const localParts = [];
+	const centralParts = [];
+	let offset = 0;
+
+	for (const { name, data } of entries) {
+		const nameBuf = Buffer.from(name, 'utf8');
+		const dataBuf = Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8');
+
+		const localHeader = Buffer.alloc(30);
+		localHeader.writeUInt32LE(0x04034b50, 0);
+		localHeader.writeUInt16LE(20, 4);
+		localHeader.writeUInt16LE(0x0800, 6);
+		localHeader.writeUInt16LE(0, 8);
+		localHeader.writeUInt32LE(dataBuf.length, 18);
+		localHeader.writeUInt32LE(dataBuf.length, 22);
+		localHeader.writeUInt16LE(nameBuf.length, 26);
+		localHeader.writeUInt16LE(0, 28);
+
+		localParts.push(localHeader, nameBuf, dataBuf);
+
+		const centralHeader = Buffer.alloc(46);
+		centralHeader.writeUInt32LE(0x02014b50, 0);
+		centralHeader.writeUInt16LE(20, 4);
+		centralHeader.writeUInt16LE(20, 6);
+		centralHeader.writeUInt16LE(0x0800, 8);
+		centralHeader.writeUInt16LE(0, 10);
+		centralHeader.writeUInt32LE(dataBuf.length, 20);
+		centralHeader.writeUInt32LE(dataBuf.length, 24);
+		centralHeader.writeUInt16LE(nameBuf.length, 28);
+		centralHeader.writeUInt16LE(0, 30);
+		centralHeader.writeUInt16LE(0, 32);
+		centralHeader.writeUInt16LE(0, 34);
+		centralHeader.writeUInt32LE(offset, 42);
+
+		centralParts.push(centralHeader, nameBuf);
+		offset += localHeader.length + nameBuf.length + dataBuf.length;
+	}
+
+	const centralDirectory = Buffer.concat(centralParts);
+	const commentBuf = Buffer.from(comment, 'utf8');
+	const eocd = Buffer.alloc(22);
+	eocd.writeUInt32LE(0x06054b50, 0);
+	eocd.writeUInt16LE(0, 4);
+	eocd.writeUInt16LE(0, 6);
+	eocd.writeUInt16LE(entries.length, 8);
+	eocd.writeUInt16LE(entries.length, 10);
+	eocd.writeUInt32LE(centralDirectory.length, 12);
+	eocd.writeUInt32LE(offset, 16);
+	eocd.writeUInt16LE(commentBuf.length, 20);
+
+	return Buffer.concat([...localParts, centralDirectory, eocd, commentBuf]);
 }

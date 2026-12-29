@@ -11,7 +11,7 @@ export const Practitioner = {
 	qualifications: [
 		{
 			es: 'Graduado en Fisioterapia por la Universidad Pública de Navarra (UPNA)',
-			eu: 'Fisioterapiako Gradua, Nafarroako Unibertsitate Publikoa (UPNA)'
+			eu: 'Fisioterapiako Gradua, Nafarroako Unibertsitate Publikoa (NUP)'
 		},
 		{
 			es: 'Formación en Indiba Activ',
