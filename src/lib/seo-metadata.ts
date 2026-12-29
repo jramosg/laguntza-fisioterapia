@@ -59,6 +59,10 @@ const SEO_METADATA: Record<SeoLang, LocalizedSeoMetadata> = {
 				name: 'Fisioterapia deportiva',
 				slug: 'fisioterapia-deportiva-gipuzkoa'
 			},
+			{
+				name: 'Ecografía musculoesquelética',
+				slug: 'ecografia-musculoesqueletica-gipuzkoa'
+			},
 			{ name: 'Neuromodulación' }
 		],
 		clinicKnowsAbout: [
@@ -69,7 +73,8 @@ const SEO_METADATA: Record<SeoLang, LocalizedSeoMetadata> = {
 			'Ejercicio terapéutico',
 			'Punción seca',
 			'Neuromodulación',
-			'Fisioterapia deportiva'
+			'Fisioterapia deportiva',
+			'Ecografía musculoesquelética'
 		],
 		practitionerKnowsAbout: [
 			'Fisioterapia',
@@ -95,6 +100,10 @@ const SEO_METADATA: Record<SeoLang, LocalizedSeoMetadata> = {
 			},
 			{ name: 'Puntzio lehorra', slug: 'puncion-seca-gipuzkoa' },
 			{ name: 'Kirol-fisioterapia', slug: 'fisioterapia-deportiva-gipuzkoa' },
+			{
+				name: 'Ekografia muskulueskeletikoa',
+				slug: 'ecografia-musculoesqueletica-gipuzkoa'
+			},
 			{ name: 'Neuromodulazioa' }
 		],
 		clinicKnowsAbout: [
@@ -105,7 +114,8 @@ const SEO_METADATA: Record<SeoLang, LocalizedSeoMetadata> = {
 			'Ariketa terapeutikoa',
 			'Puntzio lehorra',
 			'Neuromodulazioa',
-			'Kirol-fisioterapia'
+			'Kirol-fisioterapia',
+			'Ekografia muskulueskeletikoa'
 		],
 		practitionerKnowsAbout: [
 			'Fisioterapia',

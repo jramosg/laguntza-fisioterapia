@@ -68,6 +68,7 @@ test('getLocalizedSeoMetadata returns Basque clinic, service, practitioner, and 
 			'Errehabilitazioa eta ariketa terapeutikoa',
 			'Puntzio lehorra',
 			'Kirol-fisioterapia',
+			'Ekografia muskulueskeletikoa',
 			'Neuromodulazioa'
 		]
 	);
@@ -79,7 +80,8 @@ test('getLocalizedSeoMetadata returns Basque clinic, service, practitioner, and 
 		'Ariketa terapeutikoa',
 		'Puntzio lehorra',
 		'Neuromodulazioa',
-		'Kirol-fisioterapia'
+		'Kirol-fisioterapia',
+		'Ekografia muskulueskeletikoa'
 	]);
 	assert.deepEqual(eu.practitionerKnowsAbout, [
 		'Fisioterapia',
@@ -111,6 +113,7 @@ test('getLocalizedSeoMetadata preserves Spanish clinic, service, practitioner, a
 			'Rehabilitación y ejercicio terapéutico',
 			'Punción seca',
 			'Fisioterapia deportiva',
+			'Ecografía musculoesquelética',
 			'Neuromodulación'
 		]
 	);
@@ -122,7 +125,8 @@ test('getLocalizedSeoMetadata preserves Spanish clinic, service, practitioner, a
 		'Ejercicio terapéutico',
 		'Punción seca',
 		'Neuromodulación',
-		'Fisioterapia deportiva'
+		'Fisioterapia deportiva',
+		'Ecografía musculoesquelética'
 	]);
 	assert.deepEqual(es.practitionerKnowsAbout, [
 		'Fisioterapia',

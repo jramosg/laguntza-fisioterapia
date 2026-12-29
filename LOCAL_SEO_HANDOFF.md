@@ -28,9 +28,9 @@ currently lists these hours: Monday and Wednesday 08:00–13:30 and
 
 Laguntza Fisioterapia es un centro de fisioterapia en Urnieta, Gipuzkoa.
 Ofrecemos una atención personalizada basada en una valoración individual,
-con fisioterapia, terapia manual, rehabilitación y ejercicio terapéutico.
-Atendemos con cita previa en Zubitxo Plaza, cerca de Donostia, Hernani y
-Andoain.
+con fisioterapia, terapia manual, ecografía musculoesquelética en consulta,
+rehabilitación y ejercicio terapéutico. Atendemos con cita previa en Zubitxo
+Plaza, cerca de Donostia, Hernani y Andoain.
 
 ## Publishing checklist
 
