@@ -1,7 +1,5 @@
 ---
-import Layout from '@layouts/Page.astro';
-import Container from '@components/core/Container.astro';
-import SectionHero from '@components/SectionHero.astro';
+import ServicePage from '@layouts/ServicePage.astro';
 import {
 	getLangFromUrl,
 	getStaticLangPaths,
@@ -13,12 +11,9 @@ import Planning from '@images/interview.webp';
 import ServiceIntro from '@components/services/ServiceIntro.astro';
 import ServiceGridSection from '@components/services/ServiceGridSection.astro';
 import ServiceBenefits from '@components/services/ServiceBenefits.astro';
-import ServiceLocation from '@components/services/ServiceLocation.astro';
-import ServiceCTA from '@components/services/ServiceCTA.astro';
 import ServiceStepper from '@components/services/ServiceStepper.astro';
 import ServiceTextSection from '@components/services/ServiceTextSection.astro';
 import FAQ from '@components/sections/FAQ.astro';
-import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
 
@@ -31,18 +26,21 @@ const t = useTranslations(lang);
 
 const seo = {
 	title: t('service.rehab.seo-title'),
-	description: t('service.rehab.seo-description'),
-	breadcrumb: [
-		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
-		{
-			name: lang === 'eu' ? 'Zerbitzuak' : 'Servicios',
-			url: `/${lang}/services/`
-		},
-		{
-			name: t('service.rehab.hero-title'),
-			url: `/${lang}/services/rehabilitacion-ejercicio-terapeutico-gipuzkoa/`
-		}
-	]
+	description: t('service.rehab.seo-description')
+};
+
+const hero = {
+	id: 'rehab-hero',
+	title: t('service.rehab.hero-title'),
+	subtitle: t('service.rehab.hero-subtitle'),
+	image: Prevention,
+	imageAlt:
+		lang === 'eu'
+			? 'Hanketako ariketa erresistentzia-bandarekin'
+			: 'Ejercicio de piernas con banda de resistencia',
+	imageLayout: 'portrait' as const,
+	imagePosition: 'center 25%',
+	showImageCaption: false
 };
 
 const rehabProcess = [
@@ -93,94 +91,56 @@ const rehabFaq = [1, 2, 3, 4].map(item => ({
 }));
 ---
 
-<Layout {seo}>
-	<ServiceSchema
-		slot="head"
-		name={t('service.rehab.hero-title')}
-		description={t('service.rehab.seo-description')}
-	/>
-	<SectionHero
-		id="rehab-hero"
-		image={Prevention}
+<ServicePage
+	{lang}
+	slug="rehabilitacion-ejercicio-terapeutico-gipuzkoa"
+	{seo}
+	{hero}
+>
+	<ServiceIntro
+		title={t('service.rehab.what-is-title')}
+		text={t('service.rehab.what-is-text')}
+		detailText={t('service.rehab.deep-text')}
+		image={Planning}
 		imageAlt={
 			lang === 'eu'
-				? 'Hanketako ariketa erresistentzia-bandarekin'
-				: 'Ejercicio de piernas con banda de resistencia'
+				? 'Jokin ariketa terapeutikoko programa bat planifikatzen'
+				: 'Jokin planificando un programa de ejercicio terapéutico'
 		}
-		imageLayout="portrait"
-		imagePosition="center 25%"
-		showImageCaption={false}
-	>
-		<h1 slot="title">{t('service.rehab.hero-title')}</h1>
-		<Fragment slot="desc">{t('service.rehab.hero-subtitle')}</Fragment>
-	</SectionHero>
+	/>
 
-	<Container class="service-page">
-		<article class="service-content">
-			<ServiceIntro
-				title={t('service.rehab.what-is-title')}
-				text={t('service.rehab.what-is-text')}
-				detailText={t('service.rehab.deep-text')}
-				image={Planning}
-				imageAlt={
-					lang === 'eu'
-						? 'Jokin ariketa terapeutikoko programa bat planifikatzen'
-						: 'Jokin planificando un programa de ejercicio terapéutico'
-				}
-			/>
+	<ClinicalCareNotice {lang} />
 
-			<ClinicalCareNotice {lang} />
+	<ServiceStepper
+		title={t('service.rehab.process-title')}
+		items={rehabProcess}
+	/>
 
-			<ServiceStepper
-				title={t('service.rehab.process-title')}
-				items={rehabProcess}
-			/>
+	<ServiceBenefits
+		title={t('service.rehab.benefits-title')}
+		benefits={rehabBenefits}
+	/>
 
-			<ServiceBenefits
-				title={t('service.rehab.benefits-title')}
-				benefits={rehabBenefits}
-			/>
+	<ServiceGridSection
+		title={t('service.rehab.for-whom-title')}
+		items={rehabForWhom}
+		columns={3}
+	/>
 
-			<ServiceGridSection
-				title={t('service.rehab.for-whom-title')}
-				items={rehabForWhom}
-				columns={3}
-			/>
+	<ServiceTextSection
+		title={t('service.rehab.sessions-title')}
+		paragraphs={[
+			t('service.rehab.sessions-text'),
+			t('service.rehab.safety-text')
+		]}
+	/>
 
-			<ServiceTextSection
-				title={t('service.rehab.sessions-title')}
-				paragraphs={[
-					t('service.rehab.sessions-text'),
-					t('service.rehab.safety-text')
-				]}
-			/>
+	<FAQ
+		id="rehab-faq-title"
+		title={t('service.rehab.faq-title')}
+		items={rehabFaq}
+		compact
+	/>
 
-			<FAQ
-				id="rehab-faq-title"
-				title={t('service.rehab.faq-title')}
-				items={rehabFaq}
-				compact
-			/>
-
-			<RelatedServices
-				current="rehabilitacion-ejercicio-terapeutico-gipuzkoa"
-			/>
-
-			<ServiceLocation />
-
-			<ServiceCTA />
-		</article>
-	</Container>
-</Layout>
-
-<style>
-	.service-page {
-		padding-top: var(--s6);
-		padding-bottom: var(--s6);
-	}
-
-	.service-content {
-		max-width: 900px;
-		margin: 0 auto;
-	}
-</style>
+	<RelatedServices current="rehabilitacion-ejercicio-terapeutico-gipuzkoa" />
+</ServicePage>

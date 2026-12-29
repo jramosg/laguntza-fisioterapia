@@ -1,7 +1,5 @@
 ---
-import Layout from '@layouts/Page.astro';
-import Container from '@components/core/Container.astro';
-import SectionHero from '@components/SectionHero.astro';
+import ServicePage from '@layouts/ServicePage.astro';
 import {
 	getLangFromUrl,
 	getStaticLangPaths,
@@ -13,9 +11,6 @@ import Interview from '@images/interview.webp';
 import ServiceIntro from '@components/services/ServiceIntro.astro';
 import ServiceGridSection from '@components/services/ServiceGridSection.astro';
 import ServiceBenefits from '@components/services/ServiceBenefits.astro';
-import ServiceLocation from '@components/services/ServiceLocation.astro';
-import ServiceCTA from '@components/services/ServiceCTA.astro';
-import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 
 export function getStaticPaths() {
@@ -27,18 +22,18 @@ const t = useTranslations(lang);
 
 const seo = {
 	title: t('service.physio.seo-title'),
-	description: t('service.physio.seo-description'),
-	breadcrumb: [
-		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
-		{
-			name: lang === 'eu' ? 'Zerbitzuak' : 'Servicios',
-			url: `/${lang}/services/`
-		},
-		{
-			name: t('service.physio.hero-title'),
-			url: `/${lang}/services/fisioterapia-gipuzkoa/`
-		}
-	]
+	description: t('service.physio.seo-description')
+};
+
+const hero = {
+	id: 'physio-hero',
+	title: t('service.physio.hero-title'),
+	subtitle: t('service.physio.hero-subtitle'),
+	image: Interview,
+	imageAlt:
+		lang === 'eu'
+			? 'Fisioterapia balorazioa Laguntza Fisioterapian, Urnietan'
+			: 'Valoración de fisioterapia en Laguntza Fisioterapia, Urnieta'
 };
 
 const physioServices = [
@@ -73,61 +68,23 @@ const physioBenefits = [
 ];
 ---
 
-<Layout {seo}>
-	<ServiceSchema
-		slot="head"
-		name={t('service.physio.hero-title')}
-		description={t('service.physio.seo-description')}
+<ServicePage {lang} slug="fisioterapia-gipuzkoa" {seo} {hero}>
+	<ServiceIntro
+		title={t('service.physio.what-is-title')}
+		text={t('service.physio.what-is-text')}
+		image={Rehab}
+		imageAlt={t('service.physio.hero-title')}
 	/>
-	<SectionHero
-		id="physio-hero"
-		image={Interview}
-		imageAlt={
-			lang === 'eu'
-				? 'Fisioterapia balorazioa Laguntza Fisioterapian, Urnietan'
-				: 'Valoración de fisioterapia en Laguntza Fisioterapia, Urnieta'
-		}
-	>
-		<h1 slot="title">{t('service.physio.hero-title')}</h1>
-		<Fragment slot="desc">{t('service.physio.hero-subtitle')}</Fragment>
-	</SectionHero>
 
-	<Container class="service-page">
-		<article class="service-content">
-			<ServiceIntro
-				title={t('service.physio.what-is-title')}
-				text={t('service.physio.what-is-text')}
-				image={Rehab}
-				imageAlt={t('service.physio.hero-title')}
-			/>
+	<ClinicalCareNotice {lang} />
 
-			<ClinicalCareNotice {lang} />
+	<ServiceGridSection
+		title={t('service.physio.services-title')}
+		items={physioServices}
+	/>
 
-			<ServiceGridSection
-				title={t('service.physio.services-title')}
-				items={physioServices}
-			/>
-
-			<ServiceBenefits
-				title={t('service.physio.benefits-title')}
-				benefits={physioBenefits}
-			/>
-
-			<ServiceLocation />
-
-			<ServiceCTA />
-		</article>
-	</Container>
-</Layout>
-
-<style>
-	.service-page {
-		padding-top: var(--s6);
-		padding-bottom: var(--s6);
-	}
-
-	.service-content {
-		max-width: 900px;
-		margin: 0 auto;
-	}
-</style>
+	<ServiceBenefits
+		title={t('service.physio.benefits-title')}
+		benefits={physioBenefits}
+	/>
+</ServicePage>
