@@ -10,11 +10,6 @@ export const ui = {
 		'nav.about': 'Sobre mí',
 		'nav.consulta': 'La consulta',
 		'nav.contact': 'Contacto',
-		'Laguntza fisioterapiari buruz': 'Sobre Laguntza Fisioterapia',
-		Euskera: 'Euskera',
-		'Kaixo!': '¡Hola!',
-		'Ireki menua': 'Abrir menú',
-		'Itxi menua': 'Cerrar menú',
 		'seo.main-description':
 			'Fisioterapia, osteopatía y terapia manual en Gipuzkoa. Centro especializado en rehabilitación y ejercicio terapéutico en Urnieta, Guipúzcoa. Tratamiento del dolor, punción seca y neuromodulación. Fisioterapeuta profesional cerca de Donostia, San Sebastián, Hernani y Andoain. Atención personalizada Gipuzkoa.',
 		'Menua ireki': 'Abrir menú',
@@ -27,10 +22,6 @@ export const ui = {
 		WhatsAppez: 'Por WhatsApp',
 		Emailez: 'Por email',
 		'whatsapp-msg': 'Hola, me gustaría pedir información.',
-		Bisitatu: 'Visítanos',
-		'Ireki mapan': 'Abrir en el mapa',
-		'Gure kokalekua': 'Nuestra ubicación',
-		'Dagoeneko irekita!': '¡Ya hemos abierto!',
 		'home.h1': 'Fisioterapia y Osteopatía en Gipuzkoa',
 		'home.h1.subtitle':
 			'Centro de fisioterapia en Urnieta · Tratamiento personalizado y rehabilitación',
@@ -39,14 +30,8 @@ export const ui = {
 		'developed-by': 'Diseñado y desarrollado por:',
 		'quick-link': 'Enlaces directos',
 		'theme-switcher': 'Cambiar tema',
-		'Kontaktuan jarri': 'Ponte en contacto',
-		'Hurrengo moduetan jarri zaitezke harremanetan:':
-			'Puedes ponerte en contacto de las siguientes maneras:',
 		'working-hours':
 			'Lunes y miércoles: 08:00–13:30 y 19:30–21:30 · Martes y jueves: 08:00–13:30 · Viernes: 15:00–21:30',
-		Deitu: 'Llamar',
-		Idatzi: 'Escribir',
-		'Bidali WhatsAppa': 'Enviar WhatsApp',
 		'we-respond-soon': 'Te responderemos pronto.',
 		'we-respond-inmediately': 'Te responderemos de inmediato.',
 		'inauguration.title': 'Inauguración',
@@ -160,7 +145,6 @@ export const ui = {
 		'home.service-card-4-title': 'Rehabilitación',
 		'home.service-card-4-desc':
 			'Programas de ejercicio terapéutico personalizados para tu recuperación funcional completa.',
-		'Hitzordua hartu': 'Pedir cita',
 		'nav.main': 'Navegación principal',
 		'footer.call': 'Llamar a',
 		'footer.go-to': 'Ir a',
@@ -175,6 +159,8 @@ export const ui = {
 		'nav.contact': 'Kontaktua',
 		'seo.main-description':
 			'Fisioterapia eta osteopatia Urnietan, Gipuzkoan. Errehabilitazioa, terapia manuala, ariketa terapeutikoa eta minaren tratamendua Donostiatik gertu.',
+		'Menua ireki': 'Menua ireki',
+		'Menua itxi': 'Menua itxi',
 
 		'contact-jarri': 'Jarri',
 		'contact-kontaktuan': 'kontaktuan',
@@ -184,6 +170,8 @@ export const ui = {
 		WhatsAppez: 'WhatsAppez',
 		Emailez: 'Emailez',
 		'whatsapp-msg': 'Kaixo, informazioa eskatu nahi nuke.',
+		'Ikusi gehiago': 'Ikusi gehiago',
+		'Orri nagusira joan': 'Orri nagusira joan',
 		'developed-by': 'Diseñadore eta garatzaileak:',
 		'quick-link': 'Esteka azkarrak',
 		'theme-switcher': 'Aldatu itxura',
@@ -201,7 +189,6 @@ export const ui = {
 		'inauguration.location': 'Kokalekua',
 		'inauguration.rsvp': 'Bertaratze Berrespena',
 		'inauguration.looking-forward': 'Zure presentzia espero dugu',
-		'inauguration.dress': 'Etiketea: Eleganteki informala',
 		'gallery.title': 'Inaugurazioaren Galeria',
 		'gallery.thank-you': 'Eskerrik asko etortzeagatik!',
 		'gallery.message':
@@ -225,7 +212,7 @@ export const ui = {
 			'Laguntza Fisioterapia Urnietan ireki nuen hazi naizen herrian lan egiteko eta urrun joan beharrik gabe gertuko eta kalitatezko fisioterapia eskaintzeko. Urnietako eta Donostia, Hernani, Andoain, Astigarraga eta Villabona bezalako inguruko herrietako bizilagunek tratamendu indibidual eta ondo oinarritua eskura izatea nahi dut. Kontsulta Zubitxo Plazan dago, Urnietaren erdian, sarbide errazarekin eta inguruko aparkalekuarekin. Lesio batetik berreskuratzen ari diren edo prebentzioa eta erreadaptazioa lantzen duten kirolariak, autonomia eta oreka mantendu nahi duten adineko pertsonak, lan-jarduerarekin lotutako minak dituzten langileak eta min muskuloeskeletikoak konpondu edo mugikortasuna zaindu nahi duen edonor artatzen dut. Fisioterapia eskuragarri eta zuzenean sinesten dut. Horregatik mantentzen ditut astelehenetik ostiralera ordutegi malguak, banakako arreta eta kontsultan kasu bakoitza zehaztasunez baloratzeko eta tratatzeko beharrezko ekipamendua.',
 		'about.credentials-title': 'Formakuntza eta kualifikazioak',
 		'about.credentials-text':
-			'Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (UPNA). Nire prestakuntzak honako titulu eta espezializazio hauek biltzen ditu:',
+			'Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (NUP). Nire prestakuntzak honako titulu eta espezializazio hauek biltzen ditu:',
 		'video.puncture-aria-label':
 			'Fisioterapia inbaditzailea Laguntza Fisioterapian',
 		'video.puncture-transcript':
@@ -264,7 +251,7 @@ export const ui = {
 		'home.value-proposition':
 			'Laguntza Fisioterapian pertsona bakoitzak bere egoerara egokitutako tratamendua merezi duela sinesten dugu. Urnietako gure zentrotik, Gipuzkoan, fisioterapia zerbitzu integrala eskaintzen dugu, non tratamendu bakoitza balorazio sakon batekin hasten den zure arazoa ulertzeko eta zuretzako plan espezifiko bat diseinatzeko. Fisioterapia, osteopatia eta terapia manualeko teknika eraginkorrenak konbinatzen ditugu puntzio lehorra, neuromodulazioa eta ekografia diagnostikoa bezalako tresna aurreratuekin. Gure ikuspegia, ebidentzia zientifikoan oinarritua, emaitza erreal eta iraunkorrak eskaintzeko aukera ematen digu. Kirol lesio batetik berreskuratu, min kronikoa arindu, ebakuntza baten ondoren errehabilitatu edo ariketa terapeutikoaren bidez zure bizi-kalitatea hobetu behar duzun, Laguntzan zure bila zabiltzan arreta profesional eta gertukoa aurkituko duzu. Kirolariei, adineko pertsonei, paziente postkirurgikoei eta bere ongizate fisikoa hobetu nahi duen edonori arreta ematen diegu Gipuzkoan. Gure konpromisoa zure berreskurapeneko pauso guztietan laguntzea da, lehen baloraziotik zure osasun helburuak lortu arte.',
 		'home.about-title': 'Ezagutu zure fisioterapeuta',
-		'home.about-text': `${Practitioner.name} naiz, COFPVko ${Practitioner.registrationNumber} zenbakiko fisioterapeuta kolegiatua. Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (UPNA), eta Fisioterapia Inbaditzaileko, Kirol Erreadaptazioko eta Egiturazko Osteopatiako masterrak ditut. ${Practitioner.sportsRole.eu} Laguntza Fisioterapian, Urnietan, nire lana zu entzunez eta zure egoera baloratuz hasten da, zure helburuetara egokitutako tratamendua zurekin adosteko.`,
+		'home.about-text': `${Practitioner.name} naiz, COFPVko ${Practitioner.registrationNumber} zenbakiko fisioterapeuta kolegiatua. Fisioterapiako Gradua dut Nafarroako Unibertsitate Publikoan (NUP), eta Fisioterapia Inbaditzaileko, Kirol Erreadaptazioko eta Egiturazko Osteopatiako masterrak ditut. ${Practitioner.sportsRole.eu} Laguntza Fisioterapian, Urnietan, nire lana zu entzunez eta zure egoera baloratuz hasten da, zure helburuetara egokitutako tratamendua zurekin adosteko.`,
 		'home.about-cta': 'Ezagutu nire ibilbide osoa',
 		'home.services-overview-title': 'Behar bakoitzera egokitutako tratamenduak',
 		'home.services-overview-text':
@@ -310,6 +297,13 @@ export const ui = {
 		'footer.go-to': 'Joan hona:',
 		'footer.scroll-down': 'Behera jaitsi'
 	}
-};
+} as const;
 
 export type Langs = keyof typeof ui;
+export type UiKey = keyof typeof ui.es;
+
+type AssertExactKeys<
+	A extends Record<keyof B, string>,
+	B extends Record<keyof A, string>
+> = [A, B];
+export type _UiKeyParity = AssertExactKeys<typeof ui.es, typeof ui.eu>;
