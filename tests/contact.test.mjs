@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {
+	getContactErrorMessages,
+	getContactSuccessMessage
+} from '../src/lib/contact.ts';
 import { contactSchema } from '../src/server/contact-schema.ts';
 import { processContact, ContactRateLimit } from '../src/server/contact.ts';
 import {
@@ -341,6 +345,37 @@ test('rate limits per IP, with separate minute and hour budgets', () => {
 	assert.equal(limit.allow('one', 120003), true);
 	assert.equal(limit.allow('one', 180004), false);
 	assert.equal(limit.allow('one', 3600002), true);
+});
+test('maps distinct bilingual guidance for each server error code, attachment failure, and timeout', () => {
+	for (const lang of ['es', 'eu']) {
+		const cases = [
+			getContactErrorMessages(lang, {
+				code: 'BAD_REQUEST',
+				isInputError: true,
+				isAttachmentInputError: true
+			}),
+			getContactErrorMessages(lang, {
+				code: 'BAD_REQUEST',
+				isInputError: true
+			}),
+			getContactErrorMessages(lang, { code: 'BAD_REQUEST' }),
+			getContactErrorMessages(lang, { code: 'CONTENT_TOO_LARGE' }),
+			getContactErrorMessages(lang, { code: 'TOO_MANY_REQUESTS' }),
+			getContactErrorMessages(lang, { code: 'SERVICE_UNAVAILABLE' }),
+			getContactErrorMessages(lang, { code: 'INTERNAL_SERVER_ERROR' }),
+			getContactErrorMessages(lang, { isTimeout: true }),
+			getContactErrorMessages(lang, {})
+		];
+		const statuses = new Set(cases.map(item => item.status));
+		assert.equal(statuses.size, cases.length);
+		assert.ok(cases[0].attachment?.includes('DOCX'));
+		assert.ok(cases[0].attachment?.includes('10 MiB'));
+		assert.ok(cases[0].attachment?.includes('15 MiB'));
+		assert.ok(!cases[0].attachment?.includes(' MB'));
+		assert.ok(cases[3].attachment?.includes('15 MiB'));
+		assert.ok(getContactSuccessMessage(lang, true).length > 0);
+		assert.ok(getContactSuccessMessage(lang, false).length > 0);
+	}
 });
 
 function buildZip(entries, comment = '') {

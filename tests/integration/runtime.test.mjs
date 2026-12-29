@@ -499,6 +499,38 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('static contact pages keep MiB units and render clickable WhatsApp and tel fallback links', async () => {
+	const { readFileSync } = await import('node:fs');
+	const sitemap = readFileSync('dist/client/sitemap-0.xml', 'utf8');
+	for (const lang of ['es', 'eu']) {
+		assert.ok(
+			sitemap.includes(`https://laguntzafisioterapia.com/${lang}/contact/`),
+			`Expected /${lang}/contact/ in sitemap-0.xml`
+		);
+		const html = readFileSync(`dist/client/${lang}/contact/index.html`, 'utf8');
+		assert.match(html, /<form[^>]+id="contactForm"/);
+		assert.ok(!html.includes('action="?_action=contact"'));
+		assert.ok(html.includes('10 MiB'));
+		assert.ok(html.includes('15 MiB'));
+		assert.ok(!html.includes('10 MB'));
+		assert.ok(!html.includes('15 MB'));
+		assert.ok(html.includes('data-status-message'));
+		assert.ok(html.includes('data-status-fallbacks'));
+		const noscriptMatch = html.match(/<noscript>[\s\S]*?<\/noscript>/);
+		assert.ok(noscriptMatch, `Expected <noscript> block on /${lang}/contact/`);
+		for (const href of [
+			'https://wa.me/34688734113',
+			'tel:+34943036070',
+			'tel:+34688734113'
+		]) {
+			assert.ok(
+				noscriptMatch[0].includes(`href="${href}"`),
+				`Expected ${href} in <noscript> on /${lang}/contact/`
+			);
+		}
+	}
+});
+
 test('Basque pages emit localized JSON-LD and Open Graph metadata while Spanish pages stay unchanged', async () => {
 	const extractJsonLd = html =>
 		[
@@ -707,7 +739,6 @@ test('SSR server chunks stay under 512 KiB and never bundle wildcard astro-icon 
 		);
 	}
 });
-
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({

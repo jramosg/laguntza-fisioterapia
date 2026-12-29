@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { Phone, WhatsApp } from '@config/company';
 import { getLangFromUrl } from '@i18n/utils';
 const lang = getLangFromUrl(Astro.url);
 const eu = lang === 'eu';
@@ -201,13 +202,51 @@ const eu = lang === 'eu';
 		aria-live="polite"
 		tabindex="-1"
 		hidden
-	></div>
+	>
+		<p class="form-status-message" data-status-message></p>
+		<div class="form-status-fallbacks" data-status-fallbacks hidden>
+			<a href={WhatsApp.url} target="_blank" rel="noopener noreferrer">
+				WhatsApp ({WhatsApp.name})
+			</a>
+			<a
+				href={Phone.url}
+				aria-label={`${eu ? 'Deitu telefono finkora' : 'Llamar al fijo'} ${Phone.name}`}
+			>
+				{eu ? 'Finkoa' : 'Fijo'}: {Phone.name}
+			</a>
+			<a
+				href={WhatsApp.urlCall}
+				aria-label={`${eu ? 'Deitu mugikorrera' : 'Llamar al móvil'} ${WhatsApp.name}`}
+			>
+				{eu ? 'Mugikorra' : 'Móvil'}: {WhatsApp.name}
+			</a>
+		</div>
+	</div>
 	<noscript>
-		<p>
-			{eu
-				? 'Formularioak JavaScript behar du. Telefonoz edo WhatsApp bidez harremanetan jar zaitezke.'
-				: 'El formulario necesita JavaScript. Puedes contactar por teléfono o WhatsApp.'}
-		</p>
+		<div class="form-noscript">
+			<p>
+				{eu
+					? 'Formularioak JavaScript behar du. Zuzenean jar zaitezke harremanetan:'
+					: 'El formulario necesita JavaScript. Puedes contactar directamente:'}
+			</p>
+			<div class="form-status-fallbacks">
+				<a href={WhatsApp.url} target="_blank" rel="noopener noreferrer">
+					WhatsApp ({WhatsApp.name})
+				</a>
+				<a
+					href={Phone.url}
+					aria-label={`${eu ? 'Deitu telefono finkora' : 'Llamar al fijo'} ${Phone.name}`}
+				>
+					{eu ? 'Finkoa' : 'Fijo'}: {Phone.name}
+				</a>
+				<a
+					href={WhatsApp.urlCall}
+					aria-label={`${eu ? 'Deitu mugikorrera' : 'Llamar al móvil'} ${WhatsApp.name}`}
+				>
+					{eu ? 'Mugikorra' : 'Móvil'}: {WhatsApp.name}
+				</a>
+			</div>
+		</div>
 	</noscript>
 </laguntza-contact>
 <style>
@@ -524,6 +563,42 @@ const eu = lang === 'eu';
 	}
 	.form-status[hidden] {
 		display: none;
+	}
+	.form-status-message {
+		margin: 0;
+	}
+	.form-status-fallbacks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 18px;
+		margin-top: 12px;
+		font-size: 14px;
+	}
+	.form-status-fallbacks[hidden] {
+		display: none;
+	}
+	.form-status-fallbacks a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		font-weight: 500;
+		text-underline-offset: 0.2em;
+	}
+	.form-noscript {
+		font-size: 14px;
+		line-height: 1.7;
+		color: var(--lf-muted);
+		background: var(--lf-surface-soft, #eef1eb);
+		border-radius: 12px;
+		padding: 18px 20px;
+		margin-top: 20px;
+	}
+	.form-noscript p {
+		margin: 0;
+	}
+	.form-noscript .form-status-fallbacks a {
+		color: var(--lf-ink);
 	}
 	button[aria-busy='true'] svg {
 		animation: busy 1.2s linear infinite;
