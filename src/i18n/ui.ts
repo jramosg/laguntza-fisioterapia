@@ -312,6 +312,82 @@ export const ui = {
 		'footer.call': 'Llamar a',
 		'footer.go-to': 'Ir a',
 		'footer.scroll-down': 'Desplazarse hacia abajo',
+		// --- Service depth: shared across the four service pages ----------
+		'service.common.sessions-title': '¿Cuántas sesiones voy a necesitar?',
+		'service.common.safety-title': 'Cuándo conviene pasar antes por el médico',
+		'service.common.local-title': 'Dónde está la consulta y cómo llegar',
+		'service.common.local-text':
+			'La consulta está en Urnieta, a unos quince minutos de Donostia y a cinco de Hernani y Andoain. Se llega bien en coche y hay sitio para aparcar en la calle sin complicaciones. Si vienes en autobús, la línea que une Donostia con Andoain para a pocos minutos andando. Trabajo con cita previa y sin salas de espera llenas. Reservo el tiempo de cada persona para que no tengas que esperar ni ir con prisa.',
+		'service.common.faq-title': 'Preguntas frecuentes',
+		'service.common.first-visit-q': '¿Qué llevo a la primera sesión?',
+		'service.common.first-visit-a':
+			'Ropa cómoda con la que te puedas mover, y cualquier informe, radiografía o resonancia que tengas a mano. No hace falta que traigas nada más. Si te han operado o estás en tratamiento con otro profesional, cuéntamelo al principio. Cambia bastante cómo planteo la sesión.',
+		'service.common.pain-q': '¿Duele el tratamiento?',
+		'service.common.pain-a':
+			'Algunas técnicas pueden resultar molestas mientras se aplican, sobre todo si la zona está muy sensible, pero el tratamiento no tiene por qué ser doloroso para funcionar. Vamos ajustando la intensidad según lo que notes. Si algo te resulta demasiado, se cambia. No hay ningún beneficio en aguantar por aguantar.',
+		'service.common.insurance-q': '¿Trabajas con mutuas?',
+		'service.common.insurance-a':
+			'Atiendo de forma privada, con factura. Muchas pólizas de reembolso cubren parte del importe si presentas la factura, así que merece la pena preguntar en tu seguro antes de empezar.',
+
+		// --- Physiotherapy page depth -------------------------------------
+		'service.physio.deep-text':
+			'En la práctica, eso significa que la primera sesión es sobre todo escuchar y explorar. Me interesa saber cuándo empezó, qué lo empeora, qué lo alivia, cómo duermes y qué es lo que no puedes hacer y te importa. A partir de ahí exploro movimiento, fuerza y sensibilidad de la zona, y te explico qué creo que está pasando con palabras normales. Salir de la consulta entendiendo tu problema forma parte del tratamiento. Es lo que te permite tomar decisiones el resto de la semana, cuando no estás aquí.',
+		'service.physio.session-title': 'Cómo es una primera sesión',
+		'service.physio.session-1-title': 'Hablamos',
+		'service.physio.session-1-text':
+			'Veinte minutos largos de historia clínica para saber cuándo empezó, cómo ha evolucionado, qué has probado ya y qué necesitas volver a hacer.',
+		'service.physio.session-2-title': 'Valoración física',
+		'service.physio.session-2-text':
+			'Exploro movilidad, fuerza, control y sensibilidad de la zona y de las que están alrededor, porque el sitio donde duele no siempre es el origen.',
+		'service.physio.session-3-title': 'Te explico qué veo',
+		'service.physio.session-3-text':
+			'Sin tecnicismos innecesarios, con los plazos realistas y diciéndote también lo que no sé todavía.',
+		'service.physio.session-4-title': 'Empezamos a tratar',
+		'service.physio.session-4-text':
+			'Tratamiento en la misma sesión y dos o tres cosas concretas para hacer en casa. Pocas y bien hechas antes que una lista que nadie cumple.',
+		'service.physio.sessions-text':
+			'Depende mucho del problema, pero como orientación, una molestia reciente y localizada suele responder en tres o cuatro sesiones. Un dolor que llevas meses arrastrando o una lesión con pérdida de fuerza necesita más tiempo, normalmente entre seis y diez sesiones repartidas a lo largo de unas semanas, con el trabajo activo ganando peso a medida que avanzamos. En la segunda o tercera visita ya tenemos información suficiente para decirte si vas por buen camino. Si a las tres o cuatro sesiones no hay ningún cambio, lo revisamos o te derivo. Insistir con lo mismo esperando otro resultado no es un plan.',
+		'service.physio.safety-text':
+			'La fisioterapia resuelve la mayoría de los dolores musculoesqueléticos, pero no todos los dolores son musculoesqueléticos. Si el dolor apareció tras un golpe fuerte y no puedes apoyar o mover la zona, si va acompañado de fiebre, pérdida de peso sin explicación o dolor nocturno que no cede con ningún cambio de postura, si notas pérdida de fuerza que va a más, o si hay alteraciones para controlar esfínteres, lo primero es una valoración médica. Llámame igualmente y te orientaré, pero en esos casos el orden correcto es médico primero.',
+		'service.physio.faq-1-q': '¿Necesito volante o derivación médica?',
+		'service.physio.faq-1-a':
+			'No. Puedes pedir cita directamente. Si durante la valoración veo algo que necesita una prueba de imagen o la opinión de un médico, te lo digo y te ayudo a orientarte.',
+		'service.physio.faq-2-q': '¿Cuánto dura cada sesión?',
+		'service.physio.faq-2-a':
+			'La primera unos sesenta minutos, porque la valoración necesita tiempo. Las siguientes entre cuarenta y cinco y cincuenta, según lo que toque ese día.',
+		'service.physio.faq-3-q': '¿Cada cuánto tengo que venir?',
+		'service.physio.faq-3-a':
+			'Al principio suele ser una vez por semana. En cuanto la cosa se estabiliza espaciamos las citas, porque el objetivo es que dejes de necesitarlas, no que vengas indefinidamente.',
+
+		// --- Osteopathy page depth ----------------------------------------
+		'service.osteopathy.deep-text':
+			'La osteopatía no es una alternativa a la fisioterapia, sino una forma de mirar y de tratar que uso dentro de ella cuando el caso lo pide. Me sirve especialmente cuando el dolor no se explica del todo por la zona donde aparece, cuando hay restricciones de movilidad que se repiten siempre en el mismo sitio, o cuando alguien lleva tiempo tratándose solo el punto que duele sin mirar lo que hay alrededor. El razonamiento sigue siendo clínico y las expectativas, realistas. Trabajo sobre movilidad, dolor y función, no sobre supuestos desajustes que habría que corregir de por vida.',
+		'service.osteopathy.session-title': 'Cómo es una sesión de osteopatía',
+		'service.osteopathy.session-1-title': 'Historia y contexto',
+		'service.osteopathy.session-1-text':
+			'Antecedentes, cirugías, golpes antiguos, trabajo y descanso. En osteopatía el historial largo aporta bastante.',
+		'service.osteopathy.session-2-title': 'Valoración global',
+		'service.osteopathy.session-2-text':
+			'Exploro la zona que te molesta y también la movilidad de las regiones que se relacionan con ella.',
+		'service.osteopathy.session-3-title': 'Tratamiento manual',
+		'service.osteopathy.session-3-text':
+			'Técnicas articulares, de tejidos blandos y viscerales según lo que haya encontrado, siempre dentro de lo que toleras.',
+		'service.osteopathy.session-4-title': 'Qué esperar después',
+		'service.osteopathy.session-4-text':
+			'Te digo qué es normal notar las siguientes cuarenta y ocho horas y qué haríamos en la próxima cita.',
+		'service.osteopathy.sessions-text':
+			'Con la osteopatía suelo plantear un bloque corto y valorar. Tres o cuatro sesiones separadas por una o dos semanas dan margen suficiente para ver si el enfoque está funcionando en tu caso. Si responde bien, muchas veces se puede espaciar a mantenimiento puntual. Si a las tres sesiones no hay cambios en el dolor ni en la movilidad, cambiamos de enfoque o lo miramos desde otro lado. No tiene sentido encadenar sesiones por inercia.',
+		'service.osteopathy.safety-text':
+			'Hay situaciones en las que las técnicas manipulativas no están indicadas, como fracturas recientes, osteoporosis avanzada, tratamiento anticoagulante, infecciones activas, algunos problemas vasculares cervicales o sospecha de patología grave. Por eso pregunto por antecedentes y medicación antes de tocar nada. Si algo no está indicado, te lo digo y trabajamos de otra manera, que casi siempre es posible.',
+		'service.osteopathy.faq-1-q': '¿La osteopatía sirve para todo?',
+		'service.osteopathy.faq-1-a':
+			'No, y desconfía de quien te diga lo contrario. Es útil en dolores y restricciones del sistema musculoesquelético. Fuera de ahí, lo honesto es derivarte a quien corresponda.',
+		'service.osteopathy.faq-2-q': '¿Es normal notar molestias después?',
+		'service.osteopathy.faq-2-a':
+			'Es frecuente notar la zona algo cargada o sensible durante uno o dos días, parecido a después de entrenar. Si va a más o aparece algo distinto de lo que hablamos, llámame.',
+		'service.osteopathy.faq-3-q': '¿Hace falta que crujan las articulaciones?',
+		'service.osteopathy.faq-3-a':
+			'No. Ese sonido no mide si la técnica ha funcionado, y hay muchas formas de mejorar la movilidad sin manipular. Si prefieres que no lo haga, se hace de otra manera.',
 
 		// --- Manual therapy page depth ------------------------------------
 		'service.manual-therapy.deep-text':
@@ -685,6 +761,84 @@ export const ui = {
 		'footer.call': 'Deitu honi:',
 		'footer.go-to': 'Joan hona:',
 		'footer.scroll-down': 'Behera jaitsi',
+
+		// --- Service depth: shared across the four service pages ----------
+		'service.common.sessions-title': 'Zenbat saio beharko ditut?',
+		'service.common.safety-title':
+			'Noiz komeni da lehenengo medikuarengana joatea',
+		'service.common.local-title': 'Non dago kontsulta eta nola iritsi',
+		'service.common.local-text':
+			'Kontsulta Urnietan dago, Donostiatik hamabost minutu ingurura eta Hernanitik eta Andoaindik bostera. Autoz erraz iristen da eta kalean aparkatzeko tokia dago arazorik gabe. Autobusez bazatoz, Donostia eta Andoain lotzen dituen linea oinez minutu gutxira gelditzen da. Aldez aurreko hitzorduarekin egiten dut lan, itxarongela beteta izan gabe. Pertsona bakoitzaren denbora gordetzen dut, itxaron beharrik edo presarik gabe etor zaitezen.',
+		'service.common.faq-title': 'Ohiko galderak',
+		'service.common.first-visit-q': 'Zer eraman behar dut lehen saiora?',
+		'service.common.first-visit-a':
+			'Mugitzeko erosoa den arropa, eta eskura duzun edozein txosten, erradiografia edo erresonantzia. Ez duzu beste ezer ekarri beharrik. Ebakuntza egin badizute edo beste profesional batekin tratamenduan bazaude, kontaidazu hasieran. Saioa planteatzeko modua dezente aldatzen du.',
+		'service.common.pain-q': 'Tratamenduak mina ematen du?',
+		'service.common.pain-a':
+			'Teknika batzuk deserosoak izan daitezke aplikatzen diren bitartean, batez ere eremua oso sentikor badago, baina tratamenduak ez du mingarria izan behar funtzionatzeko. Intentsitatea sentitzen duzunaren arabera egokitzen joango gara. Zerbait gehiegizkoa bazaizu, aldatu egiten dugu. Ez dago inolako onurarik aguantatzeagatik aguantatzean.',
+		'service.common.insurance-q': 'Mutuekin lan egiten duzu?',
+		'service.common.insurance-a':
+			'Modu pribatuan artatzen dut, fakturarekin. Itzulketa-poliza askok zenbatekoaren zati bat estaltzen dute faktura aurkezten baduzu; beraz, merezi du hasi aurretik zure aseguruan galdetzea.',
+
+		// --- Physiotherapy page depth -------------------------------------
+		'service.physio.deep-text':
+			'Praktikan, horrek esan nahi du lehen saioa batez ere entzutea eta aztertzea dela. Noiz hasi zen, zerk okertzen duen, zerk arintzen duen, nola egiten duzun lo eta zuretzat garrantzitsua den zer ezin duzun egin jakitea interesatzen zait. Hortik abiatuta, eremuaren mugimendua, indarra eta sentikortasuna aztertzen ditut, eta nire ustez zer gertatzen ari den hitz arruntekin azaltzen dizut. Kontsultatik zure arazoa ulertuta ateratzea tratamenduaren parte da. Hemen ez zaudenean asteko gainerako egunetan erabakiak hartzeko aukera ematen dizu.',
+		'service.physio.session-title': 'Nolakoa da lehen saio bat',
+		'service.physio.session-1-title': 'Hitz egiten dugu',
+		'service.physio.session-1-text':
+			'Hogei minutu luze historia klinikoarekin, noiz hasi zen, nola eboluzionatu duen, zer probatu duzun jada eta zer egin nahi duzun berriro jakiteko.',
+		'service.physio.session-2-title': 'Balorazio fisikoa',
+		'service.physio.session-2-text':
+			'Eremuaren eta ingurukoen mugikortasuna, indarra, kontrola eta sentikortasuna aztertzen ditut, mina dagoen tokia ez baita beti jatorria.',
+		'service.physio.session-3-title': 'Ikusten dudana azaltzen dizut',
+		'service.physio.session-3-text':
+			'Beharrezkoak ez diren teknizismorik gabe, epe errealistekin eta oraindik ez dakidana ere esanez.',
+		'service.physio.session-4-title': 'Tratatzen hasten gara',
+		'service.physio.session-4-text':
+			'Tratamendua saio berean eta etxean egiteko bizpahiru jarraibide zehatz. Gutxi eta ondo eginak, inork betetzen ez duen zerrenda bat baino hobe.',
+		'service.physio.sessions-text':
+			'Arazoaren araberakoa da asko, baina orientazio gisa, duela gutxiko eta leku zehatz bateko min batek hiruzpalau saiotan erantzuten du normalean. Hilabeteak daramatzan min batek edo indar-galera duen lesio batek denbora gehiago behar du, normalean sei eta hamar saio artean aste batzuetan banatuta, aurrera egin ahala lan aktiboak pisu handiagoa hartuz. Bigarren edo hirugarren bisitan informazio nahikoa dugu bide onetik zoazen esateko. Hiruzpalau saiotan aldaketarik ez badago, berrikusi edo beste profesional batengana bideratzen zaitut. Gauza berarekin tematzea beste emaitza bat espero izanez ez da plan bat.',
+		'service.physio.safety-text':
+			'Fisioterapiak gihar eta eskeletuko min gehienak konpontzen ditu, baina min guztiak ez dira gihar eta eskeletukoak. Mina kolpe gogor baten ondoren agertu bada eta ezin baduzu eremua bermatu edo mugitu, sukarrarekin, azalpenik gabeko pisu-galerarekin edo jarrera aldatuta ere arintzen ez den gaueko minarekin badator, gero eta handiagoa den indar-galera nabaritzen baduzu, edo esfinterrak kontrolatzeko asaldurarik badago, lehenengo gauza medikuaren balorazioa da. Deitu berdin eta orientatuko zaitut, baina kasu horietan ordena zuzena medikua lehenengo izatea da.',
+		'service.physio.faq-1-q': 'Medikuaren bolantea edo deribazioa behar dut?',
+		'service.physio.faq-1-a':
+			'Ez. Zuzenean har dezakezu hitzordua. Balorazioan irudi-proba bat edo mediku baten iritzia behar duen zerbait ikusten badut, esango dizut eta orientatzen lagunduko dizut.',
+		'service.physio.faq-2-q': 'Zenbat irauten du saio bakoitzak?',
+		'service.physio.faq-2-a':
+			'Lehenengoak hirurogei minutu inguru, balorazioak denbora behar baitu. Hurrengoek berrogeita bost eta berrogeita hamar minutu artean, egun horretan tokatzen denaren arabera.',
+		'service.physio.faq-3-q': 'Zenbatero etorri behar dut?',
+		'service.physio.faq-3-a':
+			'Hasieran astean behin izaten da normalean. Egoera egonkortu bezain laster hitzorduak tarte handiagoarekin jartzen ditugu, helburua horiek behar ez izatea baita, ez mugagabe etortzea.',
+
+		// --- Osteopathy page depth ----------------------------------------
+		'service.osteopathy.deep-text':
+			'Osteopatia ez da fisioterapiaren alternatiba bat, kasuak eskatzen duenean fisioterapiaren barruan erabiltzen dudan begiratzeko eta tratatzeko modu bat baizik. Bereziki baliagarria zait mina agertzen den eremuarekin bakarrik guztiz azaltzen ez denean, beti leku berean errepikatzen diren mugikortasun-murrizketak daudenean, edo norbaitek denbora daramanean min egiten duen puntua soilik tratatzen inguruan dagoenari begiratu gabe. Arrazoiketa klinikoa izaten jarraitzen du eta itxaropenak errealistak dira. Mugikortasuna, mina eta funtzioa lantzen ditut, ez bizitza osorako zuzendu beharko liratekeen ustezko desorekak.',
+		'service.osteopathy.session-title': 'Nolakoa da osteopatia-saio bat',
+		'service.osteopathy.session-1-title': 'Historia eta testuingurua',
+		'service.osteopathy.session-1-text':
+			'Aurrekariak, ebakuntzak, kolpe zaharrak, lana eta atsedena. Osteopatian ibilbide luzeak informazio handia ematen du.',
+		'service.osteopathy.session-2-title': 'Balorazio globala',
+		'service.osteopathy.session-2-text':
+			'Min egiten dizun eremua aztertzen dut, baita harekin lotura duten beste eskualdeen mugikortasuna ere.',
+		'service.osteopathy.session-3-title': 'Eskuzko tratamendua',
+		'service.osteopathy.session-3-text':
+			'Artikulazioetako, ehun bigunetako eta erraietako teknikak aurkitutakoaren arabera, betiere jasaten duzunaren barruan.',
+		'service.osteopathy.session-4-title': 'Zer espero ondoren',
+		'service.osteopathy.session-4-text':
+			'Hurrengo berrogeita zortzi orduetan zer nabaritzea den normala eta hurrengo hitzorduan zer egingo genukeen azaltzen dizut.',
+		'service.osteopathy.sessions-text':
+			'Osteopatiarekin bloke labur bat planteatu eta baloratu ohi dut. Aste bat edo biko tartearekin egindako hiruzpalau saiok marjina nahikoa ematen dute ikuspegi hori zure kasuan funtzionatzen ari den ikusteko. Ondo erantzuten badu, askotan mantentze puntualera zabal daiteke tartea. Hiru saiotan minean edo mugikortasunean aldaketarik ez badago, ikuspegia aldatzen dugu edo beste alde batetik begiratzen diogu. Ez du zentzurik inertziaz saioak kateatzeak.',
+		'service.osteopathy.safety-text':
+			'Badira manipulazio-teknikak indikatuta ez dauden egoerak, hala nola duela gutxiko hausturak, osteoporosi aurreratua, antikoagulatzaile-tratamendua, infekzio aktiboak, lepoko arazo baskular batzuk edo patologia larriaren susmoa. Horregatik galdetzen dut aurrekariez eta medikazioaz ezer ukitu aurretik. Zerbait indikatuta ez badago, esango dizut eta beste modu batera lan egingo dugu, ia beti posible baita.',
+		'service.osteopathy.faq-1-q': 'Osteopatiak guztirako balio du?',
+		'service.osteopathy.faq-1-a':
+			'Ez, eta ez fidatu kontrakoa esaten dizunaz. Gihar eta eskeletuko sistemako min eta murrizketetan da erabilgarria. Hortik kanpo, zintzoena dagokion profesionalarengana bideratzea da.',
+		'service.osteopathy.faq-2-q': 'Normala da ondoren ondoeza nabaritzea?',
+		'service.osteopathy.faq-2-a':
+			'Ohikoa da eremua pixka bat kargatuta edo sentikor nabaritzea egun batez edo biz, entrenatu ondoren bezala. Okerrera egiten badu edo hitz egindakoaz bestelako zerbait agertzen bada, deitu.',
+		'service.osteopathy.faq-3-q': 'Artikulazioek krak egin behar dute?',
+		'service.osteopathy.faq-3-a':
+			'Ez. Soinu horrek ez du neurtzen teknikak funtzionatu duen ala ez, eta manipulatu gabe mugikortasuna hobetzeko modu asko daude. Hori ez egitea nahiago baduzu, beste modu batera egiten da.',
 
 		// Service-specific explanations and questions
 		'service.manual-therapy.deep-text':
