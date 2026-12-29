@@ -1,5 +1,6 @@
 ---
 import { settings } from '@config/settings';
+import { Practitioner } from '@config/practitioner';
 import ThemeProvider from '../theme-switcher/ThemeProvider.astro';
 
 import '../../styles/index.css';
@@ -26,16 +27,29 @@ const description = Astro.props.description || t(settings.description);
 const canonicalURL =
 	Astro.props.canonicalURL || new URL(Astro.url.pathname, Astro.site);
 
-// Generate alternate language URLs
-const currentPath = Astro.url.pathname.replace(`/${lang}`, '');
-const alternateLanguages = Astro.props.alternateLanguages || [
-	{ hreflang: 'es', href: new URL(`/es${currentPath}`, Astro.site).toString() },
-	{ hreflang: 'eu', href: new URL(`/eu${currentPath}`, Astro.site).toString() },
-	{
-		hreflang: 'x-default',
-		href: new URL(`/es${currentPath}`, Astro.site).toString()
-	}
-];
+// Generate alternate language URLs for localized routes
+const isLocalizedRoute = /^\/(es|eu)(\/|$)/.test(Astro.url.pathname);
+const currentPath = isLocalizedRoute
+	? Astro.url.pathname.replace(/^\/(es|eu)(?=\/|$)/, '') || '/'
+	: '';
+const alternateLanguages =
+	Astro.props.alternateLanguages ??
+	(isLocalizedRoute
+		? [
+				{
+					hreflang: 'es',
+					href: new URL(`/es${currentPath}`, Astro.site).toString()
+				},
+				{
+					hreflang: 'eu',
+					href: new URL(`/eu${currentPath}`, Astro.site).toString()
+				},
+				{
+					hreflang: 'x-default',
+					href: new URL(`/es${currentPath}`, Astro.site).toString()
+				}
+			]
+		: []);
 ---
 
 <!-- Global Metadata -->
@@ -62,7 +76,7 @@ const alternateLanguages = Astro.props.alternateLanguages || [
 ))}
 
 <!-- Author and Business Info -->
-<meta name="author" content="Jon Ramos" />
+<meta name="author" content={Practitioner.name} />
 <meta name="publisher" content="Laguntza Fisioterapia" />
 
 <!-- Robots and indexing directives -->

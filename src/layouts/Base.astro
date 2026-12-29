@@ -9,10 +9,14 @@ import SiteMotion from '@components/core/SiteMotion.astro';
 export interface Props {
 	seo?: BaseHeadProps;
 	bodyClass?: string;
+	showAskBar?: boolean;
+	skipLabel?: string;
 }
 
-const { seo, bodyClass } = Astro.props;
+const { seo, bodyClass, showAskBar = true, skipLabel } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const skipText =
+	skipLabel ?? (lang === 'eu' ? 'Edukira joan' : 'Saltar al contenido');
 ---
 
 <html lang={lang}>
@@ -23,13 +27,13 @@ const lang = getLangFromUrl(Astro.url);
 
 	<body class={bodyClass} itemscope itemtype="https://schema.org/WebPage">
 		<a href="#content" class="skip-to-content">
-			{lang === 'eu' ? 'Edukira joan' : 'Saltar al contenido'}
+			{skipText}
 		</a>
 		<slot name="header" />
 		<main id="content" class="main-content">
 			<slot />
 		</main>
-		<AskBar />
+		{showAskBar && <AskBar />}
 		<slot name="footer" />
 		<SiteMotion />
 	</body>
