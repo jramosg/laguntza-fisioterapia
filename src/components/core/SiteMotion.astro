@@ -1,79 +1,213 @@
 <div class="ed-page-progress" aria-hidden="true"></div>
 <script>
-	import type { gsap } from 'gsap';
+	const REVEAL_SELECTOR =
+		'.ed-reveal, .home .section-heading, .home .service-row, .home .about-copy, .home .steps > li';
+	const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
+	const PARALLAX_QUERY = '(min-width: 1024px) and (pointer: fine)';
+	const PENDING = 'ed-reveal-pending';
+	const ACTIVE = 'ed-reveal-active';
+
+	const doc = document;
+	const win = window;
+	const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
 	let generation = 0;
-	let media: gsap.MatchMedia | undefined;
-	async function setupMotion() {
-		const run = ++generation;
-		media?.revert();
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const [{ gsap }, { ScrollTrigger }] = await Promise.all([
-			import('gsap'),
-			import('gsap/ScrollTrigger')
-		]);
-		if (run !== generation) return;
-		gsap.registerPlugin(ScrollTrigger);
-		media = gsap.matchMedia();
-		media.add('(prefers-reduced-motion: no-preference)', () => {
-			gsap.to('.ed-page-progress', {
-				scaleX: 1,
-				ease: 'none',
-				scrollTrigger: { start: 0, end: 'max', scrub: 0.25 }
-			});
-			const targets = document.querySelectorAll<HTMLElement>(
-				'.ed-reveal, .home .section-heading, .home .service-row, .home .about-copy, .home .steps > li'
-			);
-			targets.forEach(el => {
-				// Never hide content the visitor is already reading or keyboard focusing.
-				if (el.getBoundingClientRect().top < innerHeight * 0.94) return;
-				gsap.fromTo(
-					el,
-					{ y: 26, opacity: 0 },
-					{
-						y: 0,
-						opacity: 1,
-						duration: 0.8,
-						ease: 'power3.out',
-						scrollTrigger: { trigger: el, start: 'top 94%', once: true },
-						clearProps: 'transform,opacity'
-					}
-				);
-			});
-		});
-		media.add(
-			'(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
-			() => {
-				document
-					.querySelectorAll<HTMLElement>('[data-parallax]')
-					.forEach(frame => {
-						const image = frame.querySelector('img');
-						if (!image) return;
-						gsap.fromTo(
-							image,
-							{ yPercent: -4, scale: 1.1 },
-							{
-								yPercent: 4,
-								scale: 1.1,
-								ease: 'none',
-								scrollTrigger: {
-									trigger: frame,
-									start: 'top bottom',
-									end: 'bottom top',
-									scrub: 0.8
-								}
-							}
-						);
-					});
-			}
+	let cleanups: Array<() => void> = [];
+
+	function cleanup() {
+		for (const dispose of cleanups) dispose();
+		cleanups = [];
+	}
+
+	function listen(
+		target: EventTarget,
+		type: string,
+		handler: EventListener,
+		options?: AddEventListenerOptions
+	) {
+		target.addEventListener(type, handler, options);
+		cleanups.push(() => target.removeEventListener(type, handler, options));
+	}
+
+	function supportsTimeline(value: string): boolean {
+		return (
+			typeof CSS !== 'undefined' &&
+			typeof CSS.supports === 'function' &&
+			CSS.supports('animation-timeline', value)
 		);
 	}
-	document.addEventListener('astro:page-load', () => void setupMotion());
-	window
-		.matchMedia('(prefers-reduced-motion: reduce)')
-		.addEventListener('change', () => void setupMotion());
-	document.addEventListener('astro:before-swap', () => {
+
+	function watchScroll(run: number, onFrame: () => void) {
+		let raf = 0;
+		const tick = () => {
+			raf = 0;
+			if (run === generation) onFrame();
+		};
+		const schedule = () => {
+			if (!raf) raf = win.requestAnimationFrame(tick);
+		};
+		const opts = { passive: true };
+		listen(win, 'scroll', schedule, opts);
+		listen(win, 'resize', schedule, opts);
+		cleanups.push(() => {
+			if (raf) win.cancelAnimationFrame(raf);
+		});
+		return schedule;
+	}
+
+	function setupMotion() {
+		const run = ++generation;
+		cleanup();
+		if (win.matchMedia(REDUCED_QUERY).matches) return;
+
+		const hasIO = typeof IntersectionObserver === 'function';
+
+		// 1. Batched reveal reads before any class/style mutations
+		const targets = doc.querySelectorAll<HTMLElement>(REVEAL_SELECTOR);
+		if (targets.length > 0 && hasIO) {
+			const cutoff = win.innerHeight * 0.94;
+			const active = doc.activeElement;
+			const belowFold: HTMLElement[] = [];
+
+			for (const el of targets) {
+				if (el.getBoundingClientRect().top < cutoff) continue;
+				if (active && el.contains(active)) continue;
+				belowFold.push(el);
+			}
+
+			if (belowFold.length > 0) {
+				const pending = new Set<HTMLElement>(belowFold);
+				for (const el of belowFold) el.classList.add(PENDING);
+
+				const reveal = (el: HTMLElement) => {
+					if (run !== generation || !pending.has(el)) return;
+					pending.delete(el);
+					observer.unobserve(el);
+					el.classList.remove(PENDING);
+					el.classList.add(ACTIVE);
+
+					const done = () => {
+						win.clearTimeout(timer);
+						el.removeEventListener('transitionend', onEnd);
+						el.classList.remove(ACTIVE);
+					};
+					const onEnd = (e: Event) => {
+						if (e.target === el) done();
+					};
+					el.addEventListener('transitionend', onEnd);
+					const timer = win.setTimeout(done, 900);
+					cleanups.push(done);
+
+					if (pending.size === 0) {
+						observer.disconnect();
+						doc.removeEventListener('focusin', onFocus);
+					}
+				};
+
+				const observer = new IntersectionObserver(
+					entries => {
+						if (run !== generation) return;
+						const limit = win.innerHeight * 0.94;
+						for (const entry of entries) {
+							if (
+								entry.isIntersecting ||
+								entry.boundingClientRect.top < limit
+							) {
+								reveal(entry.target as HTMLElement);
+							}
+						}
+					},
+					{ rootMargin: '0px 0px -6% 0px', threshold: 0 }
+				);
+				for (const el of belowFold) observer.observe(el);
+
+				const onFocus: EventListener = e => {
+					const node = e.target as Node | null;
+					if (!node) return;
+					for (const el of pending) {
+						if (el.contains(node)) {
+							reveal(el);
+							break;
+						}
+					}
+				};
+				listen(doc, 'focusin', onFocus);
+				cleanups.push(() => {
+					observer.disconnect();
+					for (const el of belowFold) el.classList.remove(PENDING, ACTIVE);
+					pending.clear();
+				});
+			}
+		}
+
+		// 2. Scroll progress bar fallback when CSS animation-timeline: scroll() is unsupported
+		const progressBar = doc.querySelector<HTMLElement>('.ed-page-progress');
+		if (progressBar && !supportsTimeline('scroll()')) {
+			const schedule = watchScroll(run, () => {
+				const max = doc.documentElement.scrollHeight - win.innerHeight;
+				progressBar.style.transform = `scaleX(${max > 0 ? clamp(win.scrollY / max) : 0})`;
+			});
+			schedule();
+			cleanups.push(() => {
+				progressBar.style.transform = '';
+			});
+		}
+
+		// 3. Desktop parallax fallback when CSS animation-timeline: view() is unsupported
+		if (
+			!supportsTimeline('view()') &&
+			win.matchMedia(PARALLAX_QUERY).matches &&
+			hasIO
+		) {
+			const frames = new Map<HTMLElement, HTMLImageElement>();
+			for (const frame of doc.querySelectorAll<HTMLElement>(
+				'[data-parallax]'
+			)) {
+				const img = frame.querySelector('img');
+				if (img) frames.set(frame, img);
+			}
+
+			if (frames.size > 0) {
+				const visible = new Set<HTMLElement>();
+				const schedule = watchScroll(run, () => {
+					if (visible.size === 0) return;
+					const vh = win.innerHeight;
+					const writes: Array<[HTMLImageElement, number]> = [];
+					for (const frame of visible) {
+						const rect = frame.getBoundingClientRect();
+						const total = vh + rect.height;
+						const p = total > 0 ? clamp((vh - rect.top) / total) : 0.5;
+						writes.push([frames.get(frame)!, -4 + p * 8]);
+					}
+					for (const [img, y] of writes) {
+						img.style.transform = `translate3d(0, ${y.toFixed(3)}%, 0) scale(1.1)`;
+					}
+				});
+
+				const observer = new IntersectionObserver(entries => {
+					if (run !== generation) return;
+					for (const entry of entries) {
+						const frame = entry.target as HTMLElement;
+						if (entry.isIntersecting) visible.add(frame);
+						else visible.delete(frame);
+					}
+					if (visible.size > 0) schedule();
+				});
+				for (const frame of frames.keys()) observer.observe(frame);
+				cleanups.push(() => {
+					observer.disconnect();
+					visible.clear();
+					for (const img of frames.values()) img.style.transform = '';
+				});
+			}
+		}
+	}
+
+	doc.addEventListener('astro:page-load', setupMotion);
+	win.matchMedia(REDUCED_QUERY).addEventListener('change', setupMotion);
+	win.matchMedia(PARALLAX_QUERY).addEventListener('change', setupMotion);
+	doc.addEventListener('astro:before-swap', () => {
 		generation++;
-		media?.revert();
-		media = undefined;
+		cleanup();
 	});
 </script>
