@@ -59,7 +59,7 @@ const SEO_METADATA: Record<SeoLang, LocalizedSeoMetadata> = {
 				name: 'Fisioterapia deportiva',
 				slug: 'fisioterapia-deportiva-gipuzkoa'
 			},
-			{ name: 'Neuromodulación' }
+			{ name: 'Neuromodulación', slug: 'neuromodulacion-gipuzkoa' }
 		],
 		clinicKnowsAbout: [
 			'Fisioterapia',
@@ -95,7 +95,7 @@ const SEO_METADATA: Record<SeoLang, LocalizedSeoMetadata> = {
 			},
 			{ name: 'Puntzio lehorra', slug: 'puncion-seca-gipuzkoa' },
 			{ name: 'Kirol-fisioterapia', slug: 'fisioterapia-deportiva-gipuzkoa' },
-			{ name: 'Neuromodulazioa' }
+			{ name: 'Neuromodulazioa', slug: 'neuromodulacion-gipuzkoa' }
 		],
 		clinicKnowsAbout: [
 			'Fisioterapia',

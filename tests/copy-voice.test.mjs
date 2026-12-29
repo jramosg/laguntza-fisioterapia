@@ -23,54 +23,24 @@ async function loadTsModule(relativePath) {
 const { ui } = await loadTsModule('src/i18n/ui.ts');
 const { getFaq } = await loadTsModule('src/config/faq.ts');
 
+async function loadTreatments() {
+	const raw = readFileSync(resolve(rootDir, 'src/config/treatments.ts'), 'utf8')
+		.replace(/^import\s+[^;]+;\r?\n/gm, '')
+		.replace(/image:\s*\w+/g, 'image: null')
+		.replace(/introImage:\s*\w+/g, 'introImage: null');
+	const js = stripTypeScriptTypes(raw);
+	const encoded = Buffer.from(js, 'utf8').toString('base64');
+	return import(`data:text/javascript;base64,${encoded}`);
+}
+
+const { treatments } = await loadTreatments();
+
 const ACTIVE_UI_KEYS = [
 	'about.journey-text',
 	'about.philosophy-text',
 	'about.community-text',
 	'service.location-title',
-	'service.location-text',
-	'service.osteopathy.seo-title',
-	'service.osteopathy.seo-description',
-	'service.osteopathy.hero-title',
-	'service.osteopathy.hero-subtitle',
-	'service.osteopathy.what-is-title',
-	'service.osteopathy.what-is-text',
-	'service.osteopathy.benefits-title',
-	'service.osteopathy.benefit-1',
-	'service.osteopathy.benefit-2',
-	'service.osteopathy.benefit-3',
-	'service.osteopathy.benefit-4',
-	'service.osteopathy.conditions-title',
-	'service.osteopathy.condition-1-title',
-	'service.osteopathy.condition-1-text',
-	'service.osteopathy.condition-2-title',
-	'service.osteopathy.condition-2-text',
-	'service.osteopathy.condition-3-title',
-	'service.osteopathy.condition-3-text',
-	'service.osteopathy.condition-4-title',
-	'service.osteopathy.condition-4-text',
-	'service.physio.seo-title',
-	'service.physio.seo-description',
-	'service.physio.hero-title',
-	'service.physio.hero-subtitle',
-	'service.physio.what-is-title',
-	'service.physio.what-is-text',
-	'service.physio.services-title',
-	'service.physio.service-1-title',
-	'service.physio.service-1-text',
-	'service.physio.service-2-title',
-	'service.physio.service-2-text',
-	'service.physio.service-3-title',
-	'service.physio.service-3-text',
-	'service.physio.service-4-title',
-	'service.physio.service-4-text',
-	'service.physio.why-title',
-	'service.physio.benefits-title',
-	'service.physio.benefit-1',
-	'service.physio.benefit-2',
-	'service.physio.benefit-3',
-	'service.physio.benefit-4',
-	'service.physio.benefit-5'
+	'service.location-text'
 ];
 
 // Schedule FAQ entry legitimately uses colons after weekday labels (e.g. "Lunes y miércoles: 08:00–13:30").
@@ -200,6 +170,75 @@ test('rewritten active Spanish and Basque ui.ts keys follow solo-voice and plain
 	}
 
 	assert.deepEqual(failures, []);
+});
+
+test('migrated service copy in src/config/treatments.ts follows solo-voice and plain-copy rules', () => {
+	const failures = [];
+	const auditedSlugs = [
+		'fisioterapia-gipuzkoa',
+		'osteopatia-gipuzkoa',
+		'neuromodulacion-gipuzkoa'
+	];
+
+	for (const slug of auditedSlugs) {
+		const treatment = treatments.find(item => item.slug === slug);
+		assert.ok(
+			treatment,
+			`Missing treatment ${slug} in src/config/treatments.ts`
+		);
+
+		for (const lang of ['es', 'eu']) {
+			const copy = treatment.copy[lang];
+			const fields = [
+				['seoTitle', copy.seoTitle],
+				['seoDescription', copy.seoDescription],
+				['heroTitle', copy.heroTitle],
+				['heroSubtitle', copy.heroSubtitle],
+				['whatIsTitle', copy.whatIsTitle],
+				['whatIsText', copy.whatIsText],
+				['forWhomTitle', copy.forWhomTitle],
+				...copy.forWhom.flatMap((item, index) => [
+					[`forWhom[${index}].title`, item.title],
+					[`forWhom[${index}].text`, item.text]
+				]),
+				['goalsTitle', copy.goalsTitle],
+				...copy.goals.map((goal, index) => [`goals[${index}]`, goal]),
+				['card', copy.card]
+			];
+
+			for (const [field, value] of fields) {
+				const violations = auditCopyString(value, lang);
+				if (violations.length > 0) {
+					failures.push(`${slug}.${lang}.${field}: ${violations.join(', ')}`);
+				}
+			}
+		}
+	}
+
+	assert.deepEqual(failures, []);
+});
+
+test('neuromodulacion-gipuzkoa copy only references credentials present in practitioner.ts', () => {
+	const neuromod = treatments.find(
+		item => item.slug === 'neuromodulacion-gipuzkoa'
+	);
+	assert.ok(neuromod, 'Missing neuromodulacion-gipuzkoa in treatments.ts');
+
+	const unverifiedPattern =
+		/\b(?:ecograf[ií]\w*|ecoguiad\w*|ekograf\w*|ekogidat\w*)\b/i;
+
+	for (const lang of ['es', 'eu']) {
+		const serialized = JSON.stringify(neuromod.copy[lang]);
+		assert.doesNotMatch(
+			serialized,
+			unverifiedPattern,
+			`neuromodulacion-gipuzkoa (${lang}) must not claim unverified ultrasound credentials`
+		);
+		assert.ok(
+			serialized.includes('COFPV 3618'),
+			`neuromodulacion-gipuzkoa (${lang}) should cite verified COFPV 3618 registration`
+		);
+	}
 });
 
 test('all FAQ entries in src/config/faq.ts match solo-practitioner voice and preserve clinical details', () => {

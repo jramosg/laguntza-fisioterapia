@@ -86,7 +86,8 @@ export const SERVICES = {
 					},
 					{
 						title: 'Neuromodulazioa',
-						desc: 'Nerbio-sistemaren jarduera erregulatzeko teknikak, mina eta disfuntzio neurologikoak lantzeko. Neuromodulazio perkutaneoan elektroestimulazioa erabiltzen da mugimendua eta funtzioa hobetzeko.'
+						desc: 'Nerbio-sistemaren jarduera erregulatzeko teknikak, mina eta disfuntzio neurologikoak lantzeko. Neuromodulazio perkutaneoan elektroestimulazioa erabiltzen da mugimendua eta funtzioa hobetzeko.',
+						href: 'neuromodulacion-gipuzkoa'
 					},
 					{
 						title: 'Kirol-fisioterapia',
@@ -153,7 +154,8 @@ export const SERVICES = {
 					},
 					{
 						title: 'Neuromodulación',
-						desc: 'Técnicas para regular la actividad del sistema nervioso, aliviar el dolor y tratar disfunciones neurológicas. La neuromodulación percutánea emplea electroestimulación para mejorar el movimiento y la función.'
+						desc: 'Técnicas para regular la actividad del sistema nervioso, aliviar el dolor y tratar disfunciones neurológicas. La neuromodulación percutánea emplea electroestimulación para mejorar el movimiento y la función.',
+						href: 'neuromodulacion-gipuzkoa'
 					},
 					{
 						title: 'Fisioterapia deportiva',
