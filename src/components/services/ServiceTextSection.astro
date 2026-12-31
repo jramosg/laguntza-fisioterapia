@@ -14,16 +14,18 @@ const { title, paragraphs } = Astro.props;
 
 <style>
 	.service-text {
-		margin-bottom: var(--s8);
+		max-width: 800px;
 	}
 
 	.service-text h2 {
-		color: var(--theme-primary);
+		color: var(--lf-ink);
 		margin-bottom: var(--s4);
 	}
 
 	.service-text p {
 		line-height: 1.8;
-		color: var(--theme-on-bg);
+		color: var(--lf-muted);
+		font-size: 16px;
+		margin-block: 20px;
 	}
 </style>
