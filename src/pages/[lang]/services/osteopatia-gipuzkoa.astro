@@ -18,6 +18,7 @@ import ServiceCTA from '@components/services/ServiceCTA.astro';
 import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
 import RelatedServices from '@components/services/RelatedServices.astro';
+import { getSocialImageUrl } from '@lib/social-image';
 
 export function getStaticPaths() {
 	return getStaticLangPaths();
@@ -25,10 +26,14 @@ export function getStaticPaths() {
 
 const lang: Langs = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const socialImage = await getSocialImageUrl(Osteopathy, Astro.site, {
+	position: 'centre'
+});
 
 const seo = {
 	title: t('service.osteopathy.seo-title'),
 	description: t('service.osteopathy.seo-description'),
+	image: socialImage,
 	breadcrumb: [
 		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
 		{
@@ -74,6 +79,7 @@ const osteopathyConditions = [
 		slot="head"
 		name={t('service.osteopathy.hero-title')}
 		description={t('service.osteopathy.seo-description')}
+		image={socialImage}
 	/>
 	<SectionHero
 		id="osteopathy-hero"

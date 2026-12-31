@@ -9,6 +9,8 @@ import { getLangFromUrl, getStaticLangPaths } from '@i18n/utils';
 import { home } from '@config/home';
 import { Address, Email, Phone, WhatsApp } from '@config/company';
 import Entrance from '@images/consulta-entrada.webp';
+import KristalaFrentez from '@images/kristala-frentez.jpg';
+import { getSocialImageUrl } from '@lib/social-image';
 export function getStaticPaths() {
 	return getStaticLangPaths();
 }
@@ -16,6 +18,9 @@ const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
 const eu = lang === 'eu';
 const bookingUrl = `${WhatsApp.url}?text=${encodeURIComponent(c.whatsappMessage)}`;
+const socialImage = await getSocialImageUrl(KristalaFrentez, Astro.site, {
+	position: 'centre'
+});
 const seo = {
 	title: eu
 		? 'Kontaktua eta hitzorduak Urnietan | Laguntza Fisioterapia'
@@ -23,6 +28,7 @@ const seo = {
 	description: eu
 		? 'Hartu hitzordua Jokin Ramosekin: WhatsApp 688 734 113 edo 943 036 070. Zubitxo Plaza 3, Urnieta. Ordutegia eta nola iritsi.'
 		: 'Pide cita con Jokin Ramos por WhatsApp en el 688 734 113 o por teléfono en el 943 036 070. Zubitxo Plaza 3, Urnieta. Horario y cómo llegar.',
+	image: socialImage,
 	breadcrumb: [
 		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
 		{ name: c.nav[3], url: `/${lang}/contact/` }

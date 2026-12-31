@@ -14,6 +14,8 @@ import Interview from '@images/interview.webp';
 import Rehab from '@images/rehab.webp';
 import Osteopathy from '@images/osteopathy-manual-care.webp';
 import Prevention from '@images/therapeutic-exercise.webp';
+import ConsultaSala2 from '@images/consulta-sala2.jpg';
+import { getSocialImageUrl } from '@lib/social-image';
 export function getStaticPaths() {
 	return getStaticLangPaths();
 }
@@ -23,6 +25,9 @@ const specialized = SERVICES[lang].sections.find(
 	service => service.id === 'specialized-techniques'
 )!;
 const images = [Interview, Rehab, Osteopathy, Prevention];
+const socialImage = await getSocialImageUrl(ConsultaSala2, Astro.site, {
+	position: 'attention'
+});
 const seo = {
 	title:
 		lang === 'eu'
@@ -32,6 +37,7 @@ const seo = {
 		lang === 'eu'
 			? 'Fisioterapia, terapia manuala, osteopatia eta errehabilitazioa Urnietan. Jokin Ramosekin, zure egoerara egokitutako arreta.'
 			: 'Fisioterapia, terapia manual, osteopatía y rehabilitación en Urnieta. Atención adaptada a ti con Jokin Ramos, fisioterapeuta colegiado.',
+	image: socialImage,
 	breadcrumb: [
 		{ name: 'Laguntza Fisioterapia', url: `/${lang}/` },
 		{ name: c.nav[0], url: `/${lang}/services/` }

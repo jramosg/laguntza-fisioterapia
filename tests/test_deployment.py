@@ -452,3 +452,89 @@ class DeploymentTests(unittest.TestCase):
             self.assertEqual(
                 list(test_releases.iterdir()) if test_releases.exists() else [], []
             )
+
+    def test_deploy_preserves_previous_hashed_astro_assets_across_releases(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            releases = base / "releases"
+            previous_client = releases / "production" / "previous-release" / "client"
+            (previous_client / "_astro").mkdir(parents=True)
+            (previous_client / "_astro" / "kristala-frentez.OLDHASH.jpg").write_bytes(
+                b"old-clinic-image"
+            )
+            (previous_client / "_astro" / "shared.SAMEHASH.jpg").write_bytes(
+                b"stale-copy"
+            )
+            root = base / "site"
+            root.symlink_to(previous_client)
+            config = base / "nginx.conf"
+            config.write_text("server { server_name laguntzafisioterapia.com; }")
+            certificates = base / "certificates/laguntzafisioterapia.com"
+            certificates.mkdir(parents=True)
+            (certificates / "fullchain.pem").write_text("public certificate")
+            bundle = base / "bundle"
+            bundle.mkdir()
+            with tarfile.open(bundle / "client.tar.gz", "w:gz") as archive:
+                for name, content in (
+                    ("es/index.html", b"new"),
+                    ("eu/index.html", b"new"),
+                    ("404.html", b"new"),
+                    ("_astro/kristala-frentez.NEWHASH.jpg", b"new-clinic-image"),
+                    ("_astro/shared.SAMEHASH.jpg", b"fresh-copy"),
+                ):
+                    item = tarfile.TarInfo(name)
+                    item.size = len(content)
+                    archive.addfile(item, io.BytesIO(content))
+            state = base / "state"
+            state.mkdir()
+            with (
+                patch.object(
+                    deployment,
+                    "TARGETS",
+                    {
+                        "production": (
+                            "laguntzafisioterapia.com",
+                            str(root),
+                            str(config),
+                        )
+                    },
+                ),
+                patch.object(deployment, "CERTIFICATES", base / "certificates"),
+                patch.object(deployment, "STATE", state),
+                patch.object(deployment, "RELEASES", releases),
+                patch.object(
+                    deployment,
+                    "prepare_environment",
+                    return_value=base / "production.env",
+                ),
+                patch.object(deployment, "run", return_value=""),
+                patch.object(deployment, "wait_for_runtime"),
+                patch.object(deployment, "verify_site"),
+                patch.object(
+                    deployment,
+                    "content_security_policy",
+                    return_value="default-src 'self'",
+                ),
+                patch.object(deployment.subprocess, "run"),
+                patch.object(deployment, "prune_old_releases"),
+            ):
+                deployment.deploy("production", "c" * 40, bundle)
+            self.assertEqual(
+                (root / "_astro" / "kristala-frentez.OLDHASH.jpg").read_bytes(),
+                b"old-clinic-image",
+            )
+            self.assertEqual(
+                (root / "_astro" / "kristala-frentez.NEWHASH.jpg").read_bytes(),
+                b"new-clinic-image",
+            )
+            self.assertEqual(
+                (root / "_astro" / "shared.SAMEHASH.jpg").read_bytes(),
+                b"fresh-copy",
+            )
+            nginx_conf = config.read_text()
+            self.assertIn("location = /es/legal/", nginx_conf)
+            self.assertIn("location = /eu/legal/", nginx_conf)
+            self.assertIn(
+                "location ^~ /_astro/ { expires 1y; try_files $uri =404; }",
+                nginx_conf,
+            )
