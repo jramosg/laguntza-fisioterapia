@@ -1,12 +1,12 @@
-.trukun-leaflet-map .leaflet-pane {
+.laguntza-leaflet-map .leaflet-pane {
 	z-index: 0;
 }
 
-.trukun-leaflet-map .leaflet-top {
+.laguntza-leaflet-map .leaflet-top {
 	z-index: 1;
 }
 
-.trukun-leaflet-map .leaflet-control-zoom.leaflet-bar.leaflet-control {
+.laguntza-leaflet-map .leaflet-control-zoom.leaflet-bar.leaflet-control {
 	border-radius: 24px;
 	overflow: hidden;
 	margin: 14px;
@@ -14,15 +14,15 @@
 	background-color: var(--theme-primary-200);
 }
 
-.trukun-leaflet-map a.leaflet-control-zoom-in,
-.trukun-leaflet-map a.leaflet-control-zoom-out {
+.laguntza-leaflet-map a.leaflet-control-zoom-in,
+.laguntza-leaflet-map a.leaflet-control-zoom-out {
 	background-color: var(--theme-primary-100);
 	color: var(--theme-primary-800, #234652);
 	border-color: var(--theme-primary-800, #234652);
 }
 
-.trukun-leaflet-map a.leaflet-control-zoom-in:hover,
-.trukun-leaflet-map a.leaflet-control-zoom-out:hover {
+.laguntza-leaflet-map a.leaflet-control-zoom-in:hover,
+.laguntza-leaflet-map a.leaflet-control-zoom-out:hover {
 	background-color: var(--theme-primary-800, #234652);
 	color: #fff;
 	border-color: var(--theme-primary-100);

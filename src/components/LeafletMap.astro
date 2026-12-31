@@ -6,21 +6,18 @@ export interface Props {
 	latitude: number;
 	longitude: number;
 	zoom: number;
-	/** URL del tileLayer, ver: https://leafletjs.com/reference.html#tilelayer */
-	tileLayer?: string;
 	lang?: Langs;
 }
 
-const { latitude, longitude, zoom, tileLayer, lang = 'es' } = Astro.props;
+const { latitude, longitude, zoom, lang = 'es' } = Astro.props;
 const eu = lang === 'eu';
 ---
 
 <leaflet-map
-	class="trukun-leaflet-map"
+	class="laguntza-leaflet-map"
 	data-latitude={latitude}
 	data-longitude={longitude}
 	data-zoom={zoom}
-	data-tiles={tileLayer}
 	data-lang={lang}
 >
 	<div class="leaflet-map__canvas" data-map-canvas></div>
@@ -186,7 +183,7 @@ const eu = lang === 'eu';
 				if (!this.isConnected || this.map) return;
 
 				const L = leafletModule.default ?? leafletModule;
-				const { latitude, longitude, zoom, tiles: tileUrl } = this.dataset;
+				const { latitude, longitude, zoom } = this.dataset;
 				const latlng: LatLngTuple = [Number(latitude), Number(longitude)];
 				const canvas =
 					this.querySelector<HTMLElement>('[data-map-canvas]') ?? this;
@@ -217,11 +214,8 @@ const eu = lang === 'eu';
 				map.once('click', enableInteraction);
 				hintEl?.addEventListener('click', enableInteraction, { once: true });
 
-				const resolvedTiles = tileUrl?.trim() || DEFAULT_TILES;
-				const tileLayer = L.tileLayer(resolvedTiles, {
-					maxZoom: 19,
-					attribution:
-						'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+				const tileLayer = L.tileLayer(DEFAULT_TILES, {
+					maxZoom: 19
 				}).addTo(map);
 				this.tiles = tileLayer;
 
@@ -292,7 +286,7 @@ const eu = lang === 'eu';
 </script>
 
 <style>
-	.trukun-leaflet-map {
+	.laguntza-leaflet-map {
 		position: relative;
 		display: block;
 		height: 100%;
