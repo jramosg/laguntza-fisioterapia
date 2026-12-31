@@ -2,11 +2,16 @@ import Prevention from '@images/therapeutic-exercise.webp';
 import Rehab from '@images/rehab.webp';
 import Puncture from '@images/puncture.webp';
 import Interview from '@images/interview.webp';
+import type { Langs } from '@i18n/ui';
 
 export const Address = {
 	name: 'Zubitxo Plaza, 3, Bajo 2, 20130 Urnieta, Gipuzkoa',
 	url: 'https://maps.app.goo.gl/ct7ZQvDpocAY3V5ZA'
 };
+
+export function getLocalizedAddressLine(lang: Langs): string {
+	return `Zubitxo Plaza, 3 · ${lang === 'eu' ? '2. etxabea' : 'Bajo 2'}`;
+}
 
 export const Phone = {
 	name: '943 036 070',
@@ -61,7 +66,7 @@ export const SERVICES = {
 			{
 				id: 'rehab-readaptation',
 				title: 'Errehabilitazioa eta Erreadaptazio Funtzionala',
-				desc: `Errehabilitazio zerbitzua Gipuzkoan: lesio, ebakuntza edo gaixotasun baten ondoren gaitasun funtzionala eta autonomia berreskuratzeko tratamendu pertsonalizatuak. Ariketa terapeutikoak, terapia manuala eta teknika aurreratuak konbinatzen ditugu pertsona bere jarduera fisiko edo kirol mailara itzultzeko. Indarra, koordinazioa eta segurtasuna lantzen dira, lesioak berriro agertzea saihesteko. Errehabilitazio osoa gure Urnietako zentroan, Guipuzcoan.`,
+				desc: `Errehabilitazio zerbitzua Gipuzkoan: lesio, ebakuntza edo gaixotasun baten ondoren gaitasun funtzionala eta autonomia berreskuratzeko tratamendu pertsonalizatuak. Ariketa terapeutikoak, terapia manuala eta teknika aurreratuak konbinatzen ditugu pertsona bere jarduera fisiko edo kirol mailara itzultzeko. Indarra, koordinazioa eta segurtasuna lantzen dira, lesioak berriro agertzea saihesteko. Errehabilitazio osoa gure Urnietako zentroan, Gipuzkoan.`,
 				href: 'rehabilitacion-ejercicio-terapeutico-gipuzkoa'
 			},
 			{
