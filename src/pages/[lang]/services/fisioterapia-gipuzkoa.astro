@@ -17,6 +17,7 @@ import ServiceLocation from '@components/services/ServiceLocation.astro';
 import ServiceCTA from '@components/services/ServiceCTA.astro';
 import ServiceSchema from '@components/head/ServiceSchema.astro';
 import ClinicalCareNotice from '@components/services/ClinicalCareNotice.astro';
+import RelatedServices from '@components/services/RelatedServices.astro';
 
 export function getStaticPaths() {
 	return getStaticLangPaths();
@@ -60,7 +61,7 @@ const physioServices = [
 	{
 		title: t('service.physio.service-4-title'),
 		text: t('service.physio.service-4-text'),
-		href: `/${lang}/services/`
+		href: `/${lang}/services/puncion-seca-gipuzkoa/`
 	}
 ];
 
@@ -112,6 +113,8 @@ const physioBenefits = [
 				title={t('service.physio.benefits-title')}
 				benefits={physioBenefits}
 			/>
+
+			<RelatedServices current="fisioterapia-gipuzkoa" />
 
 			<ServiceLocation />
 

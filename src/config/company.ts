@@ -70,23 +70,14 @@ export const SERVICES = {
 				desc: '',
 				bullets: [
 					{
-						title: 'Terapia manuala',
-						desc: 'Eskuzko teknikak artikulazio, muskulu eta nerbio-sistemaren funtzionamendua hobetzeko, mina arintzeko eta mugimendua berreskuratzeko.',
-						href: 'terapia-manual-gipuzkoa'
-					},
-					{
-						title: 'Osteopatia',
-						desc: 'Eskuzko tratamendua, gorputzaren mugikortasuna, oreka eta funtzioa balorazioaren arabera lantzeko.',
-						href: 'osteopatia-gipuzkoa'
-					},
-					{
 						title: 'Puntzio lehorra',
 						desc: 'Orratz finekin egiten den teknika inbaditzailea, gatillo-puntu miofaszialak eta muskulu-mina lantzeko. Beti banakako balorazioaren ondoren aplikatzen da.',
 						href: 'puncion-seca-gipuzkoa'
 					},
 					{
 						title: 'Neuromodulazioa',
-						desc: 'Nerbio-sistemaren jarduera erregulatzeko teknikak, mina eta disfuntzio neurologikoak lantzeko. Neuromodulazio perkutaneoan elektroestimulazioa erabiltzen da mugimendua eta funtzioa hobetzeko.'
+						desc: 'Nerbio-sistemaren jarduera erregulatzeko teknikak, mina eta disfuntzio neurologikoak lantzeko. Neuromodulazio perkutaneoan elektroestimulazioa erabiltzen da mugimendua eta funtzioa hobetzeko.',
+						href: 'neuromodulacion-gipuzkoa'
 					},
 					{
 						title: 'Kirol-fisioterapia',
@@ -137,23 +128,14 @@ export const SERVICES = {
 				desc: '',
 				bullets: [
 					{
-						title: 'Terapia Manual',
-						desc: 'Técnicas manuales para mejorar el funcionamiento de articulaciones, músculos y sistema nervioso, aliviar el dolor y recuperar el movimiento.',
-						href: 'terapia-manual-gipuzkoa'
-					},
-					{
-						title: 'Osteopatía',
-						desc: 'Tratamiento manual orientado a recuperar la movilidad, el equilibrio y la función corporal a partir de la exploración clínica.',
-						href: 'osteopatia-gipuzkoa'
-					},
-					{
 						title: 'Punción Seca',
 						desc: 'Técnica invasiva con agujas finas para tratar puntos gatillo miofasciales y dolor muscular. Se aplica siempre tras una valoración individual.',
 						href: 'puncion-seca-gipuzkoa'
 					},
 					{
 						title: 'Neuromodulación',
-						desc: 'Técnicas para regular la actividad del sistema nervioso, aliviar el dolor y tratar disfunciones neurológicas. La neuromodulación percutánea emplea electroestimulación para mejorar el movimiento y la función.'
+						desc: 'Técnicas para regular la actividad del sistema nervioso, aliviar el dolor y tratar disfunciones neurológicas. La neuromodulación percutánea emplea electroestimulación para mejorar el movimiento y la función.',
+						href: 'neuromodulacion-gipuzkoa'
 					},
 					{
 						title: 'Fisioterapia deportiva',
