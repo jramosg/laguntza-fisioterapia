@@ -499,6 +499,171 @@ test('non-service routes preserve the generic WhatsApp greeting without treatmen
 	}
 });
 
+test('bilingual gift voucher pages render, preserve language switching, and are linked from services', async () => {
+	for (const [lang, altLang, heading] of [
+		['es', 'eu', 'Regala salud.'],
+		['eu', 'es', 'Oparitu osasuna.']
+	]) {
+		const servicesRes = await fetch(`${base}/${lang}/services/`);
+		assert.equal(servicesRes.status, 200);
+		const servicesHtml = await servicesRes.text();
+		assert.ok(
+			servicesHtml.includes(`href="/${lang}/bono-regalo/"`),
+			`Expected /${lang}/services/ to link to /${lang}/bono-regalo/`
+		);
+
+		const voucherRes = await fetch(`${base}/${lang}/bono-regalo/`);
+		assert.equal(voucherRes.status, 200);
+		const voucherHtml = await voucherRes.text();
+		assert.match(voucherHtml, new RegExp(`<html[^>]+lang="${lang}"`));
+		assert.ok(voucherHtml.includes(heading));
+		assert.ok(
+			voucherHtml.includes(`href="/${altLang}/bono-regalo/"`),
+			`Expected language switcher on /${lang}/bono-regalo/ to link to /${altLang}/bono-regalo/`
+		);
+		assert.ok(voucherHtml.includes('https://wa.me/34688734113?text='));
+	}
+});
+
+test('voucherRequest action validates valid submissions without sending mail when EMAIL_ENABLED=false and rejects malformed, honeypot, or missing-privacy requests', async () => {
+	const validForm = makeVoucherForm();
+	validForm.set('EMAIL_ENABLED', 'true');
+	const validRes = await fetch(`${base}/_actions/voucherRequest/`, {
+		method: 'POST',
+		headers: { Origin: base },
+		body: validForm
+	});
+	assert.equal(validRes.status, 200);
+	const body = await validRes.text();
+	assert.match(body, /delivered/);
+	assert.match(body, /false|-1/);
+	assert.match(body, /LAG-/);
+
+	for (const changes of [
+		{ name: '' },
+		{ email: 'bad' },
+		{ recipientName: '' },
+		{ tier: '99-sessions' },
+		{ website: 'spam-bot' },
+		{ privacyAcknowledged: 'on' }
+	]) {
+		const form = makeVoucherForm();
+		for (const [key, value] of Object.entries(changes)) form.set(key, value);
+		const res = await fetch(`${base}/_actions/voucherRequest/`, {
+			method: 'POST',
+			headers: { Origin: base },
+			body: form
+		});
+		assert.equal(res.status, 400);
+	}
+});
+
+test('voucherRequest and contact actions share the same per-IP rate limiter when EMAIL_ENABLED=true', async () => {
+	const { createServer } = await import('node:net');
+	const port = await new Promise((resolve, reject) => {
+		const probe = createServer();
+		probe.once('error', reject);
+		probe.listen(0, '127.0.0.1', () => {
+			const address = probe.address();
+			const assigned =
+				typeof address === 'object' && address ? address.port : 0;
+			probe.close(err => (err ? reject(err) : resolve(assigned)));
+		});
+	});
+	const enabledBase = `http://127.0.0.1:${port}`;
+	const runtimeEnv = {
+		...process.env,
+		NODE_ENV: 'production',
+		HOST: '127.0.0.1',
+		PORT: String(port),
+		EMAIL_ENABLED: 'true',
+		RESEND_API_KEY: '',
+		FROM_EMAIL: '',
+		COMPANY_EMAIL: ''
+	};
+	delete runtimeEnv.NODE_TEST_CONTEXT;
+	const enabledServer = spawn(process.execPath, ['dist/server/entry.mjs'], {
+		env: runtimeEnv,
+		stdio: ['ignore', 'pipe', 'pipe']
+	});
+	let enabledLogs = '';
+	enabledServer.stdout.on('data', data => {
+		enabledLogs += data;
+	});
+	enabledServer.stderr.on('data', data => {
+		enabledLogs += data;
+	});
+
+	try {
+		for (let attempt = 0; attempt < 100; attempt++) {
+			if (enabledServer.exitCode !== null) throw new Error(enabledLogs);
+			try {
+				const res = await fetch(`${enabledBase}/health/`, {
+					signal: AbortSignal.timeout(1000),
+					headers: { Connection: 'close' }
+				});
+				if (res.status === 200) {
+					const health = await res.json();
+					assert.equal(health.emailEnabled, true);
+					break;
+				}
+			} catch {
+				// retry until ready
+			}
+			if (attempt === 99)
+				throw new Error(`Enabled runtime did not start: ${enabledLogs}`);
+			await delay(100);
+		}
+
+		// 1st request via contact consumes slot 1 of the shared per-minute budget (503 due to empty secrets)
+		const first = await fetch(`${enabledBase}/_actions/contact/`, {
+			method: 'POST',
+			headers: { Origin: enabledBase },
+			body: makeForm()
+		});
+		assert.equal(first.status, 503);
+
+		// 2nd request via voucherRequest consumes slot 2 of the same per-minute budget (503 due to empty secrets)
+		const second = await fetch(`${enabledBase}/_actions/voucherRequest/`, {
+			method: 'POST',
+			headers: { Origin: enabledBase },
+			body: makeVoucherForm()
+		});
+		assert.equal(second.status, 503);
+
+		// 3rd request via voucherRequest from the same IP hits the shared rate limiter (429)
+		const third = await fetch(`${enabledBase}/_actions/voucherRequest/`, {
+			method: 'POST',
+			headers: { Origin: enabledBase },
+			body: makeVoucherForm()
+		});
+		assert.equal(third.status, 429);
+	} finally {
+		if (enabledServer.exitCode === null) {
+			enabledServer.kill('SIGTERM');
+			await once(enabledServer, 'exit');
+		}
+	}
+});
+
+function makeVoucherForm() {
+	const form = new FormData();
+	for (const [key, value] of Object.entries({
+		requestId: crypto.randomUUID(),
+		lang: 'es',
+		tier: '3-sessions',
+		name: 'Ane Etxebarria',
+		email: 'buyer@example.com',
+		phone: '688 111 222',
+		recipientName: 'Mikel Etxebarria',
+		dedication: 'Zorionak!',
+		privacyAcknowledged: 'informed',
+		website: ''
+	}))
+		form.set(key, value);
+	return form;
+}
+
 test('Basque pages emit localized JSON-LD and Open Graph metadata while Spanish pages stay unchanged', async () => {
 	const extractJsonLd = html =>
 		[
@@ -707,7 +872,6 @@ test('SSR server chunks stay under 512 KiB and never bundle wildcard astro-icon 
 		);
 	}
 });
-
 function makeForm() {
 	const form = new FormData();
 	for (const [key, value] of Object.entries({

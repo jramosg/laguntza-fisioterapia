@@ -6,6 +6,7 @@ import FAQSchema from '@components/head/FAQSchema.astro';
 import NextStep from '@components/editorial/NextStep.astro';
 import SpecializedTechniques from '@components/services/SpecializedTechniques.astro';
 import { SERVICES } from '@config/company';
+import { VOUCHER_CONTENT, type VoucherLang } from '@config/voucher';
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import { home } from '@config/home';
@@ -19,6 +20,7 @@ export function getStaticPaths() {
 }
 const lang = getLangFromUrl(Astro.url);
 const c = home[lang];
+const voucher = VOUCHER_CONTENT[lang as VoucherLang].servicesCallout;
 const specialized = SERVICES[lang].sections.find(
 	service => service.id === 'specialized-techniques'
 )!;
@@ -59,6 +61,11 @@ const seo = {
 			<span>05</span>
 			{specialized.title}
 			<Icon name="mdi:arrow-down" aria-hidden="true" />
+		</a>
+		<a class="service-index-voucher" href={`/${lang}/bono-regalo/`}>
+			<span>06</span>
+			{voucher.navLabel}
+			<Icon name="mdi:arrow-top-right" aria-hidden="true" />
 		</a>
 	</nav>
 	<div class="ed-shell treatments">
@@ -118,6 +125,22 @@ const seo = {
 		</section>)}
 	</div>
 	<SpecializedTechniques />
+	<section class="ed-section voucher-callout-section">
+		<div class="ed-shell ed-intro ed-reveal">
+			<div>
+				<p class="ed-kicker">{voucher.kicker}</p>
+				<h2 class="ed-heading">{voucher.title}</h2>
+			</div>
+			<div>
+				<p class="ed-lead">{voucher.lead}</p>
+				<p class="ed-prose">{voucher.desc}</p>
+				<a class="ed-pill" href={`/${lang}/bono-regalo/`}>
+					{voucher.cta}
+					<Icon name="mdi:arrow-top-right" aria-hidden="true" />
+				</a>
+			</div>
+		</div>
+	</section>
 	<section class="ed-section ed-sage">
 		<div class="ed-shell ed-intro ed-reveal">
 			<div>
@@ -154,11 +177,18 @@ const seo = {
 <style>
 	.service-index {
 		display: grid;
-		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 26px;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 24px;
 		margin-top: 10px;
 		padding-block: 24px 40px;
 		border-bottom: 1px solid var(--lf-line);
+	}
+	.service-index-voucher {
+		color: var(--lf-teal);
+		font-weight: 500;
+	}
+	.voucher-callout-section {
+		border-top: 1px solid var(--lf-line);
 	}
 	.service-index a {
 		font-size: 12px;
@@ -235,6 +265,9 @@ const seo = {
 		margin-bottom: 26px;
 	}
 	@media (max-width: 1100px) {
+		.service-index {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 		.treatment {
 			gap: 50px;
 		}
@@ -250,9 +283,6 @@ const seo = {
 		}
 		.service-index a {
 			font-size: 11px;
-		}
-		.service-index a:last-child {
-			grid-column: 1 / -1;
 		}
 		.treatments {
 			padding-block: 32px 60px;
